@@ -4,7 +4,8 @@ from sizes  import *
 from pow    import *
 from pvalue import *
 
-from amoeba_gui  import main_window
+from cell       import cell
+from amoeba_gui import main_window
 
 # print( TABLESIZE )
 # print( CELLSIZE )
@@ -13,6 +14,8 @@ from amoeba_gui  import main_window
 # print( RADIUS )
 # print( POW4 )
 # print( PVALUE_INFIN )
+
+cell.init()
 
 
 main_window()

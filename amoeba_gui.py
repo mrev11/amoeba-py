@@ -10,15 +10,21 @@ from sizes      import *
 from pow        import *
 from pvalue     import *
 
-import amoeba_icon
+import draw_icon
 
 from draw       import *
-from draw_cairo import drawing_area
-from draw_cairo import cairo_context
+from draw_table import drawing_area
+from draw_table import cairo_context
 
+from twostatelabel import *
+
+
+from cell       import cell
+from cell       import forw
+from cell       import movecount
 
 #-----------------------------------------------------------------------------------------
-def xhbox(parent,expand=True,fill=True,padding=0):
+def hbox(parent,expand=True,fill=True,padding=0):
     frm=gtk.Frame()
     box=gtk.HBox()
     box.set_size_request(100,100)
@@ -26,7 +32,7 @@ def xhbox(parent,expand=True,fill=True,padding=0):
     parent.pack_start(frm,expand,fill,padding)
     return box
 
-def xvbox(parent,expand=True,fill=True,padding=0):
+def vbox(parent,expand=True,fill=True,padding=0):
     frm=gtk.Frame()
     box=gtk.VBox()
     box.set_size_request(100,100)
@@ -34,13 +40,13 @@ def xvbox(parent,expand=True,fill=True,padding=0):
     parent.pack_start(frm,expand,fill,padding)
     return box
 
-def hbox(parent,expand=True,fill=True,padding=0):
+def xhbox(parent,expand=True,fill=True,padding=0):
     box=gtk.HBox()
     box.set_size_request(100,100)
     parent.pack_start(box,expand,fill,padding)
     return box
 
-def vbox(parent,expand=True,fill=True,padding=0):
+def xvbox(parent,expand=True,fill=True,padding=0):
     box=gtk.VBox()
     box.set_size_request(100,100)
     parent.pack_start(box,expand,fill,padding)
@@ -57,7 +63,7 @@ def main_window():
 
     window=gtk.Window()
     window.set_title(VERSION)
-    window.set_icon(amoeba_icon.pixbuf())
+    window.set_icon(draw_icon.pixbuf())
     window.connect("destroy",gtk.main_quit)
 
     window.set_border_width(16)
@@ -140,6 +146,9 @@ def main_window():
 
     hbox_sep0=hbox(vboxrig,False)
     hbox_stat=hbox(vboxrig,False)
+    hbox_stat.add(twostatelabel(False,"Ready","Think"))
+
+
     hbox_sep1=hbox(vboxrig,False)
     hbox_move=hbox(vboxrig,False)
     hbox_back=hbox(vboxrig,False)
@@ -183,7 +192,6 @@ def main_window():
     hbox_info.add(check:=gtk.CheckButton.new_with_mnemonic("Info"))
     check.connect("clicked",cb_info)
 
-    """
     hbox_powr.add(combo:=gtk.ComboBoxText())
     combo.append_text(POW0)
     combo.append_text(POW1)
@@ -194,9 +202,9 @@ def main_window():
     combo.append_text(POW6)
     combo.append_text(POW7)
     combo.append_text(POW8)
-    combo.set_active(0)
-    """
 
+    """
+    # ugyanaz
     list=gtk.ListStore(str)
     list.append([POW0])
     list.append([POW1])
@@ -207,12 +215,13 @@ def main_window():
     list.append([POW6])
     list.append([POW7])
     list.append([POW8])
-
     hbox_powr.add(combo:=gtk.ComboBox.new_with_model(list)  )
     renderer=gtk.CellRendererText()
     combo.pack_start(renderer,expand=False)
     combo.add_attribute(renderer,"text",0)
     combo.set_popup_fixed_width(False)
+    """
+
     combo.set_active(0)
     combo.connect("changed",cb_power)
 
@@ -229,13 +238,26 @@ def cb_draw(area,context):
 
 
 #-----------------------------------------------------------------------------------------
-def cb_button_press(drawing_area,e):
-    print("BUTTON_PRESS",drawing_area,e)
-    pass
+def cb_button_press(drawing_area,event):
+    #print("BUTTON_PRESS",drawing_area,event)
+
+    if( pos:=validpos(event) ):
+        #print(pos)
+        but,x,y=pos
+      
+        if( but==1 ): #left
+            cx=y*TABLESIZE+x
+            forw(cx)
+            drawtop()
+            #cell.cells[cx].out()
+            #print( cell.movecount )
+            
+        elif( but==3 ): #right
+            pass
 
 #-----------------------------------------------------------------------------------------
 def cb_button_release(drawing_area,e):
-    print("BUTTON_RELEASE",drawing_area,e)
+    #print("BUTTON_RELEASE",drawing_area,e)
     pass
 
 
@@ -357,5 +379,30 @@ def topcell():
     return None
 
 
-#-----------------------------------------------------------------------------------------
 
+#-----------------------------------------------------------------------------------------
+def validpos(event):
+
+    x,y=event.get_coords()
+    flg,but=gdk.EventButton.get_button(event) 
+    #flg mindig True, but=1,2,3 -- bal,köz,jobb
+
+    if( x%CELLSIZE<2 or x%CELLSIZE>CELLSIZE-2 ):
+        return None
+    elif( y%CELLSIZE<2 or y%CELLSIZE>CELLSIZE-2 ):
+        return None
+
+    x=int(x/CELLSIZE)-1
+    y=int(y/CELLSIZE)-1
+
+    if( x<0 or TABLESIZE<=x ):
+        return None
+    elif( y<0 or TABLESIZE<=y ):
+        return None
+#    eleif( figure(y*TABLESIZE+x)!=32 ):
+#        return None
+
+    return (but,x,y)
+
+
+#-----------------------------------------------------------------------------------------
