@@ -2,7 +2,7 @@
 from gtk_proxy  import gtk
 from gtk_proxy  import gdk
 
-from globals    import *
+from sizes      import *
 
 from draw_cairo import grid
 

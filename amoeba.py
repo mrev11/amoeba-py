@@ -1,7 +1,7 @@
 #!/bin/python
 
-from globals import *
-from pow import *
+from sizes  import *
+from pow    import *
 from pvalue import *
 
 from amoeba_gui  import main_window

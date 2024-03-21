@@ -5,7 +5,8 @@ from gtk_proxy  import gdk
 
 from inspect    import inspect
 
-from globals    import *
+from version    import *
+from sizes      import *
 from pow        import *
 from pvalue     import *
 
@@ -17,7 +18,7 @@ from draw_cairo import cairo_context
 
 
 #-----------------------------------------------------------------------------------------
-def hbox(parent,expand=True,fill=True,padding=0):
+def xhbox(parent,expand=True,fill=True,padding=0):
     frm=gtk.Frame()
     box=gtk.HBox()
     box.set_size_request(100,100)
@@ -25,7 +26,7 @@ def hbox(parent,expand=True,fill=True,padding=0):
     parent.pack_start(frm,expand,fill,padding)
     return box
 
-def vbox(parent,expand=True,fill=True,padding=0):
+def xvbox(parent,expand=True,fill=True,padding=0):
     frm=gtk.Frame()
     box=gtk.VBox()
     box.set_size_request(100,100)
@@ -33,13 +34,13 @@ def vbox(parent,expand=True,fill=True,padding=0):
     parent.pack_start(frm,expand,fill,padding)
     return box
 
-def xhbox(parent,expand=True,fill=True,padding=0):
+def hbox(parent,expand=True,fill=True,padding=0):
     box=gtk.HBox()
     box.set_size_request(100,100)
     parent.pack_start(box,expand,fill,padding)
     return box
 
-def xvbox(parent,expand=True,fill=True,padding=0):
+def vbox(parent,expand=True,fill=True,padding=0):
     box=gtk.VBox()
     box.set_size_request(100,100)
     parent.pack_start(box,expand,fill,padding)
@@ -215,7 +216,6 @@ def main_window():
     combo.set_active(0)
     combo.connect("changed",cb_power)
 
-
     window.show_all()
     gtk.main()
 
@@ -316,10 +316,6 @@ def button_with_mnemonic_from_stock(labtxt,stock_id,cb=None):
     return button
 
 
-
-
-
-
 #-----------------------------------------------------------------------------------------
 def label_move(label=None):
     if not label==None:
@@ -349,9 +345,6 @@ def label_move(label=None):
 #-----------------------------------------------------------------------------------------
 def fn_label_rate():
     pass
-
-
-
 
 
 #-----------------------------------------------------------------------------------------
