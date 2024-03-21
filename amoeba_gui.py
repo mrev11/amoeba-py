@@ -1,0 +1,351 @@
+#!/bin/python
+
+from gtk_proxy  import gtk
+from gtk_proxy  import gdk
+
+from inspect    import inspect
+
+from globals    import *
+from pow        import *
+from pvalue     import *
+
+import amoeba_icon
+
+from draw       import drawall
+
+#-----------------------------------------------------------------------------------------
+def hbox(parent,expand=True,fill=True,padding=0):
+    frm=gtk.Frame()
+    box=gtk.HBox()
+    box.set_size_request(100,100)
+    frm.add(box)
+    parent.pack_start(frm,expand,fill,padding)
+    return box
+
+def vbox(parent,expand=True,fill=True,padding=0):
+    frm=gtk.Frame()
+    box=gtk.VBox()
+    box.set_size_request(100,100)
+    frm.add(box)
+    parent.pack_start(frm,expand,fill,padding)
+    return box
+
+# sajat boxok
+# ideiglenesen meretet kap
+# ideiglenesen bordert kap
+# fejleszteskor latszodjon, hol van
+
+
+#-----------------------------------------------------------------------------------------
+def main_window():
+
+    window=gtk.Window()
+    window.set_title(VERSION)
+    window.set_icon(amoeba_icon.pixbuf())
+    window.connect("destroy",gtk.main_quit)
+
+    window.set_border_width(16)
+    window.set_resizable(False)
+    window.set_position(1)
+
+    # deprecated
+    # wcolor=gdk.Color(0xb800,0xb800,0xb800)  #r,g,b
+    # window.modify_bg(gtk.StateType.NORMAL,wcolor) 
+
+    # deprecated
+    # wcolor=gdk.RGBA(0.72, 0.72, 0.72, 1) #r,g,b,alpha
+    # window.override_background_color(gtk.StateType.NORMAL,wcolor)
+
+    # egyelore az egesz program szurke
+    # https://shallowsky.com/blog/programming/styling-gtk3-with-css-python.html
+    css_provider=gtk.CssProvider()
+    #css="* {background-color: #888888}"
+    #css="GtkButton {background-color: #ff0000}"
+    #css="GtkWindow {background-color: #ff0000}"
+    #css_provider.load_from_data(css)
+    css_provider.load_from_path('amoeba.css')
+    screen=gdk.Screen.get_default()
+    context=gtk.StyleContext()
+    context.add_provider_for_screen(screen,css_provider,gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+    hboxwin=gtk.HBox()
+    window.add(hboxwin)
+    vboxlef=vbox(hboxwin)
+    vboxsep=vbox(hboxwin)
+    vboxrig=vbox(hboxwin)
+
+
+    #=============================
+    # vboxlef
+    #=============================
+
+    hbox_bestline=hbox(vboxlef)
+    hbox_bestline.set_size_request(-1,-1) # width,height (-1 unset)
+    hbox_bestline.add(lab:=gtk.Label())
+    lab.set_text("Best line: ")
+    lab.set_use_markup(True)
+
+    hbox_table=hbox(vboxlef)
+    hbox_table.add(drawingarea(gtk.DrawingArea()))
+    area=drawingarea()
+    area.set_size_request(CELLSIZE*(TABLESIZE+1)+1,CELLSIZE*(TABLESIZE+1)+1)
+    area.connect("draw",cb_draw)
+    area.connect("button_press_event",cb_button_press)
+    area.connect("button_release_event",cb_button_release)
+    area.connect("motion_notify_event",cb_motion_notify)
+    mask=area.get_events()
+    mask|=256   # GDK_BUTTON_PRESS_MASK         # hol vannak ezek a konstansok
+    mask|=512   # GDK_BUTTON_RELEASE_MASK
+   #mask|=4     # GDK_POINTER_MOTION_MASK
+    area.set_events(mask)
+
+    hbox_foot=hbox(vboxlef)
+    vbox_move=vbox(hbox_foot)
+    vbox_turn=vbox(hbox_foot)
+    vbox_rate=vbox(hbox_foot)
+
+    #=============================
+    # vboxsep
+    #=============================
+
+    vboxsep.set_size_request(10,-1)
+
+
+    #=============================
+    # vboxrig
+    #=============================
+
+    hbox_sep0=hbox(vboxrig,False)
+    hbox_stat=hbox(vboxrig,False)
+    hbox_sep1=hbox(vboxrig,False)
+    hbox_move=hbox(vboxrig,False)
+    hbox_back=hbox(vboxrig,False)
+    hbox_forw=hbox(vboxrig,False)
+    hbox_sep2=hbox(vboxrig,False)
+    hbox_info=hbox(vboxrig,False)
+    hbox_calc=hbox(vboxrig,False)
+    hbox_powr=hbox(vboxrig,False)
+    hbox_sep3=hbox(vboxrig,False)
+    hbox_new =hbox(vboxrig,False)
+    hbox_load=hbox(vboxrig,False)
+    hbox_save=hbox(vboxrig,False)
+    hbox_fill=hbox(vboxrig,False)
+
+    butsiz=50
+    hbox_sep0.set_size_request(-1,20)
+    hbox_stat.set_size_request(-1,20)
+    hbox_sep1.set_size_request(-1,20)
+    hbox_move.set_size_request(-1,butsiz)
+    hbox_back.set_size_request(-1,butsiz)
+    hbox_forw.set_size_request(-1,butsiz)
+    hbox_sep2.set_size_request(-1,20)
+    hbox_info.set_size_request(-1,20)
+    hbox_calc.set_size_request(-1,butsiz)
+    hbox_powr.set_size_request(-1,20)
+    hbox_sep3.set_size_request(-1,20)
+    hbox_new .set_size_request(-1,butsiz)
+    hbox_load.set_size_request(-1,butsiz)
+    hbox_save.set_size_request(-1,butsiz)
+    hbox_fill.set_size_request(-1,-1)
+    
+    
+    hbox_move.add(button_with_mnemonic_from_stock("_Move","gtk-execute",cb_move))
+    hbox_back.add(button_with_mnemonic_from_stock("_Back","gtk-go-back",cb_back))
+    hbox_forw.add(button_with_mnemonic_from_stock("_Forward","gtk-go-forward",cb_forward))
+    hbox_calc.add(button_with_mnemonic_from_stock("_Recalc","gtk-execute",cb_recalc))
+    hbox_new.add(button_with_mnemonic_from_stock("_New","gtk-new",cb_new))
+    hbox_load.add(button_with_mnemonic_from_stock("_Load","gtk-open",cb_load))
+    hbox_save.add(button_with_mnemonic_from_stock("_Save","gtk-save",cb_save))
+    
+    hbox_info.add(check:=gtk.CheckButton.new_with_mnemonic("Info"))
+    check.connect("clicked",cb_info)
+
+    """
+    hbox_powr.add(combo:=gtk.ComboBoxText())
+    combo.append_text(POW0)
+    combo.append_text(POW1)
+    combo.append_text(POW2)
+    combo.append_text(POW3)
+    combo.append_text(POW4)
+    combo.append_text(POW5)
+    combo.append_text(POW6)
+    combo.append_text(POW7)
+    combo.append_text(POW8)
+    combo.set_active(0)
+    """
+
+    list=gtk.ListStore(str)
+    list.append([POW0])
+    list.append([POW1])
+    list.append([POW2])
+    list.append([POW3])
+    list.append([POW4])
+    list.append([POW5])
+    list.append([POW6])
+    list.append([POW7])
+    list.append([POW8])
+    
+    hbox_powr.add(combo:=gtk.ComboBox.new_with_model(list)  )
+    renderer=gtk.CellRendererText()
+    combo.pack_start(renderer,expand=False)
+    combo.add_attribute(renderer,"text",0)
+    combo.set_popup_fixed_width(False)
+    combo.set_active(0)
+    combo.connect("changed",cb_power)
+
+
+    window.show_all()
+    gtk.main()
+
+
+#-----------------------------------------------------------------------------------------
+#-----------------------------------------------------------------------------------------
+def cb_draw(drawing_area,cairo_context):
+    drawall()
+
+
+#-----------------------------------------------------------------------------------------
+def cb_button_press(drawing_area,e):
+    print("BUTTON_PRESS",drawing_area,e)
+    pass
+
+#-----------------------------------------------------------------------------------------
+def cb_button_release(drawing_area,e):
+    print("BUTTON_RELEASE",drawing_area,e)
+    pass
+
+
+#-----------------------------------------------------------------------------------------
+def cb_motion_notify(drawing_area,e):
+    print("MOTION_NOTIFY",drawing_area,e)
+    pass
+
+
+#-----------------------------------------------------------------------------------------
+def cb_move(button):
+    print("MOVE",button)
+    pass
+
+
+#-----------------------------------------------------------------------------------------
+def cb_back(button):
+    print("BACK",button)
+    pass
+
+
+#-----------------------------------------------------------------------------------------
+def cb_forward(button):
+    print("FORWARD",button)
+    pass
+
+
+#-----------------------------------------------------------------------------------------
+def cb_recalc(button):
+    print("RECALC",button)
+    pass
+
+
+#-----------------------------------------------------------------------------------------
+def cb_new(button):
+    print("NEW",button)
+    pass
+
+
+#-----------------------------------------------------------------------------------------
+def cb_load(button):
+    print("LOAD",button)
+    pass
+
+#-----------------------------------------------------------------------------------------
+def cb_save(button):
+    print("SAVE",button)
+    pass
+
+
+#-----------------------------------------------------------------------------------------
+def cb_info(button):
+    print("INFO",button)
+    pass
+
+
+#-----------------------------------------------------------------------------------------
+def cb_power(button):
+    print("POWER",button)
+    pass
+
+
+#-----------------------------------------------------------------------------------------
+#-----------------------------------------------------------------------------------------
+def button_with_mnemonic_from_stock(labtxt,stock_id,cb=None):
+    box=gtk.HBox()
+    box.set_border_width(2)
+    image=gtk.Image.new_from_stock(stock_id,1)
+    label=gtk.Label(labtxt)
+    label.set_use_underline(True)
+    box.pack_start(image,0,0,3)   
+    box.pack_start(label,0,0,3)
+    button=gtk.Button()
+    button.add(box)
+    if( not cb==None ):
+        button.connect("clicked",cb)
+    
+    return button   
+
+
+
+
+
+
+#-----------------------------------------------------------------------------------------
+def label_move(label=None):
+    if not label==None:
+        label_move.label=label
+        print("1",label)
+    else:
+        label=label_move.label
+        print("2",label)
+
+    m=movecount()
+    x=topcell()
+
+    if( not x==None ):
+        pass
+        #x:=pos2rc(x)
+        #label_move:set_markup( "Last move: <b>"+m::str::alltrim+":"+x+"</b>" )
+    else:
+        label.set_use_markup(True)
+        label.set_text( "Last move: <b>"+str(m)+"</b>" )
+        print("3",label)
+
+    label.show_all()
+
+    return label    
+
+
+#-----------------------------------------------------------------------------------------
+def fn_label_rate():
+    pass
+
+
+
+#-----------------------------------------------------------------------------------------
+def drawingarea(area=None):
+    if not area==None:
+        drawingarea.area=area
+    else:
+        area=drawingarea.area
+    return area    
+
+
+#-----------------------------------------------------------------------------------------
+def movecount():
+    return 0
+
+
+#-----------------------------------------------------------------------------------------
+def topcell():
+    return None
+
+
+#-----------------------------------------------------------------------------------------
+
