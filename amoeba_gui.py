@@ -11,7 +11,10 @@ from pvalue     import *
 
 import amoeba_icon
 
-from draw       import drawall
+from draw       import *
+from draw_cairo import drawing_area
+from draw_cairo import cairo_context
+
 
 #-----------------------------------------------------------------------------------------
 def hbox(parent,expand=True,fill=True,padding=0):
@@ -28,6 +31,18 @@ def vbox(parent,expand=True,fill=True,padding=0):
     box.set_size_request(100,100)
     frm.add(box)
     parent.pack_start(frm,expand,fill,padding)
+    return box
+
+def xhbox(parent,expand=True,fill=True,padding=0):
+    box=gtk.HBox()
+    box.set_size_request(100,100)
+    parent.pack_start(box,expand,fill,padding)
+    return box
+
+def xvbox(parent,expand=True,fill=True,padding=0):
+    box=gtk.VBox()
+    box.set_size_request(100,100)
+    parent.pack_start(box,expand,fill,padding)
     return box
 
 # sajat boxok
@@ -50,20 +65,28 @@ def main_window():
 
     # deprecated
     # wcolor=gdk.Color(0xb800,0xb800,0xb800)  #r,g,b
-    # window.modify_bg(gtk.StateType.NORMAL,wcolor) 
+    # window.modify_bg(gtk.StateType.NORMAL,wcolor)
 
     # deprecated
     # wcolor=gdk.RGBA(0.72, 0.72, 0.72, 1) #r,g,b,alpha
     # window.override_background_color(gtk.StateType.NORMAL,wcolor)
 
-    # egyelore az egesz program szurke
     # https://shallowsky.com/blog/programming/styling-gtk3-with-css-python.html
     css_provider=gtk.CssProvider()
-    #css="* {background-color: #888888}"
-    #css="GtkButton {background-color: #ff0000}"
-    #css="GtkWindow {background-color: #ff0000}"
-    #css_provider.load_from_data(css)
-    css_provider.load_from_path('amoeba.css')
+    css="""
+    window {
+        background-color: #b8b8b8;
+    }
+
+    button {
+        color: #000000;
+        background: #e0e0e0;
+        padding: 10px;
+        margin: 5px;
+    }
+    """
+    css_provider.load_from_data(css)
+    #css_provider.load_from_path('amoeba.css')
     screen=gdk.Screen.get_default()
     context=gtk.StyleContext()
     context.add_provider_for_screen(screen,css_provider,gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
@@ -86,9 +109,8 @@ def main_window():
     lab.set_use_markup(True)
 
     hbox_table=hbox(vboxlef)
-    hbox_table.add(drawingarea(gtk.DrawingArea()))
-    area=drawingarea()
-    area.set_size_request(CELLSIZE*(TABLESIZE+1)+1,CELLSIZE*(TABLESIZE+1)+1)
+    hbox_table.add(area:=gtk.DrawingArea())
+    area.set_size_request(CELLSIZE*(TABLESIZE+1)+20,CELLSIZE*(TABLESIZE+1)+20)
     area.connect("draw",cb_draw)
     area.connect("button_press_event",cb_button_press)
     area.connect("button_release_event",cb_button_release)
@@ -147,8 +169,8 @@ def main_window():
     hbox_load.set_size_request(-1,butsiz)
     hbox_save.set_size_request(-1,butsiz)
     hbox_fill.set_size_request(-1,-1)
-    
-    
+
+
     hbox_move.add(button_with_mnemonic_from_stock("_Move","gtk-execute",cb_move))
     hbox_back.add(button_with_mnemonic_from_stock("_Back","gtk-go-back",cb_back))
     hbox_forw.add(button_with_mnemonic_from_stock("_Forward","gtk-go-forward",cb_forward))
@@ -156,7 +178,7 @@ def main_window():
     hbox_new.add(button_with_mnemonic_from_stock("_New","gtk-new",cb_new))
     hbox_load.add(button_with_mnemonic_from_stock("_Load","gtk-open",cb_load))
     hbox_save.add(button_with_mnemonic_from_stock("_Save","gtk-save",cb_save))
-    
+
     hbox_info.add(check:=gtk.CheckButton.new_with_mnemonic("Info"))
     check.connect("clicked",cb_info)
 
@@ -184,7 +206,7 @@ def main_window():
     list.append([POW6])
     list.append([POW7])
     list.append([POW8])
-    
+
     hbox_powr.add(combo:=gtk.ComboBox.new_with_model(list)  )
     renderer=gtk.CellRendererText()
     combo.pack_start(renderer,expand=False)
@@ -200,7 +222,9 @@ def main_window():
 
 #-----------------------------------------------------------------------------------------
 #-----------------------------------------------------------------------------------------
-def cb_draw(drawing_area,cairo_context):
+def cb_draw(area,context):
+    drawing_area(area)
+    cairo_context(context)
     drawall()
 
 
@@ -282,14 +306,14 @@ def button_with_mnemonic_from_stock(labtxt,stock_id,cb=None):
     image=gtk.Image.new_from_stock(stock_id,1)
     label=gtk.Label(labtxt)
     label.set_use_underline(True)
-    box.pack_start(image,0,0,3)   
+    box.pack_start(image,0,0,3)
     box.pack_start(label,0,0,3)
     button=gtk.Button()
     button.add(box)
     if( not cb==None ):
         button.connect("clicked",cb)
-    
-    return button   
+
+    return button
 
 
 
@@ -319,7 +343,7 @@ def label_move(label=None):
 
     label.show_all()
 
-    return label    
+    return label
 
 
 #-----------------------------------------------------------------------------------------
@@ -328,13 +352,6 @@ def fn_label_rate():
 
 
 
-#-----------------------------------------------------------------------------------------
-def drawingarea(area=None):
-    if not area==None:
-        drawingarea.area=area
-    else:
-        area=drawingarea.area
-    return area    
 
 
 #-----------------------------------------------------------------------------------------
