@@ -3,30 +3,68 @@ from gtk_proxy  import gtk
 from gtk_proxy  import gdk
 
 from sizes      import *
-from draw_table import grid
+
 from cell       import figure
 from cell       import topcell
+from cell       import movecount
+
+import draw_ctx
+import draw_table
+import draw_cell
 
 
-FIG_EMPTY =  0
-FIG_X     =  1
-FIG_O     =  2
-FIG_XA    =  3
-FIG_OA    =  4
-FIG_XT    =  5
-FIG_OT    =  6
+class draw():
+    pass
 
+draw.topidx=None # last index
+draw.topfig=None
 
-topidx=None    # last index
-topfig=None
-ascx=ord('X')
-asco=ord('O')
+draw.figx='X'
+draw.figo='O'
+draw.queue=False
+
+draw.FIG_EMPTY =  0
+draw.FIG_X     =  1
+draw.FIG_O     =  2
+draw.FIG_XA    =  3
+draw.FIG_OA    =  4
+draw.FIG_XT    =  5
+draw.FIG_OT    =  6
 
 
 #-----------------------------------------------------------------------------------------
 def drawall(deltop=False):
-    grid()
 
+    draw_table.grid()
+    """
+    drawcell(0,0)
+    drawcell(1,1)
+    drawcell(2,2)
+    drawcell(3,3)
+    drawcell(4,4)
+    drawcell(5,5)
+    drawcell(6,6)
+    """
+
+    if( deltop ):
+        draw.topidx=None
+        draw.topfig=None
+
+    tx=draw.topidx
+    tf=draw.topfig
+
+    for cx in range(0,MAXCELLS):
+        if( cx==tx ):
+            drawcell(cx,tf)
+        else:
+            drawcell(cx)
+
+    # törlőd(het)nek    
+    draw.topidx=tx
+    draw.topfig=tf
+ 
+
+        
 
 #-----------------------------------------------------------------------------------------
 def drawcell(cx,fig=None):
@@ -37,17 +75,19 @@ def drawcell(cx,fig=None):
     if( fig==None ):
         fig=figure(cx)
 
-        if( fig==ascx ):
-            fig=FIG_X
-        elif( fig==asco ):
-            fig=FIG_O
+        if( fig==draw.figx ):
+            fig=draw.FIG_X
+        elif( fig==draw.figo ):
+            fig=draw.FIG_O
         else:
-            fig=FIG_EMPTY
+            fig=draw.FIG_EMPTY
         
-        topidx=None
-        topfig=None
+        draw.topidx=None
+        draw.topfig=None
 
-    print("DRAWCELL",x,y,fig)
+    draw_cell.drawcell(x,y,fig)
+
+
 
 #-----------------------------------------------------------------------------------------
 def drawtop():
@@ -55,27 +95,41 @@ def drawtop():
     top=topcell()
 
     if( top==None ):
+        draw_ctx.drawing_area().queue_draw()
         return None
 
     fig=figure(top)
-    print("drawtop",top,fig, ascx, asco)
 
-    if( fig==ascx ):
-        fig=FIG_XT
-        topidx=top
-        topfig=fig
+    if( fig==draw.figx ):
+        fig=draw.FIG_XT
+        draw.topidx=top
+        draw.topfig=fig
 
-    elif( fig==asco ):
-        fig=FIG_OT
-        topidx=top
-        topfig=fig
+    elif( fig==draw.figo ):
+        fig=draw.FIG_OT
+        draw.topidx=top
+        draw.topfig=fig
 
     else:
-        fig=FIG_EMPTY
-        topidx=None
-        topfig=None
+        fig=draw.FIG_EMPTY
+        draw.topidx=None
+        draw.topfig=None
 
     drawcell(top,fig)
+    draw_ctx.drawing_area().queue_draw()
+
+    return None
+
+
+#-----------------------------------------------------------------------------------------
+def drawclean(flag=None):
+    if( not flag==None  ):
+        drawclean.flag=flag
+    elif( drawclean.flag ):
+        drawall()
+        drawclean.flag=False
+
+drawclean.flag=False # static
 
 
 #-----------------------------------------------------------------------------------------

@@ -3,38 +3,14 @@ import cairo
 
 from sizes import *
 
+from draw_ctx   import drawing_area
+from draw_ctx   import cairo_context
 
-#-----------------------------------------------------------------------------------------
-def drawing_area(area=None):
-    if not area==None:
-        drawing_area.area=area
-    else:
-        area=drawing_area.area
-    return area    
+from color      import draw_black
+from color      import draw_white
+from color      import draw_empty
+from color      import draw_backgr
 
-
-def cairo_context(context=None):
-    if not context==None:
-        cairo_context.context=context
-    else:
-        context=cairo_context.context
-    return context
-
-
-#-----------------------------------------------------------------------------------------
-def draw_black(context):
-    context.set_source_rgb(0,0,0)
-
-def draw_white(context):
-    context.set_source_rgb(1,1,1)
-
-def draw_empty(context):
-    tabcolor=[0.77,0.66,0.22]
-    context.set_source_rgb(tabcolor[0],tabcolor[1],tabcolor[2])
-
-def draw_backgr(context):
-    bc=0xc8/256.0
-    context.set_source_rgb(bc,bc,bc)
 
 
 #-----------------------------------------------------------------------------------------

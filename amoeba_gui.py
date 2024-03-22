@@ -12,16 +12,23 @@ from pvalue     import *
 
 import draw_icon
 
-from draw       import *
-from draw_table import drawing_area
-from draw_table import cairo_context
+from draw_ctx   import drawing_area
+from draw_ctx   import cairo_context
+from draw       import drawall
+from draw       import drawcell
+from draw       import drawtop
+from draw       import drawclean
 
-from twostatelabel import *
+from twostatlab import *
 
 
 from cell       import cell
 from cell       import forw
+from cell       import back
 from cell       import movecount
+from cell       import markmovecount
+from cell       import figure
+from cell       import topcell
 
 #-----------------------------------------------------------------------------------------
 def hbox(parent,expand=True,fill=True,padding=0):
@@ -232,38 +239,39 @@ def main_window():
 #-----------------------------------------------------------------------------------------
 #-----------------------------------------------------------------------------------------
 def cb_draw(area,context):
+    #print("DRAW",area,context)
     drawing_area(area)
     cairo_context(context)
     drawall()
 
 
 #-----------------------------------------------------------------------------------------
-def cb_button_press(drawing_area,event):
-    #print("BUTTON_PRESS",drawing_area,event)
+def cb_button_press(area,event):
+    #print("BUTTON_PRESS",area,event)
 
     if( pos:=validpos(event) ):
-        #print(pos)
         but,x,y=pos
       
         if( but==1 ): #left
             cx=y*TABLESIZE+x
             forw(cx)
             drawtop()
-            #cell.cells[cx].out()
-            #print( cell.movecount )
             
         elif( but==3 ): #right
-            pass
+            drawclean(True)
+    
 
 #-----------------------------------------------------------------------------------------
 def cb_button_release(drawing_area,e):
+    #nem jo ide
     #print("BUTTON_RELEASE",drawing_area,e)
     pass
 
 
 #-----------------------------------------------------------------------------------------
 def cb_motion_notify(drawing_area,e):
-    print("MOTION_NOTIFY",drawing_area,e)
+    #nem jo ide
+    #print("MOTION_NOTIFY",drawing_area,e)
     pass
 
 
@@ -275,15 +283,20 @@ def cb_move(button):
 
 #-----------------------------------------------------------------------------------------
 def cb_back(button):
-    print("BACK",button)
-    pass
+    #print("BACK",button)
+    drawclean()
+    if( not (cx:=back())==None ):
+        drawcell(cx)
+        drawtop()
 
 
 #-----------------------------------------------------------------------------------------
 def cb_forward(button):
-    print("FORWARD",button)
-    pass
-
+    #print("FORWARD",button)
+    drawclean()
+    if( not (cx:=forw())==None ):
+        drawcell(cx)
+    drawtop()
 
 #-----------------------------------------------------------------------------------------
 def cb_recalc(button):
@@ -365,22 +378,6 @@ def label_move(label=None):
 
 
 #-----------------------------------------------------------------------------------------
-def fn_label_rate():
-    pass
-
-
-#-----------------------------------------------------------------------------------------
-def movecount():
-    return 0
-
-
-#-----------------------------------------------------------------------------------------
-def topcell():
-    return None
-
-
-
-#-----------------------------------------------------------------------------------------
 def validpos(event):
 
     x,y=event.get_coords()
@@ -399,8 +396,8 @@ def validpos(event):
         return None
     elif( y<0 or TABLESIZE<=y ):
         return None
-#    eleif( figure(y*TABLESIZE+x)!=32 ):
-#        return None
+    elif( figure(y*TABLESIZE+x)!=' ' ):
+        return None
 
     return (but,x,y)
 

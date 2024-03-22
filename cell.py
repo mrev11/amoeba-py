@@ -10,7 +10,7 @@ class cell():
     spiral=[None]*MAXCELLS
     movestack=[None]*MAXCELLS
     movecount=0
-    moveforw=None
+    moveforw=0
     winner=' '
     save_move=[None]*MAXCELLS
     save_count=None
@@ -39,29 +39,58 @@ class cell():
     def out(self):
         print( "count={} row={} col={}".format(self.count, self.row, self.col) )
 
+
     def set(self):
         if( cell.winner==" " and cell.movecount<MAXCELLS ):
 
             cell.movestack[cell.movecount]=self.count
             cell.movecount+=1
-            
-            if( (cell.movecount&1) ):
-                self.figure=ord('O')
+
+            if( (cell.movecount&1)==0 ):
+                self.figure='O'
                 if( self.fieldval[0]>PVALUE_EGY ):
                     cell.winner=self.figure
 
             else:
-                self.figure=ord('X')
+                self.figure='X'
                 if( self.fieldval[1]>PVALUE_EGY ):
                     cell.winner=self.figure
 
             return True
         return False
 
+    def unset():
+        # class method
+        if( cell.movecount>0 ):
+            cell.movecount-=1
+            c=cell.cells[ cell.movestack[cell.movecount] ]
+            c.figure=" "
+            cell.winner=" "
+            return c.count
+        return None
+
 
 #-----------------------------------------------------------------------------------------
-def forw(x):
-    return cell.cells[x].set()
+def forw(x=None):
+
+    if( not x==None ):
+        if( cell.cells[x].set() ):
+            markmovecount()
+            return True
+
+    elif( cell.movecount<cell.moveforw ):
+        c=cell.cells[ cell.movestack[cell.movecount] ]
+        c.set()
+        return True
+
+    return False
+
+
+#-----------------------------------------------------------------------------------------
+def back():
+    cx=cell.unset()
+    print("BACK",cx, movecount())
+    return cx  # cellindex of unset stone or None
 
 
 #-----------------------------------------------------------------------------------------
@@ -70,10 +99,14 @@ def movecount():
 
 
 #-----------------------------------------------------------------------------------------
+def markmovecount():
+    cell.moveforw=cell.movecount
+
+
+#-----------------------------------------------------------------------------------------
 def topcell():
     if( cell.movecount>0 ):
         tc=cell.movestack[cell.movecount-1]
-        #print("TOPCELL",tc)
         return tc
     return None
 
