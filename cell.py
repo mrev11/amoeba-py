@@ -71,10 +71,10 @@ class cell():
 
 
 #-----------------------------------------------------------------------------------------
-def forw(x=None):
+def forw(cx=None):
 
-    if( not x==None ):
-        if( cell.cells[x].set() ):
+    if( not cx==None ):
+        if( cell.cells[cx].set() ):
             markmovecount()
             return True
 
@@ -89,7 +89,6 @@ def forw(x=None):
 #-----------------------------------------------------------------------------------------
 def back():
     cx=cell.unset()
-    print("BACK",cx, movecount())
     return cx  # cellindex of unset stone or None
 
 
