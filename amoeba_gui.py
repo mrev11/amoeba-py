@@ -263,14 +263,14 @@ def cb_button_press(area,event):
 
 #-----------------------------------------------------------------------------------------
 def cb_button_release(drawing_area,e):
-    #nem jo ide
+    #nem jon ide
     #print("BUTTON_RELEASE",drawing_area,e)
     pass
 
 
 #-----------------------------------------------------------------------------------------
 def cb_motion_notify(drawing_area,e):
-    #nem jo ide
+    #nem jon ide
     #print("MOTION_NOTIFY",drawing_area,e)
     pass
 
@@ -338,7 +338,7 @@ def cb_power(button):
 def button_with_mnemonic_from_stock(labtxt,stock_id,cb=None):
     box=gtk.HBox()
     box.set_border_width(2)
-    image=gtk.Image.new_from_stock(stock_id,1)
+    image=gtk.Image.new_from_stock(stock_id,3)
     label=gtk.Label(labtxt)
     label.set_use_underline(True)
     box.pack_start(image,0,0,3)
@@ -382,24 +382,27 @@ def validpos(event):
 
     x,y=event.get_coords()
     flg,but=gdk.EventButton.get_button(event) 
-    #flg mindig True, but=1,2,3 -- bal,köz,jobb
+    #flg mindig True, but=1,2,3 -- bal,közép,jobb
 
-    if( x%CELLSIZE<2 or x%CELLSIZE>CELLSIZE-2 ):
-        return None
-    elif( y%CELLSIZE<2 or y%CELLSIZE>CELLSIZE-2 ):
-        return None
+    x-=ORIGO_X; ix=int(x/CELLSIZE)
+    y-=ORIGO_Y; iy=int(y/CELLSIZE)
 
-    x=int(x/CELLSIZE)-1
-    y=int(y/CELLSIZE)-1
-
-    if( x<0 or TABLESIZE<=x ):
-        return None
-    elif( y<0 or TABLESIZE<=y ):
-        return None
-    elif( figure(y*TABLESIZE+x)!=' ' ):
+    if( ix<0 or TABLESIZE<=ix ):
         return None
 
-    return (but,x,y)
+    elif( iy<0 or TABLESIZE<=iy ):
+        return None
+
+    elif( figure(iy*TABLESIZE+ix)!=' ' ):
+        return None
+
+    elif(abs(x-(ix+0.5)*CELLSIZE)>CELLSIZE/3):
+        return None
+
+    elif(abs(y-(iy+0.5)*CELLSIZE)>CELLSIZE/3):
+        return None
+
+    return (but,ix,iy)
 
 
 #-----------------------------------------------------------------------------------------

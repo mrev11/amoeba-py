@@ -43,21 +43,30 @@ def grid():
     # scale 
 
     cs=CELLSIZE
-    
-    context.set_font_size(alt(cs<=40,16,18))
-    context.select_font_face("Arial",cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD)
+    if( cs<=32 ):
+        fs=12
+    elif( cs<=40 ):
+        fs=14
+    elif( cs<=48 ):
+        fs=16
+    elif( cs<=56 ):
+        fs=18
+    else:
+        fs=20
+    context.set_font_size(fs)
+    #context.select_font_face("Arial",cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_NORMAL)
     
     for i in range(0,TABLESIZE):
         dx=ORIGO_X-cs*0.6-cs*alt(i<10,0,0.1)
-        dy=ORIGO_Y-cs*0.3
+        dy=ORIGO_Y-cs*0.2
         x=dx+(i+1)*cs
         y=dy
         context.move_to(x,y)
         context.show_text(str(1+i))
 
     for i in range(0,TABLESIZE):
-        dx=ORIGO_X-cs*0.6+alt(i==12,0,4)
-        dy=ORIGO_Y-cs*0.3
+        dx=ORIGO_X-cs*0.5+alt(i==12,0,4)
+        dy=ORIGO_Y-cs*0.4
         x=dx
         y=dy+(i+1)*cs
         context.move_to(x,y)
