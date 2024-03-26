@@ -19,8 +19,8 @@ class draw():
 draw.topidx=None # last index
 draw.topfig=None
 
-draw.figx='X'
-draw.figo='O'
+draw.figx=2
+draw.figo=1
 draw.queue=False
 
 draw.FIG_EMPTY =  0

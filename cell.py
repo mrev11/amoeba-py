@@ -1,4 +1,10 @@
 
+import math
+import random
+import ctypes as ct
+
+from ponttab import ponttab
+
 from sizes import *
 from pvalue import *
 
@@ -11,63 +17,229 @@ class cell():
     movestack=[None]*MAXCELLS
     movecount=0
     moveforw=0
-    winner=' '
+    winner=0
     save_move=[None]*MAXCELLS
     save_count=None
     save_forw=None
 
-    # class initializer
-    def init():
+    ########## osztaly fuggvenyek
+
+    def classinit():
+
         for row in range(0,TABLESIZE):
             for col in range(0,TABLESIZE):
                 cell.cells[row*TABLESIZE+col]=cell(row,col)
 
-        #for i in range(MAXCELLS):
-        #    cell.cells[i].out()
+        for n in range(0,MAXCELLS):
+            cell.spiral[n]=n
+            cell.cells[n].modval()
+
+        cell.randomize()
 
 
 
-    # instance initializer
+    def randomize(r=None,c=None):
+        # kiszamitja a spiralt
+
+        if( r==None ):
+            r=TABLESIZE//2
+            c=TABLESIZE//2
+        elif( not c==None ):
+            cx=r
+            r=cx//TABLESIZE
+            r=cx%TABLESIZE
+
+        for cx in range(MAXCELLS):
+            cell.cells[cx].calcdist(r,c)
+
+        cell.spiral.sort(key=lambda x:cell.cells[x].dist)
+
+
+
+    def unset():
+        # leszedi az utolso kovet
+        if( cell.movecount>0 ):
+            cell.movecount-=1
+            c=cell.cells[ cell.movestack[cell.movecount] ]
+            c.figure=0
+            cell.winner=0
+            c.modval()
+            cell.out()
+            return c.count
+        return None
+
+
+    def out():
+        print("----------------------------------------------------------------------------------------")
+        for cx in range(ROWCOL):
+            cell.cells[cx].outc(nl="")
+            print()
+
+
+    ########## objektum metodusok
+
     def __init__(self,row,col):
         self.row=row
         self.col=col
-        self.figure=" "
+        self.dist=0
+        self.figure=0
         self.count=row*TABLESIZE+col
         self.fieldval=[0,0]
+        self.valuedir=[0,0]
+        self.pattern=[(ct.c_int*8)(),(ct.c_int*8)(),(ct.c_int*8)(),(ct.c_int*8)(),]
+        for d in range(4):
+            for p in range(8):
+                self.pattern[d][p]=3
+            
+    def outc(self,nl=None):
+        arrow=(chr(8594), chr(8599), chr(8593), chr(8600))
 
+        fig=' '
+        if( self.figure==1 ):
+            fig='O'
+        elif( self.figure==2 ):
+            fig='X'
+        print( chr(self.row+ord('a')) + chr(self.col+ord('1')), fig, end=" "  )
 
-    def out(self):
-        print( "count={} row={} col={}".format(self.count, self.row, self.col) )
+        for d in range(4):
+            pat=""
+            for p in range(0,8):
+                code=self.pattern[d][p]
+                if( code==0 ):
+                    pat+="-"
+                elif( code==1 ):
+                    pat+="O"
+                elif( code==2 ):
+                    pat+="X"
+                else:
+                    pat+="?"
+            print( " "+arrow[d], pat[0:4]+"."+pat[4:8], end=" ")
+            if( self.figure==0 and (p:=ponttab(self.pattern[d],1))>0 ):
+                print( "%3d" %(p), end=" ")
+            else:
+                print( end="    " )
+            if( self.figure==0 and (p:=ponttab(self.pattern[d],2))>0 ):
+                print( "%3d" %(p), end=" ")
+            else:
+                print( end="    " )
+
+        if( nl==None ):
+            print()  
 
 
     def set(self):
-        if( cell.winner==" " and cell.movecount<MAXCELLS ):
+        # felteszi magat a tablara
 
+        if( cell.winner==0 and cell.movecount<ROWCOL ):
             cell.movestack[cell.movecount]=self.count
             cell.movecount+=1
 
             if( (cell.movecount&1)==0 ):
-                self.figure='O'
+                self.figure=1
                 if( self.fieldval[0]>PVALUE_EGY ):
                     cell.winner=self.figure
 
             else:
-                self.figure='X'
+                self.figure=2
                 if( self.fieldval[1]>PVALUE_EGY ):
                     cell.winner=self.figure
 
+            self.modval()
+            cell.out()
             return True
         return False
 
-    def unset():
-        # class method
-        if( cell.movecount>0 ):
-            cell.movecount-=1
-            c=cell.cells[ cell.movestack[cell.movecount] ]
-            c.figure=" "
-            cell.winner=" "
-            return c.count
-        return None
+
+
+    def calcdist(self,r,c):
+        # tavolsag r,c-tol
+        d=math.sqrt( (self.row-r)**2 + (self.col-c)**2 )
+        self.dist=d+ord(random.randbytes(1))/512.0
+
+
+    def modval(self):
+
+        ix=(-4,-3,-2,-1,1,2,3,4)
+
+        ### kelet
+        j=8
+        for i in ix:
+            j-=1
+            x=self.count+i
+            if( x<0 or ROWCOL<=x ):
+                continue
+            c=cell.cells[x]
+            if( not c.row==self.row ):
+                continue
+            c.pattern[0][j]=self.figure
+            if( c.figure==0 ):
+                c.calcval()
+
+        ### észak-kelet
+        j=8
+        for i in ix:
+            j-=1
+            x=self.count-i*(MAXCOL-1)
+            if( x<0 or ROWCOL<=x ):
+                continue
+            c=cell.cells[x]
+            if( not c.row+c.col==self.row+self.col ):
+                continue
+            c.pattern[1][j]=self.figure
+            if( c.figure==0 ):
+                c.calcval()
+
+        ### észak
+        j=8
+        for i in ix:
+            j-=1
+            x=self.count-i*(MAXCOL)
+            if( x<0 or ROWCOL<=x ):
+                continue
+            c=cell.cells[x]
+            if( not c.col==self.col ):
+                continue
+            c.pattern[2][j]=self.figure
+            if( c.figure==0 ):
+                c.calcval()
+
+        ### dél-kelet
+        j=8
+        for i in ix:
+            j-=1
+            x=self.count+i*(MAXCOL+1)
+            if( x<0 or ROWCOL<=x ):
+                continue
+            c=cell.cells[x]
+            if( not c.row-c.col==self.row-self.col ):
+                continue
+            c.pattern[3][j]=self.figure
+            if( c.figure==0 ):
+                c.calcval()
+
+
+    def calcval(self):
+
+        self.fieldval[0]=0
+        self.fieldval[1]=0
+        self.valuedir[0]=-1
+        self.valuedir[1]=-1
+
+        p0=0
+        p1=0
+        for dir in range(4):
+            p=ponttab(self.pattern[dir],'O')
+
+            self.fieldval[0]+=p
+            if( p>p0 ):
+                p0=p;
+                self.valuedir[0]=dir;
+
+            p=ponttab(self.pattern[dir],'X');
+            self.fieldval[1]+=p;
+            if( p>p1 ):
+                p1=p;
+                self.valuedir[1]=dir;
 
 
 #-----------------------------------------------------------------------------------------

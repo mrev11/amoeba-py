@@ -3,7 +3,6 @@
 from gtk_proxy  import gtk
 from gtk_proxy  import gdk
 
-from inspect    import inspect
 
 from version    import *
 from sizes      import *
@@ -251,14 +250,15 @@ def cb_button_press(area,event):
 
     if( pos:=validpos(event) ):
         but,x,y=pos
+        cx=y*TABLESIZE+x
       
         if( but==1 ): #left
-            cx=y*TABLESIZE+x
             forw(cx)
             drawtop()
             
         elif( but==3 ): #right
             drawclean(True)
+            cell.cells[cx].outc()
     
 
 #-----------------------------------------------------------------------------------------
@@ -393,7 +393,7 @@ def validpos(event):
     elif( iy<0 or TABLESIZE<=iy ):
         return None
 
-    elif( figure(iy*TABLESIZE+ix)!=' ' ):
+    elif( figure(iy*TABLESIZE+ix)!=0 ):
         return None
 
     elif(abs(x-(ix+0.5)*CELLSIZE)>CELLSIZE/3):

@@ -17,7 +17,8 @@ from amoeba_gui import main_window
 # print( POW4 )
 # print( PVALUE_INFIN )
 
-cell.init()
+cell.classinit()
+cell.out()
 
 
 main_window()

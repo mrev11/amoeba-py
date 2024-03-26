@@ -1,0 +1,3 @@
+#!/bin/bash
+c++ pattern.cpp -o pattern.exe
+pattern.exe >pattern_value.py
