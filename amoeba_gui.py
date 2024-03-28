@@ -3,6 +3,7 @@
 from gtk_proxy  import gtk
 from gtk_proxy  import gdk
 
+import sys
 
 from version    import *
 from sizes      import *
@@ -27,47 +28,14 @@ from cell       import figure
 from cell       import topcell
 
 
-from game_over  import *
-from thinklabel import *
+from box        import *
+from button     import *
 from envparam   import *
-from pos2rc     import *
+from game_over  import *
 from go         import *
-
-
-
-#-----------------------------------------------------------------------------------------
-def hbox(parent,expand=True,fill=True,padding=0):
-    frm=gtk.Frame()
-    box=gtk.HBox()
-    box.set_size_request(100,100)
-    frm.add(box)
-    parent.pack_start(frm,expand,fill,padding)
-    return box
-
-def vbox(parent,expand=True,fill=True,padding=0):
-    frm=gtk.Frame()
-    box=gtk.VBox()
-    box.set_size_request(100,100)
-    frm.add(box)
-    parent.pack_start(frm,expand,fill,padding)
-    return box
-
-def xhbox(parent,expand=True,fill=True,padding=0):
-    box=gtk.HBox()
-    box.set_size_request(100,100)
-    parent.pack_start(box,expand,fill,padding)
-    return box
-
-def xvbox(parent,expand=True,fill=True,padding=0):
-    box=gtk.VBox()
-    box.set_size_request(100,100)
-    parent.pack_start(box,expand,fill,padding)
-    return box
-
-# sajat boxok
-# ideiglenesen meretet kap
-# ideiglenesen bordert kap
-# fejleszteskor latszodjon, hol van
+from pos2rc     import *
+from thinklabel import *
+from validpos   import *
 
 
 #-----------------------------------------------------------------------------------------
@@ -76,7 +44,7 @@ def main_window():
     window=gtk.Window()
     window.set_title(VERSION)
     window.set_icon(draw_icon.pixbuf())
-    window.connect("destroy",gtk.main_quit)
+    window.connect("destroy",cb_destroy)
 
     window.set_border_width(16)
     window.set_resizable(False)
@@ -141,14 +109,10 @@ def main_window():
     area.set_events(mask)
 
     hbox_foot=hbox(vboxlef)
-    vbox_move=vbox(hbox_foot)
-    vbox_turn=vbox(hbox_foot)
-    vbox_rate=vbox(hbox_foot)
-    
-    vbox_move.add(gtk.Label("Last move:"))
-    vbox_turn.add(gtk.Label("Turn:"))
-    vbox_rate.add(gtk.Label("Rating:"))
-    
+    vbox_move=vbox(hbox_foot); main_window.hlab_move=hbox(vbox_move); label_move()
+    vbox_turn=vbox(hbox_foot); main_window.hlab_turn=hbox(vbox_turn); label_turn()
+    vbox_rate=vbox(hbox_foot); main_window.hlab_rate=hbox(vbox_rate); label_rate()
+
 
     #=============================
     # vboxsep
@@ -207,6 +171,7 @@ def main_window():
     hbox_save.add(button_with_mnemonic_from_stock("_Save","gtk-save",cb_save))
 
     hbox_info.add(check:=gtk.CheckButton.new_with_mnemonic("Info"))
+    check.set_active(True)
     check.connect("clicked",cb_info)
 
     hbox_powr.add(combo:=gtk.ComboBoxText())
@@ -242,14 +207,22 @@ def main_window():
     combo.set_active(0)
     combo.connect("changed",cb_power)
 
-    window.show_all()
-    gtk.main()
+    return window
+
 
 
 #-----------------------------------------------------------------------------------------
+def cb_destroy(window=None):
+    gtk.main_quit
+    sys.exit()
+
+#-----------------------------------------------------------------------------------------
+def cb_expose(*arg):
+    print("EXPOSE",arg)
+
 #-----------------------------------------------------------------------------------------
 def cb_draw(area,context):
-    print("DRAW",area,context)
+    #print("DRAW",area,context)
     drawing_area(area)
     cairo_context(context)
     drawall()
@@ -262,15 +235,22 @@ def cb_button_press(area,event):
     if( pos:=validpos(event) ):
         but,x,y=pos
         cx=y*TABLESIZE+x
-      
+
         if( but==1 ): #left
             forw(cx)
             drawtop()
-            
+            label_move()
+            label_turn()
+            label_rate()
+            markmovecount()
+            if( cell.winner==0 ):
+                cb_move()
+                pass
+
         elif( but==3 ): #right
             drawclean(True)
             #cell.cells[cx].outc()
-    
+
 
 #-----------------------------------------------------------------------------------------
 def cb_button_release(drawing_area,e):
@@ -287,8 +267,8 @@ def cb_motion_notify(drawing_area,e):
 
 
 #-----------------------------------------------------------------------------------------
-def cb_move(button):
-    print("MOVE",button)
+def cb_move(button=None):
+    #print("MOVE",button)
 
     cp=True # egyszer mindenkepp
 
@@ -305,10 +285,10 @@ def cb_move(button):
         drawing_area().set_sensitive(True)
         thinklabel(True)
         markmovecount()
-        #label_move()
-        
+        label_move()
+
         cp=continuous_play()
-            
+
 
 #-----------------------------------------------------------------------------------------
 def cb_back(button):
@@ -318,6 +298,10 @@ def cb_back(button):
         drawcell(cx)
         drawtop()
 
+    label_move()
+    label_turn()
+    label_rate()
+
 
 #-----------------------------------------------------------------------------------------
 def cb_forward(button):
@@ -326,6 +310,10 @@ def cb_forward(button):
     if( not (cx:=forw())==None ):
         drawcell(cx)
     drawtop()
+
+    label_move()
+    label_turn()
+    label_rate()
 
 #-----------------------------------------------------------------------------------------
 def cb_recalc(button):
@@ -363,70 +351,63 @@ def cb_power(button):
 
 
 #-----------------------------------------------------------------------------------------
-#-----------------------------------------------------------------------------------------
-def button_with_mnemonic_from_stock(labtxt,stock_id,cb=None):
-    box=gtk.HBox()
-    box.set_border_width(2)
-    image=gtk.Image.new_from_stock(stock_id,3)
-    label=gtk.Label(labtxt)
-    label.set_use_underline(True)
-    box.pack_start(image,0,0,3)
-    box.pack_start(label,0,0,3)
-    button=gtk.Button()
-    button.add(box)
-    if( not cb==None ):
-        button.connect("clicked",cb)
-
-    return button
-
-
-#-----------------------------------------------------------------------------------------
 def label_move():
 
-    lab=label_move.label
+    hlab=main_window.hlab_move
     mov=movecount()
     top=topcell()
 
-    if( not top==None ):
-        x="XXX "#pos2rc(top)
-        lab.set_markup( "Last move: <b>"+str(mov)+":"+x+"</b>" )
-        lab.set_use_markup(True)
-    else:
-        lab.set_text( "Last move: <b>"+str(mov)+"</b>" )
+    children=hlab.get_children()
+    if( len(children)==0 ):
+        hlab.pack_start(gtk.Label(""),0,0,20) #indent
+        hlab.pack_start(gtk.Label("Last move:"),0,0,10)
+        hlab.pack_start(label:=gtk.Label("move"),0,0,0); label.set_size_request(40,-1)
+        children=hlab.get_children()
 
-    lab.show_all()
-
-    return label_move.label
-
-label_move.label=gtk.Label("Last move:")
+    label=children[2]
+    x="" if(top==None) else "."+pos2rc(top)
+    label.set_markup( "<b>"+str(mov)+x+"</b>" )
 
 
 #-----------------------------------------------------------------------------------------
-def validpos(event):
+def label_turn():
 
-    x,y=event.get_coords()
-    flg,but=gdk.EventButton.get_button(event) 
-    #flg mindig True, but=1,2,3 -- bal,közép,jobb
+    hlab=main_window.hlab_turn
+    mov=movecount()
 
-    x-=ORIGO_X; ix=int(x/CELLSIZE)
-    y-=ORIGO_Y; iy=int(y/CELLSIZE)
+    children=hlab.get_children()
+    if( len(children)==0 ):
+        hlab.pack_start(gtk.Label(""),0,0,10) #indent
+        hlab.pack_start(gtk.Label("Turn:"),0,0,10)
+        hlab.pack_start(gtk.Label("circle"),0,0,0)
+        children=hlab.get_children()
 
-    if( ix<0 or TABLESIZE<=ix ):
-        return None
+    circl=children[2]
+    hlab.remove(circl)
+    circl=label_turn.black if(mov%2==0) else label_turn.white
+    hlab.pack_start(circl,0,0,0)
+    circl.show()
 
-    elif( iy<0 or TABLESIZE<=iy ):
-        return None
-
-    elif( figure(iy*TABLESIZE+ix)!=0 ):
-        return None
-
-    elif(abs(x-(ix+0.5)*CELLSIZE)>CELLSIZE/3):
-        return None
-
-    elif(abs(y-(iy+0.5)*CELLSIZE)>CELLSIZE/3):
-        return None
-
-    return (but,ix,iy)
+label_turn.black=circle_image(CELLSIZE,(0,0,0),(0xb8/256,0xb8/256,0xb8/256))
+label_turn.white=circle_image(CELLSIZE,(1,1,1),(0xb8/256,0xb8/256,0xb8/256))
 
 
 #-----------------------------------------------------------------------------------------
+def label_rate():
+
+    hlab=main_window.hlab_rate
+    mov=movecount()
+
+    children=hlab.get_children()
+    if( len(children)==0 ):
+        hlab.pack_start(gtk.Label(""),0,0,10) #indent
+        hlab.pack_start(gtk.Label("Rating:"),0,0,10)
+        hlab.pack_start(gtk.Label("rate"),0,0,0)
+        children=hlab.get_children()
+
+    label=children[2]
+    label.set_markup( "<b>"+str(mov)+"</b>" ) # ideiglenesen
+
+
+#-----------------------------------------------------------------------------------------
+

@@ -5,6 +5,7 @@ from draw_circle import circle_image
 from sizes import *
 
 
+
 #-----------------------------------------------------------------------------------------
 class twostatelabel(gtk.HBox):
 
@@ -48,6 +49,7 @@ class twostatelabel(gtk.HBox):
 
 
         self.show_all()
+        
 
         # A GTK magatol csak akkor rajzolja ujra a widgetet,
         # amikor a program visszater a cb fuggvenybol.
@@ -56,5 +58,6 @@ class twostatelabel(gtk.HBox):
 
         while(gtk.events_pending()):
             gtk.main_iteration()
-        
+
+
 #-----------------------------------------------------------------------------------------
