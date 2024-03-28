@@ -13,16 +13,19 @@ class twostatelabel(gtk.HBox):
 
     def __init__(self,state,text1,text2):
         gtk.HBox.__init__(self)
-        self._state=state
+        self.state=state
         self.image=None
         self.label=None
         self.active_state_text=text1
         self.passive_state_text=text2
-        self.set_state(self._state)
+        self.set_state(state)
+
+    def get_state(self):
+        return self.state
 
     def set_state(self,state):
-        self._state=not state
-        
+        self.state=state
+
         if( not self.image==None ):
             self.remove(self.image)
             self.image=None
@@ -30,20 +33,28 @@ class twostatelabel(gtk.HBox):
         if( not self.label==None ):
             self.remove(self.label)
             self.label=None
-        
-        if( self._state ):
-            self.label=gtk.Label(self.passive_state_text)
-            self.image=twostatelabel.image_red
-        else:
+
+        if( self.state ):
+            #print("green")
             self.label=gtk.Label(self.active_state_text)
             self.image=twostatelabel.image_green
+        else:
+            #print("red")
+            self.label=gtk.Label(self.passive_state_text)
+            self.image=twostatelabel.image_red
 
         self.pack_start(self.image,False,False,3)
         self.pack_start(self.label,False,False,3)
-        
-        self.show_all()
-        #gtk.main_stabilize()
-        
 
-#-----------------------------------------------------------------------------------------
+
+        self.show_all()
+
+        # A GTK magatol csak akkor rajzolja ujra a widgetet,
+        # amikor a program visszater a cb fuggvenybol.
+        # Futas kozben igy lehet kikenyszeriteni az ujrarajzolast
+        # (CCCGTK-ban erre kulon fuggveny van: gtk.main_stabilize):
+
+        while(gtk.events_pending()):
+            gtk.main_iteration()
         
+#-----------------------------------------------------------------------------------------

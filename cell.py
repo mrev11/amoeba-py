@@ -44,10 +44,10 @@ class cell():
         if( r==None ):
             r=TABLESIZE//2
             c=TABLESIZE//2
-        elif( not c==None ):
+        elif( c==None ):
             cx=r
             r=cx//TABLESIZE
-            r=cx%TABLESIZE
+            c=cx%TABLESIZE
 
         for cx in range(MAXCELLS):
             cell.cells[cx].calcdist(r,c)
@@ -64,7 +64,7 @@ class cell():
             c.figure=0
             cell.winner=0
             c.modval()
-            cell.out()
+            #cell.out()
             return c.count
         return None
 
@@ -145,7 +145,7 @@ class cell():
                     cell.winner=self.figure
 
             self.modval()
-            cell.out()
+            #cell.out()
             return True
         return False
 

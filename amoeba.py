@@ -18,7 +18,7 @@ from amoeba_gui import main_window
 # print( PVALUE_INFIN )
 
 cell.classinit()
-cell.out()
+#cell.out()
 
 
 main_window()

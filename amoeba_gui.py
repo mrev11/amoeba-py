@@ -18,9 +18,6 @@ from draw       import drawcell
 from draw       import drawtop
 from draw       import drawclean
 
-from twostatlab import *
-
-
 from cell       import cell
 from cell       import forw
 from cell       import back
@@ -28,6 +25,15 @@ from cell       import movecount
 from cell       import markmovecount
 from cell       import figure
 from cell       import topcell
+
+
+from game_over  import *
+from thinklabel import *
+from envparam   import *
+from pos2rc     import *
+from go         import *
+
+
 
 #-----------------------------------------------------------------------------------------
 def hbox(parent,expand=True,fill=True,padding=0):
@@ -138,6 +144,11 @@ def main_window():
     vbox_move=vbox(hbox_foot)
     vbox_turn=vbox(hbox_foot)
     vbox_rate=vbox(hbox_foot)
+    
+    vbox_move.add(gtk.Label("Last move:"))
+    vbox_turn.add(gtk.Label("Turn:"))
+    vbox_rate.add(gtk.Label("Rating:"))
+    
 
     #=============================
     # vboxsep
@@ -152,7 +163,7 @@ def main_window():
 
     hbox_sep0=hbox(vboxrig,False)
     hbox_stat=hbox(vboxrig,False)
-    hbox_stat.add(twostatelabel(False,"Ready","Think"))
+    hbox_stat.add(thinklabel())
 
 
     hbox_sep1=hbox(vboxrig,False)
@@ -238,7 +249,7 @@ def main_window():
 #-----------------------------------------------------------------------------------------
 #-----------------------------------------------------------------------------------------
 def cb_draw(area,context):
-    #print("DRAW",area,context)
+    print("DRAW",area,context)
     drawing_area(area)
     cairo_context(context)
     drawall()
@@ -258,7 +269,7 @@ def cb_button_press(area,event):
             
         elif( but==3 ): #right
             drawclean(True)
-            cell.cells[cx].outc()
+            #cell.cells[cx].outc()
     
 
 #-----------------------------------------------------------------------------------------
@@ -278,8 +289,26 @@ def cb_motion_notify(drawing_area,e):
 #-----------------------------------------------------------------------------------------
 def cb_move(button):
     print("MOVE",button)
-    pass
 
+    cp=True # egyszer mindenkepp
+
+    while( cp and not game_over() ):
+
+        if( movecount()==0 ):
+            cell.randomize()
+        elif( movecount()==1 ):
+            cell.randomize(topcell())
+
+        thinklabel(False)
+        drawing_area().set_sensitive(False)
+        go_move()
+        drawing_area().set_sensitive(True)
+        thinklabel(True)
+        markmovecount()
+        #label_move()
+        
+        cp=continuous_play()
+            
 
 #-----------------------------------------------------------------------------------------
 def cb_back(button):
@@ -352,29 +381,24 @@ def button_with_mnemonic_from_stock(labtxt,stock_id,cb=None):
 
 
 #-----------------------------------------------------------------------------------------
-def label_move(label=None):
-    if not label==None:
-        label_move.label=label
-        print("1",label)
+def label_move():
+
+    lab=label_move.label
+    mov=movecount()
+    top=topcell()
+
+    if( not top==None ):
+        x="XXX "#pos2rc(top)
+        lab.set_markup( "Last move: <b>"+str(mov)+":"+x+"</b>" )
+        lab.set_use_markup(True)
     else:
-        label=label_move.label
-        print("2",label)
+        lab.set_text( "Last move: <b>"+str(mov)+"</b>" )
 
-    m=movecount()
-    x=topcell()
+    lab.show_all()
 
-    if( not x==None ):
-        pass
-        #x:=pos2rc(x)
-        #label_move:set_markup( "Last move: <b>"+m::str::alltrim+":"+x+"</b>" )
-    else:
-        label.set_use_markup(True)
-        label.set_text( "Last move: <b>"+str(m)+"</b>" )
-        print("3",label)
+    return label_move.label
 
-    label.show_all()
-
-    return label
+label_move.label=gtk.Label("Last move:")
 
 
 #-----------------------------------------------------------------------------------------
