@@ -10,6 +10,8 @@ from sizes      import *
 from pow        import *
 from pvalue     import *
 
+import power
+
 import draw_icon
 
 from draw_ctx   import drawing_area
@@ -241,10 +243,10 @@ def cb_button_press(area,event):
             drawtop()
             label_move()
             label_turn()
-            label_rate()
+            #label_rate()
             markmovecount()
             if( cell.winner==0 ):
-                cb_move()
+                #cb_move()
                 pass
 
         elif( but==3 ): #right
@@ -286,6 +288,7 @@ def cb_move(button=None):
         thinklabel(True)
         markmovecount()
         label_move()
+        label_turn()
 
         cp=continuous_play()
 
@@ -346,8 +349,7 @@ def cb_info(button):
 
 #-----------------------------------------------------------------------------------------
 def cb_power(button):
-    print("POWER",button)
-    pass
+    power.setpower(button.get_active_text)
 
 
 #-----------------------------------------------------------------------------------------

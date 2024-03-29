@@ -3,6 +3,7 @@ from gtk_proxy  import gtk
 from gtk_proxy  import gdk
 
 from sizes      import *
+from stabilize  import *
 
 from cell       import figure
 from cell       import topcell
@@ -36,6 +37,7 @@ draw.FIG_OT    =  6
 def drawall(deltop=False):
 
     draw_table.grid()
+
     """
     drawcell(0,0)
     drawcell(1,1)
@@ -86,6 +88,7 @@ def drawcell(cx,fig=None):
         draw.topfig=None
 
     draw_cell.drawcell(x,y,fig)
+    stabilize()
 
 
 
