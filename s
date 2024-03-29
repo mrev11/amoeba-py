@@ -1,2 +1,2 @@
 #!/bin/bash
-amoeba.py 
+amoeba.py   #| tee log-test

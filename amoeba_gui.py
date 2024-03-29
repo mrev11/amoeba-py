@@ -24,7 +24,7 @@ from draw       import drawclean
 from cell       import cell
 from cell       import forw
 from cell       import back
-from cell       import movecount
+from cell       import getmovecount
 from cell       import markmovecount
 from cell       import figure
 from cell       import topcell
@@ -214,6 +214,20 @@ def main_window():
 
 
 #-----------------------------------------------------------------------------------------
+def testpos():
+    forw(rowcol2cx(3,2)); drawtop()
+    forw(rowcol2cx(5,2)); drawtop()
+    forw(rowcol2cx(3,3)); drawtop()
+    forw(rowcol2cx(5,3)); drawtop()
+    forw(rowcol2cx(3,4)); drawtop()
+    forw(rowcol2cx(5,4)); drawtop()
+    forw(rowcol2cx(3,5)); drawtop()
+    label_move()
+    label_turn()
+    markmovecount()
+
+
+#-----------------------------------------------------------------------------------------
 def cb_destroy(window=None):
     gtk.main_quit
     sys.exit()
@@ -250,8 +264,8 @@ def cb_button_press(area,event):
                 pass
 
         elif( but==3 ): #right
-            drawclean(True)
-            #cell.cells[cx].outc()
+            #drawclean(True)
+            cell.cells[cx].outc()
 
 
 #-----------------------------------------------------------------------------------------
@@ -276,9 +290,9 @@ def cb_move(button=None):
 
     while( cp and not game_over() ):
 
-        if( movecount()==0 ):
+        if( getmovecount()==0 ):
             cell.randomize()
-        elif( movecount()==1 ):
+        elif( getmovecount()==1 ):
             cell.randomize(topcell())
 
         thinklabel(False)
@@ -327,6 +341,7 @@ def cb_recalc(button):
 #-----------------------------------------------------------------------------------------
 def cb_new(button):
     print("NEW",button)
+    testpos()
     pass
 
 
@@ -356,7 +371,7 @@ def cb_power(button):
 def label_move():
 
     hlab=main_window.hlab_move
-    mov=movecount()
+    mov=getmovecount()
     top=topcell()
 
     children=hlab.get_children()
@@ -375,7 +390,7 @@ def label_move():
 def label_turn():
 
     hlab=main_window.hlab_turn
-    mov=movecount()
+    mov=getmovecount()
 
     children=hlab.get_children()
     if( len(children)==0 ):
@@ -398,7 +413,7 @@ label_turn.white=circle_image(CELLSIZE,(1,1,1),(0xb8/256,0xb8/256,0xb8/256))
 def label_rate():
 
     hlab=main_window.hlab_rate
-    mov=movecount()
+    mov=getmovecount()
 
     children=hlab.get_children()
     if( len(children)==0 ):

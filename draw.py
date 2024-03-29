@@ -7,7 +7,6 @@ from stabilize  import *
 
 from cell       import figure
 from cell       import topcell
-from cell       import movecount
 
 import draw_ctx
 import draw_table
@@ -37,16 +36,6 @@ draw.FIG_OT    =  6
 def drawall(deltop=False):
 
     draw_table.grid()
-
-    """
-    drawcell(0,0)
-    drawcell(1,1)
-    drawcell(2,2)
-    drawcell(3,3)
-    drawcell(4,4)
-    drawcell(5,5)
-    drawcell(6,6)
-    """
 
     if( deltop ):
         draw.topidx=None

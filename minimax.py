@@ -1,7 +1,11 @@
 
 import power
 from pow import *
-from movegen1 import *
+
+import movegen1 as movegen
+import cell
+
+from pos2rc import *
 
 #-----------------------------------------------------------------------------------------
 def data():
@@ -33,6 +37,8 @@ def xbest():
     return data.xbest
 
 
+
+
 #-----------------------------------------------------------------------------------------
 def minimax(depth,alfa,beta,bestline,forced_count):
     #print(depth,alfa,beta,bestline,forced_count)
@@ -54,22 +60,24 @@ def minimax(depth,alfa,beta,bestline,forced_count):
     depth+=1
     
     if( depth>len(width) ):
-        movegen(10)
+        movegen.movegen(10)
         vopt=posvalue()
         bestline=[]             ### ez refes!???
         return vopt
 
-    candidate_move=movegen(width[depth-1])
-
-    print("HOPP")
-    data()    
-
+    candidate_move=movegen.movegen(width[depth-1])  # ==len(movegen.data.best)
+    
+    prnbest()
+    
     return 0
 
 
-
-
-
+#-----------------------------------------------------------------------------------------
+def prnbest(): 
+    print( "turn=" + ("black" if (cell.getmovecount()&1)==0 else "white") )
+    print( "oppo=" + ("black" if (cell.getmovecount()&1)!=0 else "white") )
+    for x,v in enumerate(movegen.data.best):
+        print(x, pos2rc(v[0]), v)
 
 
 #-----------------------------------------------------------------------------------------

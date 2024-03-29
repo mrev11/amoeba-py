@@ -8,7 +8,7 @@ from pvalue     import *
 from draw       import drawcell
 
 from cell       import topcell
-from cell       import movecount
+from cell       import getmovecount
 
 from minimax    import minimax
 
@@ -29,7 +29,7 @@ def go_move():
         drawcell(topcell())
         #stabilize()
 
-    curlev=setwidth(movecount())
+    curlev=setwidth(getmovecount())
     v=minimax(0,-PVALUE_INFIN,PVALUE_INFIN,bestline,0)
 
 

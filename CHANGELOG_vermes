@@ -1,3 +1,8 @@
+2024-03-30 movgen1 implementacio
+    cell.movecount() atnevezve ->   cell.getmovecount()
+    cell.outc printeli a fieldval adatokat
+
+
 2024-03-29 minimax elkezdve
 
 2024-03-29 move/turn/rate boxok

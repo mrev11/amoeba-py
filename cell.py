@@ -123,6 +123,18 @@ class cell():
             else:
                 print( end="    " )
 
+  
+        if( self.fieldval[0]+self.fieldval[0]>0 ):
+            if( self.fieldval[0]>0 ):
+                print( "[%4d" %(self.fieldval[0]), end=" ")
+            else:
+                print( end="[     " )
+            if( self.fieldval[1]>0 ):
+                print( "%4d" %(self.fieldval[1]), end="]")
+            else:
+                print( end="    ]" )
+
+  
         if( nl==None ):
             print()  
 
@@ -228,14 +240,14 @@ class cell():
         p0=0
         p1=0
         for dir in range(4):
-            p=ponttab(self.pattern[dir],'O')
+            p=ponttab(self.pattern[dir],1)
 
             self.fieldval[0]+=p
             if( p>p0 ):
                 p0=p;
                 self.valuedir[0]=dir;
 
-            p=ponttab(self.pattern[dir],'X');
+            p=ponttab(self.pattern[dir],2);
             self.fieldval[1]+=p;
             if( p>p1 ):
                 p1=p;
@@ -265,7 +277,7 @@ def back():
 
 
 #-----------------------------------------------------------------------------------------
-def movecount():
+def getmovecount():
     return cell.movecount
 
 
