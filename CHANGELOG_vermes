@@ -1,3 +1,9 @@
+2024-03-30 stabilize() atkerult a draw modulba;
+   FIGYELEM: 
+   stabilize()-t nem szabad a cb_draw-bol meghivni
+   mert a cb_draw vegtelen rekurziv hivasat okozza
+
+
 2024-03-30 movgen1 implementacio
     cell.movecount() atnevezve ->   cell.getmovecount()
     cell.outc printeli a fieldval adatokat

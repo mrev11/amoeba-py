@@ -36,7 +36,7 @@ data.best=[]
 #-----------------------------------------------------------------------------------------
 def prnbest():
     print( "turn=" + ("black" if (cell.movecount&1)==0 else "white") )
-   #print( "oppo=" + ("black" if (cell.movecount&1)!=0 else "white") )
+    print( "oppo=" + ("black" if (cell.movecount&1)!=0 else "white") )
     for x,v in enumerate(data.best):
         print(x, pos2rc(v[0]), v)
 
@@ -48,7 +48,7 @@ def movegen(total):
     data.best.clear()
 
     if( cell.winner!=0 ):
-        return 0
+        return data.best
 
     turn=1 if (cell.movecount&1)==0 else 0
     oppo=1 if (cell.movecount&1)!=0 else 0
@@ -70,20 +70,20 @@ def movegen(total):
         vo=c.fieldval[oppo]
         vs=vt+vo
         
-        if( vs<=minv ):
-            # erdektelen
-            continue
-    
         if( vt>=PVALUE_EGY ):
             # azonnali nyeres lehetsege
             data.best=(cx,vs,vt,vo)
             #prnbest()
-            return 1
+            return data.best
         
         if( maxoppo>=PVALUE_EGY ):
             # azonnali vesztes fenyeget
             continue    
-        
+
+        if( vs<=minv ):
+            # erdektelen
+            continue
+       
         maxturn=max(maxturn,vt)    
         maxoppo=max(maxoppo,vo)    
         
@@ -106,7 +106,7 @@ def movegen(total):
             if( v[VS]>=PVALUE_EGY ):
                 data.best=[v]
                 #prnbest()
-                return 1
+                return data.best
     
 
     if( maxoppo>=PVALUE_KET2 ):
@@ -126,11 +126,16 @@ def movegen(total):
     data.best.sort(reverse=True, key=lambda v:v[VS])
 
     #prnbest()
-    return cnt
+    return data.best
             
+
 #-----------------------------------------------------------------------------------------
-            
-            
-            
-            
-            
+def posvalue():
+    return 0
+
+
+
+
+
+
+#-----------------------------------------------------------------------------------------

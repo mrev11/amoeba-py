@@ -246,7 +246,7 @@ def cb_draw(area,context):
 
 #-----------------------------------------------------------------------------------------
 def cb_button_press(area,event):
-    #print("BUTTON_PRESS",area,event)
+    print("BUTTON_PRESS",area,event)
 
     if( pos:=validpos(event) ):
         but,x,y=pos
@@ -271,20 +271,20 @@ def cb_button_press(area,event):
 #-----------------------------------------------------------------------------------------
 def cb_button_release(drawing_area,e):
     #nem jon ide
-    #print("BUTTON_RELEASE",drawing_area,e)
+    print("BUTTON_RELEASE",drawing_area,e)
     pass
 
 
 #-----------------------------------------------------------------------------------------
 def cb_motion_notify(drawing_area,e):
     #nem jon ide
-    #print("MOTION_NOTIFY",drawing_area,e)
+    print("MOTION_NOTIFY",drawing_area,e)
     pass
 
 
 #-----------------------------------------------------------------------------------------
 def cb_move(button=None):
-    #print("MOVE",button)
+    print("MOVE",button)
 
     cp=True # egyszer mindenkepp
 
@@ -309,7 +309,7 @@ def cb_move(button=None):
 
 #-----------------------------------------------------------------------------------------
 def cb_back(button):
-    #print("BACK",button)
+    print("BACK",button)
     drawclean()
     if( not (cx:=back())==None ):
         drawcell(cx)
@@ -322,7 +322,7 @@ def cb_back(button):
 
 #-----------------------------------------------------------------------------------------
 def cb_forward(button):
-    #print("FORWARD",button)
+    print("FORWARD",button)
     drawclean()
     if( not (cx:=forw())==None ):
         drawcell(cx)
@@ -341,7 +341,7 @@ def cb_recalc(button):
 #-----------------------------------------------------------------------------------------
 def cb_new(button):
     print("NEW",button)
-    testpos()
+    #testpos()
     pass
 
 
@@ -364,7 +364,8 @@ def cb_info(button):
 
 #-----------------------------------------------------------------------------------------
 def cb_power(button):
-    power.setpower(button.get_active_text)
+    print("POWER",button.get_active_text())
+    power.setpower(button.get_active_text())
 
 
 #-----------------------------------------------------------------------------------------

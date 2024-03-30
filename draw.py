@@ -3,7 +3,6 @@ from gtk_proxy  import gtk
 from gtk_proxy  import gdk
 
 from sizes      import *
-from stabilize  import *
 
 from cell       import figure
 from cell       import topcell
@@ -21,7 +20,6 @@ draw.topfig=None
 
 draw.figx=2
 draw.figo=1
-draw.queue=False
 
 draw.FIG_EMPTY =  0
 draw.FIG_X     =  1
@@ -30,6 +28,13 @@ draw.FIG_XA    =  3
 draw.FIG_OA    =  4
 draw.FIG_XT    =  5
 draw.FIG_OT    =  6
+
+
+#-----------------------------------------------------------------------------------------
+def stabilize():
+    draw_ctx.drawing_area().queue_draw()
+    while(gtk.events_pending()):
+        gtk.main_iteration()
 
 
 #-----------------------------------------------------------------------------------------
@@ -77,7 +82,6 @@ def drawcell(cx,fig=None):
         draw.topfig=None
 
     draw_cell.drawcell(x,y,fig)
-    stabilize()
 
 
 

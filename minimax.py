@@ -21,9 +21,9 @@ def data():
         print(v,":",getattr(data,v))
     print("----------")
 
-data.node=None                  # ennyi állást értékelt ki
+data.node=0                     # ennyi állást értékelt ki
 data.xbest=None                 # minimax futása után a legjobb lépés
-data.treshold=None              # ha megközelíti a nyerést, nem keres mégjobbat
+data.treshold=0                 # ha megközelíti a nyerést, nem keres mégjobbat
 data.movestack=None             # csak debug
 
 
@@ -45,7 +45,7 @@ def minimax(depth,alfa,beta,bestline,forced_count):
 
     width=power.width()
     ilevel=1
-    candidate_move=None
+    candidates=None
     n=None
     x=None
     xopt=None
@@ -65,11 +65,15 @@ def minimax(depth,alfa,beta,bestline,forced_count):
         bestline=[]             ### ez refes!???
         return vopt
 
-    candidate_move=movegen.movegen(width[depth-1])  # ==len(movegen.data.best)
+    candidates=movegen.movegen(width[depth-1]) 
+    vopt=movegen.posvalue()
+    data.xbest=candidates[0][0]
     
+    
+    print( candidates )
     prnbest()
     
-    return 0
+    return 
 
 
 #-----------------------------------------------------------------------------------------
