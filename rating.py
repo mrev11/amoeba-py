@@ -1,8 +1,13 @@
+print(__name__)
 
 
-import cell 
+
+import cell
+
 from sizes  import *
 
+
+#-----------------------------------------------------------------------------------------
 class data():
     pass
 
@@ -12,14 +17,15 @@ data.recalc=[None]*MAXCELLS
 
 #-----------------------------------------------------------------------------------------
 def rating_store(rp=None):
-    mc=cell.getmovecount()
-    print( "rating_store", mc)
+    mc=getmovecount()
+    print( "rating_store", mc, rp)
     if( mc==0 ):
         pass
     elif( rp==None ):
         data.rating[mc]=None
     else:
         data.rating[mc]=rp
+
 
 #-----------------------------------------------------------------------------------------
 def rating_load(mc=None):
@@ -32,6 +38,18 @@ def rating_load(mc=None):
         rp=data.rating[mc]
     return rp
     
+
+#-----------------------------------------------------------------------------------------
+def rating_string(mc=None):
+    rp=rating_load(mc)
+    if( rp==None ):
+        rp=""
+    else:
+        r=str(int(rp[0]))
+        p=str(int(rp[1]))
+        rp=r+"/"+p
+    return rp
+
 
 #-----------------------------------------------------------------------------------------
 def rating_reset():

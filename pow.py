@@ -1,3 +1,4 @@
+print(__name__)
 
 
 POW0 = "auto"

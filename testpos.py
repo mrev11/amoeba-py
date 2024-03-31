@@ -1,3 +1,4 @@
+print(__name__)
 
 import time
 from pos2rc import *

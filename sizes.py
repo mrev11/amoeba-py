@@ -1,3 +1,4 @@
+print(__name__)
 
 
 TABLESIZE=12

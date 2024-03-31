@@ -1,4 +1,4 @@
-#!/bin/python
+print(__name__)
 
 import gi
 gi.require_version("Gtk", "3.0")

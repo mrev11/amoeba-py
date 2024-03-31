@@ -1,4 +1,5 @@
-#!/bin/python
+print(__name__)
+
 
 from gtk_proxy  import gtk
 from gtk_proxy  import gdk
@@ -10,7 +11,8 @@ from version    import *
 from sizes      import *
 from pow        import *
 from pvalue     import *
-from testpos    import  *
+from testpos    import *
+from rating     import *
 
 import power
 
@@ -43,6 +45,10 @@ from go         import *
 from pos2rc     import *
 from thinklabel import *
 from validpos   import *
+
+import dirlist
+dirlist.dirlist(dir(cell))
+
 
 
 #-----------------------------------------------------------------------------------------
@@ -249,7 +255,6 @@ def cb_button_press(area,event):
             #stabilize()
             #time.sleep(5)
             markmovecount()
-            print(cell)
             if( cell.winner==0 ):
                 cb_move()
                 pass
@@ -407,17 +412,17 @@ label_turn.white=circle_image(CELLSIZE,(1,1,1),(0xb8/256,0xb8/256,0xb8/256))
 def label_rate():
 
     hlab=main_window.hlab_rate
-    mov=getmovecount()
+    rp=rating_string()
 
     children=hlab.get_children()
     if( len(children)==0 ):
         hlab.pack_start(gtk.Label(""),0,0,10) #indent
         hlab.pack_start(gtk.Label("Rating:"),0,0,10)
-        hlab.pack_start(gtk.Label("rate"),0,0,0)
+        hlab.pack_start(gtk.Label("e"),0,0,0)
         children=hlab.get_children()
 
     label=children[2]
-    label.set_markup( "<b>["+str(mov)+"]</b>" ) # ideiglenesen
+    label.set_markup( "<b>"+rp+"</b>" )
 
 #-----------------------------------------------------------------------------------------
 

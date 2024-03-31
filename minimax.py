@@ -1,3 +1,4 @@
+print(__name__)
 
 from gtk_proxy import gtk
 

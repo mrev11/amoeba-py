@@ -1,3 +1,4 @@
+print(__name__)
 
 
 import time
@@ -24,7 +25,6 @@ from power      import setwidth
 
 from game_over  import drawmeter
 
-
 #-----------------------------------------------------------------------------------------
 def go_recalc():
     time.sleep(1)
@@ -50,7 +50,6 @@ def go_move():
     print( "Turn="+turn(), "Rating="+str(v), "Move="+pos2rc(x), "Nodes="+str(nodes()) )
 
     rating_store((v,curlev))
-    label_rate()
 
     if( x!=None ):
         forw(x)
@@ -67,8 +66,6 @@ def go_move():
             invalidate()
             stabilize()
             time.sleep(wtime)
-
-
 
 
 #-----------------------------------------------------------------------------------------

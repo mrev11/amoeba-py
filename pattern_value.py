@@ -1,3 +1,5 @@
+print(__name__)
+
 pattern_value=[0,
 1,
 0,

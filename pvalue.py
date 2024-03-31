@@ -1,3 +1,4 @@
+print(__name__)
 
 PVALUE_INFIN  =  9999
 PVALUE_EGY    =   100

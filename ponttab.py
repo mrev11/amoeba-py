@@ -1,3 +1,4 @@
+print(__name__)
 
 
 from pattern_value import pattern_value
