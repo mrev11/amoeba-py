@@ -1,3 +1,8 @@
+2024-03-31 
+   mar valamennyire jatszik 
+   nem jo a drawalt() kovek megjelenitese
+   (nem tudom kitalalni, hogyan kell frissiten a drawing area-t)
+
 2024-03-30 stabilize() atkerult a draw modulba;
    FIGYELEM: 
    stabilize()-t nem szabad a cb_draw-bol meghivni

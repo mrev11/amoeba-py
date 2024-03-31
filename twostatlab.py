@@ -56,8 +56,9 @@ class twostatelabel(gtk.HBox):
         # Futas kozben igy lehet kikenyszeriteni az ujrarajzolast
         # (CCCGTK-ban erre kulon fuggveny van: gtk.main_stabilize):
 
-        while(gtk.events_pending()):
-            gtk.main_iteration()
+        # elrontja a frissitest mashol
+        # while(gtk.events_pending()):
+        #    gtk.main_iteration()
 
 
 #-----------------------------------------------------------------------------------------

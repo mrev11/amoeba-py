@@ -4,11 +4,13 @@ from gtk_proxy  import gtk
 from gtk_proxy  import gdk
 
 import sys
+import time
 
 from version    import *
 from sizes      import *
 from pow        import *
 from pvalue     import *
+from testpos    import  *
 
 import power
 
@@ -19,7 +21,10 @@ from draw_ctx   import cairo_context
 from draw       import drawall
 from draw       import drawcell
 from draw       import drawtop
-from draw       import drawclean
+from draw       import drawalt
+from draw       import stabilize
+from draw       import invalidate
+
 
 from cell       import cell
 from cell       import forw
@@ -211,30 +216,11 @@ def main_window():
 
     return window
 
-
-
-#-----------------------------------------------------------------------------------------
-def testpos():
-    forw(rowcol2cx(3,2)); drawtop()
-    forw(rowcol2cx(5,2)); drawtop()
-    forw(rowcol2cx(3,3)); drawtop()
-    forw(rowcol2cx(5,3)); drawtop()
-    forw(rowcol2cx(3,4)); drawtop()
-    forw(rowcol2cx(5,4)); drawtop()
-    forw(rowcol2cx(3,5)); drawtop()
-    label_move()
-    label_turn()
-    markmovecount()
-
-
 #-----------------------------------------------------------------------------------------
 def cb_destroy(window=None):
     gtk.main_quit
     sys.exit()
 
-#-----------------------------------------------------------------------------------------
-def cb_expose(*arg):
-    print("EXPOSE",arg)
 
 #-----------------------------------------------------------------------------------------
 def cb_draw(area,context):
@@ -257,28 +243,30 @@ def cb_button_press(area,event):
             drawtop()
             label_move()
             label_turn()
-            #label_rate()
+            label_rate()
+            invalidate()
+            #stabilize()
+            #time.sleep(5)
             markmovecount()
             if( cell.winner==0 ):
                 #cb_move()
                 pass
 
         elif( but==3 ): #right
-            #drawclean(True)
             cell.cells[cx].outc()
 
 
 #-----------------------------------------------------------------------------------------
-def cb_button_release(drawing_area,e):
+def cb_button_release(drawing_area,event):
     #nem jon ide
-    print("BUTTON_RELEASE",drawing_area,e)
+    #print("BUTTON_RELEASE")
     pass
 
 
 #-----------------------------------------------------------------------------------------
 def cb_motion_notify(drawing_area,e):
     #nem jon ide
-    print("MOTION_NOTIFY",drawing_area,e)
+    #print("MOTION_NOTIFY",drawing_area,e)
     pass
 
 
@@ -296,13 +284,14 @@ def cb_move(button=None):
             cell.randomize(topcell())
 
         thinklabel(False)
-        drawing_area().set_sensitive(False)
+        #drawing_area().set_sensitive(False)
         go_move()
-        drawing_area().set_sensitive(True)
+        #drawing_area().set_sensitive(True)
         thinklabel(True)
         markmovecount()
         label_move()
         label_turn()
+        label_rate()
 
         cp=continuous_play()
 
@@ -310,7 +299,6 @@ def cb_move(button=None):
 #-----------------------------------------------------------------------------------------
 def cb_back(button):
     print("BACK",button)
-    drawclean()
     if( not (cx:=back())==None ):
         drawcell(cx)
         drawtop()
@@ -318,12 +306,13 @@ def cb_back(button):
     label_move()
     label_turn()
     label_rate()
+    invalidate()
+    #stabilize()
 
 
 #-----------------------------------------------------------------------------------------
 def cb_forward(button):
     print("FORWARD",button)
-    drawclean()
     if( not (cx:=forw())==None ):
         drawcell(cx)
     drawtop()
@@ -331,6 +320,9 @@ def cb_forward(button):
     label_move()
     label_turn()
     label_rate()
+
+    invalidate()
+    #stabilize()
 
 #-----------------------------------------------------------------------------------------
 def cb_recalc(button):
@@ -341,7 +333,6 @@ def cb_recalc(button):
 #-----------------------------------------------------------------------------------------
 def cb_new(button):
     print("NEW",button)
-    #testpos()
     pass
 
 
@@ -383,9 +374,8 @@ def label_move():
         children=hlab.get_children()
 
     label=children[2]
-    x="" if(top==None) else "."+pos2rc(top)
+    x="" if(top==None) else ":"+pos2rc(top)
     label.set_markup( "<b>"+str(mov)+x+"</b>" )
-
 
 #-----------------------------------------------------------------------------------------
 def label_turn():
@@ -406,6 +396,7 @@ def label_turn():
     hlab.pack_start(circl,0,0,0)
     circl.show()
 
+
 label_turn.black=circle_image(CELLSIZE,(0,0,0),(0xb8/256,0xb8/256,0xb8/256))
 label_turn.white=circle_image(CELLSIZE,(1,1,1),(0xb8/256,0xb8/256,0xb8/256))
 
@@ -424,8 +415,7 @@ def label_rate():
         children=hlab.get_children()
 
     label=children[2]
-    label.set_markup( "<b>"+str(mov)+"</b>" ) # ideiglenesen
-
+    label.set_markup( "<b>["+str(mov)+"]</b>" ) # ideiglenesen
 
 #-----------------------------------------------------------------------------------------
 

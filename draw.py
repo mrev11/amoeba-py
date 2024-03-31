@@ -2,6 +2,10 @@
 from gtk_proxy  import gtk
 from gtk_proxy  import gdk
 
+import sys
+import traceback 
+#traceback.print_stack()
+
 from sizes      import *
 
 from cell       import figure
@@ -15,8 +19,9 @@ import draw_cell
 class draw():
     pass
 
-draw.topidx=None # last index
-draw.topfig=None
+draw.topidx=None        # utoljara foltett ko indexe
+draw.topfig=None        # utoljara foltett ko tipusa
+
 
 draw.figx=2
 draw.figo=1
@@ -31,53 +36,32 @@ draw.FIG_OT    =  6
 
 
 #-----------------------------------------------------------------------------------------
-def stabilize():
+def invalidate():
     draw_ctx.drawing_area().queue_draw()
-    while(gtk.events_pending()):
-        gtk.main_iteration()
 
 
 #-----------------------------------------------------------------------------------------
-def drawall(deltop=False):
+def stabilize():
+    while(gtk.events_pending()):
+        gtk.main_iteration()
+        #print("draw.stabilize")
 
-    draw_table.grid()
-
-    if( deltop ):
-        draw.topidx=None
-        draw.topfig=None
-
-    tx=draw.topidx
-    tf=draw.topfig
-
-    for cx in range(0,MAXCELLS):
-        if( cx==tx ):
-            drawcell(cx,tf)
-        else:
-            drawcell(cx)
-
-    # törlőd(het)nek    
-    draw.topidx=tx
-    draw.topfig=tf
- 
-
-        
 
 #-----------------------------------------------------------------------------------------
 def drawcell(cx,fig=None):
 
     x=cx%TABLESIZE
     y=cx//TABLESIZE
-    
+
     if( fig==None ):
         fig=figure(cx)
-
         if( fig==draw.figx ):
             fig=draw.FIG_X
         elif( fig==draw.figo ):
             fig=draw.FIG_O
         else:
             fig=draw.FIG_EMPTY
-        
+
         draw.topidx=None
         draw.topfig=None
 
@@ -86,12 +70,37 @@ def drawcell(cx,fig=None):
 
 
 #-----------------------------------------------------------------------------------------
+def drawalt():
+
+    top=topcell()
+    if( top==None ):
+        return None
+
+    fig=figure(top)
+
+    if( fig==draw.figx ):
+        fig=draw.FIG_XA
+        draw.topidx=top
+        draw.topfig=fig
+
+    elif( fig==draw.figo ):
+        fig=draw.FIG_OA
+        draw.topidx=top
+        draw.topfig=fig
+
+    else:
+        fig=draw.FIG_EMPTY
+        draw.topidx=top
+        draw.topfig=fig
+
+    drawcell(top,fig)
+
+
+#-----------------------------------------------------------------------------------------
 def drawtop():
 
     top=topcell()
-
     if( top==None ):
-        draw_ctx.drawing_area().queue_draw()
         return None
 
     fig=figure(top)
@@ -110,23 +119,32 @@ def drawtop():
         fig=draw.FIG_EMPTY
         draw.topidx=None
         draw.topfig=None
-
     drawcell(top,fig)
-    draw_ctx.drawing_area().queue_draw()
-
-    return None
 
 
 #-----------------------------------------------------------------------------------------
-def drawclean(flag=None):
-    if( not flag==None  ):
-        drawclean.flag=flag
-    elif( drawclean.flag ):
-        drawall()
-        drawclean.flag=False
+def drawall(deltop=False):
 
-drawclean.flag=False # static
+    if( deltop ):
+        # new/load 
+        draw.topidx=None
+        draw.topfig=None
 
+    draw_table.grid()
+
+    # save
+    tx=draw.topidx
+    tf=draw.topfig
+
+    for cx in range(0,MAXCELLS):
+        if( cx==tx ):
+            drawcell(cx,tf)
+        else:
+            drawcell(cx)
+
+    # restore
+    draw.topidx=tx
+    draw.topfig=tf
 
 #-----------------------------------------------------------------------------------------
 def alt(x,y,z):
@@ -134,20 +152,6 @@ def alt(x,y,z):
         return y
     else:
         return z
-
-
-#-----------------------------------------------------------------------------------------
-def numlayout(n):
-    label=[None]*100
-    x=n+1
-    if label[x]==None:
-        if CELLSIZE>=40:
-            label[x]=gtk.Label( "<b>"+str(n)+"</b>" )
-            label[x].set_use_markup
-        else:
-            label[x]=gtk.Label(str(n))
-    return label[x].get_layout
-
 
 
 #-----------------------------------------------------------------------------------------

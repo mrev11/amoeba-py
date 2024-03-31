@@ -1,19 +1,13 @@
 
 
-# egyszerűbb változat
-
 import sys
+import builtins
 
 from sizes  import *
 from pvalue import *
 from pos2rc import *
 
 from cell   import cell
-
-CX=0
-VS=1 # sum
-VT=2 # turn
-VO=3 # oppo
 
 
 #-----------------------------------------------------------------------------------------
@@ -25,30 +19,35 @@ def data():
             continue
         a.append(v)
     a.sort()
-    print("----------")
+    builtins.print("----------")
     for v in a:
-        print(v,":",getattr(data,v))
-    print("----------")
+        builtins.print(v,":",getattr(data,v))
+    builtins.print("----------")
 
 data.best=[]
 
+data.CX=0   # index
+data.VS=1   # sum
+data.VT=2   # turn
+data.VO=3   # oppo
+
 
 #-----------------------------------------------------------------------------------------
-def prnbest():
-    print( "turn=" + ("black" if (cell.movecount&1)==0 else "white") )
-    print( "oppo=" + ("black" if (cell.movecount&1)!=0 else "white") )
+def print():
+    builtins.print( "turn=" + ("black" if (cell.movecount&1)==0 else "white") )
+    builtins.print( "oppo=" + ("black" if (cell.movecount&1)!=0 else "white") )
     for x,v in enumerate(data.best):
-        print(x, pos2rc(v[0]), v)
+        builtins.print(x, pos2rc(v[0]), v)
 
 
 #-----------------------------------------------------------------------------------------
 def movegen(total):
-    #print("movegen",total)
+    #builtins.print("movegen",total)
 
     data.best.clear()
 
     if( cell.winner!=0 ):
-        return data.best
+        return None
 
     turn=1 if (cell.movecount&1)==0 else 0
     oppo=1 if (cell.movecount&1)!=0 else 0
@@ -72,9 +71,8 @@ def movegen(total):
         
         if( vt>=PVALUE_EGY ):
             # azonnali nyeres lehetsege
-            data.best=(cx,vs,vt,vo)
-            #prnbest()
-            return data.best
+            data.best=[(cx,vs,vt,vo)]
+            return None
         
         if( maxoppo>=PVALUE_EGY ):
             # azonnali vesztes fenyeget
@@ -93,8 +91,8 @@ def movegen(total):
         else:
             minv=PVALUE_INFIN
             for x,v in enumerate(data.best):
-                if( v[VS]<minv ):
-                    minv=v[VS]
+                if( v[data.VS]<minv ):
+                    minv=v[data.VS]
                     minx=x
             
             if( vs>minv ):
@@ -103,39 +101,57 @@ def movegen(total):
     
     if( maxoppo>=PVALUE_EGY ):
         for x,v in enumerate(data.best):
-            if( v[VS]>=PVALUE_EGY ):
+            if( v[data.VS]>=PVALUE_EGY ):
                 data.best=[v]
-                #prnbest()
-                return data.best
+                return None
     
 
     if( maxoppo>=PVALUE_KET2 ):
         i=0
         while(i<cnt):
-            #print(i,pos2rc(data.best[i][CX]),data.best[i],end=" ")
+            #builtins.print(i,pos2rc(data.best[i][data.CX]),data.best[i],end=" ")
 
-            if( data.best[i][VO]<PVALUE_KET2 and data.best[i][VT]<PVALUE_KET1 ):
+            if( data.best[i][data.VO]<PVALUE_KET2 and data.best[i][data.VT]<PVALUE_KET1 ):
                 cnt-=1
                 data.best[i]=data.best[cnt]
                 data.best.pop()
-                #print("DEL")
+                #builtins.print("DEL")
             else:
                 i+=1
-                #print("KEEP")
+                #builtins.print("KEEP")
 
-    data.best.sort(reverse=True, key=lambda v:v[VS])
+    data.best.sort(reverse=True, key=lambda v:v[data.VS])
 
-    #prnbest()
-    return data.best
             
+#-----------------------------------------------------------------------------------------
+def posvalue(total=None):
+    if( total!=None ):
+        movegen(total)
+
+    v=0
+    if( cell.winner==1 ):
+        v=-PVALUE_INFIN
+
+    elif( cell.winner==2 ):
+        v=PVALUE_INFIN
+
+    else:
+        for item in data.best:
+            v+=item[data.VT]        
+            v-=item[data.VO]        
+        if( cell.movecount&1 ):
+            v=-v
+    return v
+
 
 #-----------------------------------------------------------------------------------------
-def posvalue():
-    return 0
-
-
-
-
+def candidates(total=None):
+    if( total!=None ):
+        movegen(total)
+    list=[]
+    for item in data.best:
+        list.append(item[data.CX])
+    return list
 
 
 #-----------------------------------------------------------------------------------------
