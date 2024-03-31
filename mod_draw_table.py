@@ -2,16 +2,9 @@ print(__name__)
 
 import cairo
 
-from sizes import *
-
-from draw_ctx   import drawing_area
-from draw_ctx   import cairo_context
-
-from color      import draw_black
-from color      import draw_white
-from color      import draw_empty
-from color      import draw_backgr
-
+from mod_sizes      import *
+from mod_draw_ctx   import *
+from mod_color      import *
 
 
 #-----------------------------------------------------------------------------------------

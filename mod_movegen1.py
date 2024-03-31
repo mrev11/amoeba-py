@@ -4,11 +4,11 @@ print(__name__)
 import sys
 import builtins
 
-from sizes  import *
-from pvalue import *
-from pos2rc import *
+from mod_sizes  import *
+from mod_pvalue import *
+from mod_pos2rc import *
 
-from cell   import cell
+from mod_cell   import cell
 
 
 #-----------------------------------------------------------------------------------------

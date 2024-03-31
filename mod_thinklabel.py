@@ -1,10 +1,8 @@
 print(__name__)
 
 
-from gtk_proxy  import gtk
-from gtk_proxy  import gdk
-
-from twostatlab import *
+from mod_gtk_proxy      import *
+from mod_twostatlab     import *
 
 
 def thinklabel(arg=None):

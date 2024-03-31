@@ -1,17 +1,18 @@
 print(__name__)
 
 import time
-from pos2rc import *
 
-from cell import cell
-from cell import forw
-from cell import markmovecount
+from mod_pos2rc     import *
 
-from draw import drawalt
-from draw import drawtop
-from draw import drawcell
-from draw import invalidate
-from draw import stabilize
+from mod_cell       import cell
+from mod_cell       import forw
+from mod_cell       import markmovecount
+
+from mod_draw       import drawalt
+from mod_draw       import drawtop
+from mod_draw       import drawcell
+from mod_draw       import invalidate
+from mod_draw       import stabilize
 
 #-----------------------------------------------------------------------------------------
 def testpos():

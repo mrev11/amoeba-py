@@ -2,8 +2,8 @@
 
 import sys
 
-from pow   import *
-from power import *
+from mod_pow   import *
+from mod_power import *
 
 #print(sys.argv)
 movecount=(0 if(len(sys.argv)<=1) else int(sys.argv[1]))

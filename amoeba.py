@@ -1,12 +1,11 @@
 #!/bin/python
 
 
-from gtk_proxy  import gtk
-from cell       import cell
-from amoeba_gui import main_window
+from mod_gtk_proxy      import gtk
+from mod_cell           import cell
+from mod_amoeba_gui     import main_window
 
-import sigint
-
+import mod_sigint
 
 cell.classinit()
 main_window().show_all()

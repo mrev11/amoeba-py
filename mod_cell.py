@@ -1,13 +1,13 @@
 print(__name__)
 
+
 import math
 import random
 import ctypes as ct
 
-from ponttab import ponttab
-
-from sizes import *
-from pvalue import *
+from mod_ponttab    import *
+from mod_sizes      import *
+from mod_pvalue     import *
 
 
 #-----------------------------------------------------------------------------------------
@@ -316,10 +316,4 @@ def turn():
 
 
 #-----------------------------------------------------------------------------------------
-
-
-
-
-
-
 

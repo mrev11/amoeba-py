@@ -2,14 +2,14 @@ print(__name__)
 
 import os
 
-from pow    import *
-from cell   import turn_x
-from cell   import turn_o
+from mod_pow    import *
+from mod_cell   import turn_x
+from mod_cell   import turn_o
 
 
 
 #-----------------------------------------------------------------------------------------
-def width():
+def powerwidth():
     return data.width_current
 
 #-----------------------------------------------------------------------------------------

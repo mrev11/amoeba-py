@@ -1,12 +1,12 @@
 print(__name__)
 
-from gtk_proxy import gdk
-
 import math
 import cairo
 
+from mod_gtk_proxy import *
 
-def pixbuf():
+
+def amoeba_icon():
     surface=cairo.ImageSurface(cairo.FORMAT_RGB24, 100, 100)
     cr=cairo.Context(surface)
 

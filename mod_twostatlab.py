@@ -1,10 +1,9 @@
 print(__name__)
 
 
-from gtk_proxy import gtk
-from draw_circle import circle_image
-from sizes import *
-
+from mod_sizes          import *
+from mod_gtk_proxy      import gtk
+from mod_draw_circle    import circle_image
 
 
 #-----------------------------------------------------------------------------------------

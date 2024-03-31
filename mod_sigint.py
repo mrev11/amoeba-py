@@ -1,10 +1,8 @@
 print(__name__)
 
-
-
-import traceback
 import sys
 import signal
+import traceback
 
 
 def sigint(signum=signal.SIGINT, frame=None):

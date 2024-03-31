@@ -1,22 +1,20 @@
 print(__name__)
 
-from gtk_proxy  import gtk
-from gtk_proxy  import gdk
-
 import sys
 import traceback 
 #traceback.print_stack()
 
-from sizes      import *
 
-from cell       import figure
-from cell       import topcell
+from mod_gtk_proxy      import *
+from mod_sizes          import *
+from mod_cell           import figure
+from mod_cell           import topcell
+from mod_draw_ctx       import *
+from mod_draw_table     import *
+from mod_draw_cell      import *
 
-import draw_ctx
-import draw_table
-import draw_cell
 
-
+#-----------------------------------------------------------------------------------------
 class draw():
     pass
 
@@ -38,7 +36,7 @@ draw.FIG_OT    =  6
 
 #-----------------------------------------------------------------------------------------
 def invalidate():
-    draw_ctx.drawing_area().queue_draw()
+    drawing_area().queue_draw()
 
 
 #-----------------------------------------------------------------------------------------
@@ -66,7 +64,7 @@ def drawcell(cx,fig=None):
         draw.topidx=None
         draw.topfig=None
 
-    draw_cell.drawcell(x,y,fig)
+    cairo_drawcell(x,y,fig)
 
 
 
@@ -131,7 +129,7 @@ def drawall(deltop=False):
         draw.topidx=None
         draw.topfig=None
 
-    draw_table.grid()
+    grid()
 
     # save
     tx=draw.topidx

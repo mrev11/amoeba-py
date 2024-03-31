@@ -1,7 +1,6 @@
 print(__name__)
 
-from gtk_proxy  import gtk
-from gtk_proxy  import gdk
+from mod_gtk_proxy  import *
 
 #-----------------------------------------------------------------------------------------
 def hbox(parent,expand=True,fill=True,padding=0):

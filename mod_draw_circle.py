@@ -4,7 +4,7 @@ print(__name__)
 import math
 import cairo
 
-from gtk_proxy import gtk
+from mod_gtk_proxy import *
 
 
 #-----------------------------------------------------------------------------------------

@@ -1,10 +1,9 @@
 print(__name__)
 
-from gtk_proxy  import gtk
-from gtk_proxy  import gdk
+from mod_gtk_proxy  import *
+from mod_sizes      import *
 
-from sizes      import *
-from cell       import figure
+from mod_cell       import figure
 
 #-----------------------------------------------------------------------------------------
 def validpos(event):

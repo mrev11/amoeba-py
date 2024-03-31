@@ -1,3 +1,0 @@
-#!/bin/bash
-
-grep import *.py | grep cell | grep -v 'cell.py' |   grep -v draw  >log-import

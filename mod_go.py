@@ -3,27 +3,27 @@ print(__name__)
 
 import time
 
-from pvalue     import *
-from pos2rc     import *
-from testpos    import *
-from rating     import *
+from mod_pvalue     import *
+from mod_pos2rc     import *
+from mod_testpos    import *
+from mod_rating     import *
 
-from draw       import stabilize
-from draw       import drawcell
-from draw       import drawtop
+from mod_draw       import stabilize
+from mod_draw       import drawcell
+from mod_draw       import drawtop
 
-from cell       import getmovecount
-from cell       import topcell
-from cell       import turn
-from cell       import forw
+from mod_cell       import getmovecount
+from mod_cell       import topcell
+from mod_cell       import turn
+from mod_cell       import forw
 
-from minimax    import minimax
-from minimax    import xbest
-from minimax    import nodes
+from mod_minimax    import minimax
+from mod_minimax    import xbest
+from mod_minimax    import nodes
 
-from power      import setwidth
+from mod_power      import setwidth
 
-from game_over  import drawmeter
+from mod_game_over  import drawmeter
 
 #-----------------------------------------------------------------------------------------
 def go_recalc():

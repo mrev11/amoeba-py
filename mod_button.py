@@ -1,8 +1,6 @@
 print(__name__)
 
-from gtk_proxy  import gtk
-from gtk_proxy  import gdk
-
+from mod_gtk_proxy  import *
 
 #-----------------------------------------------------------------------------------------
 def button_with_mnemonic_from_stock(labtxt,stock_id,cb=None):

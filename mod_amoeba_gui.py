@@ -1,54 +1,45 @@
 print(__name__)
 
-
-from gtk_proxy  import gtk
-from gtk_proxy  import gdk
-
 import sys
 import time
+ 
+from mod_gtk_proxy  import *
+from mod_version    import *
+from mod_sizes      import *
+from mod_pow        import *
+from mod_pvalue     import *
+from mod_testpos    import *
+from mod_rating     import *
+from mod_power      import *
 
-from version    import *
-from sizes      import *
-from pow        import *
-from pvalue     import *
-from testpos    import *
-from rating     import *
+from mod_draw_icon  import *
+from mod_draw_ctx   import *
+from mod_draw       import drawall
+from mod_draw       import drawcell
+from mod_draw       import drawtop
+from mod_draw       import drawalt
+from mod_draw       import stabilize
+from mod_draw       import invalidate
 
-import power
+from mod_cell       import cell
+from mod_cell       import forw
+from mod_cell       import back
+from mod_cell       import getmovecount
+from mod_cell       import markmovecount
+from mod_cell       import figure
+from mod_cell       import topcell
 
-import draw_icon
+from mod_box        import *
+from mod_button     import *
+from mod_envparam   import *
+from mod_game_over  import *
+from mod_go         import *
+from mod_pos2rc     import *
+from mod_thinklabel import *
+from mod_validpos   import *
 
-from draw_ctx   import drawing_area
-from draw_ctx   import cairo_context
-from draw       import drawall
-from draw       import drawcell
-from draw       import drawtop
-from draw       import drawalt
-from draw       import stabilize
-from draw       import invalidate
-
-
-from cell       import cell
-from cell       import forw
-from cell       import back
-from cell       import getmovecount
-from cell       import markmovecount
-from cell       import figure
-from cell       import topcell
-
-
-from box        import *
-from button     import *
-from envparam   import *
-from game_over  import *
-from go         import *
-from pos2rc     import *
-from thinklabel import *
-from validpos   import *
-
-import dirlist
-dirlist.dirlist(dir(cell))
-
+#import mod_dirlist 
+#mod_dirlist.dirlist(dir(cell))
 
 
 #-----------------------------------------------------------------------------------------
@@ -56,7 +47,7 @@ def main_window():
 
     window=gtk.Window()
     window.set_title(VERSION)
-    window.set_icon(draw_icon.pixbuf())
+    window.set_icon(amoeba_icon())
     window.connect("destroy",cb_destroy)
 
     window.set_border_width(16)
@@ -411,6 +402,8 @@ label_turn.white=circle_image(CELLSIZE,(1,1,1),(0xb8/256,0xb8/256,0xb8/256))
 #-----------------------------------------------------------------------------------------
 def label_rate():
 
+    print("label_rate",rating_string())
+
     hlab=main_window.hlab_rate
     rp=rating_string()
 
@@ -422,7 +415,7 @@ def label_rate():
         children=hlab.get_children()
 
     label=children[2]
-    label.set_markup( "<b>"+rp+"</b>" )
+    label.set_markup( "<b>"+rating_string()+"</b>" )
 
 #-----------------------------------------------------------------------------------------
 

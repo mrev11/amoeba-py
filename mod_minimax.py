@@ -1,30 +1,31 @@
 print(__name__)
 
-from gtk_proxy import gtk
-
 import sys
 import time
-import sigint
-import power
-import draw_ctx
-import movegen1 as movegen
 
-from pow        import *
-from pvalue     import *
-from pos2rc     import *
-from testpos    import *
+from mod_gtk_proxy  import *
 
-from cell       import turn_x
-from cell       import turn_o
-from cell       import forw
-from cell       import back
-from cell       import getmovecount
+from mod_sigint     import *
+from mod_power      import *
+from mod_pow        import *
+from mod_pvalue     import *
+from mod_pos2rc     import *
+from mod_testpos    import *
 
-from draw       import invalidate
-from draw       import stabilize
-from draw       import drawcell
-from draw       import drawalt
-from draw       import drawtop
+from mod_cell       import turn_x
+from mod_cell       import turn_o
+from mod_cell       import forw
+from mod_cell       import back
+from mod_cell       import getmovecount
+
+from mod_draw_ctx   import *
+from mod_draw       import invalidate
+from mod_draw       import stabilize
+from mod_draw       import drawcell
+from mod_draw       import drawalt
+from mod_draw       import drawtop
+
+import mod_movegen1 as movegen
 
 
 #-----------------------------------------------------------------------------------------
@@ -62,7 +63,7 @@ def minimax(depth,alfa,beta,bestline):
     xopt=0
     vopt=0
     bestline1=[]
-    width=power.width()
+    width=powerwidth()
 
     if( depth==0 ):
         data.nodes=0

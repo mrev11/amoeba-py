@@ -1,7 +1,7 @@
 print(__name__)
 
 
-from pattern_value import pattern_value
+from mod_pattern_value import pattern_value
 
 
 def pat2x(pat,fig):

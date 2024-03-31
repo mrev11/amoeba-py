@@ -4,16 +4,14 @@ print(__name__)
 import math
 import cairo
 
-from gtk_proxy  import gtk
-from sizes      import *
-
-from draw_ctx   import cairo_context
-
-from color      import setcolor
+from mod_gtk_proxy  import *
+from mod_sizes      import *
+from mod_draw_ctx   import *
+from mod_color      import *
 
 
 #-----------------------------------------------------------------------------------------
-def drawcell(x,y,fig):
+def cairo_drawcell(x,y,fig):
 
     context=cairo_context()
 
