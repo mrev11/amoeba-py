@@ -44,7 +44,7 @@ data.nodes=None                 # ennyi állást értékelt ki
 data.xbest=None                 # minimax futása után a legjobb lépés
 data.treshold=0                 # ha megközelíti a nyerést, nem keres mégjobbat
 data.movestack=[None]*ROWCOL    # csak debug
-
+data.wtime=0.3
 
 #-----------------------------------------------------------------------------------------
 def nodes():
@@ -92,18 +92,16 @@ def minimax(depth,alfa,beta,bestline):
             #data.movestack[depth]=x
             forw(x)
             if( depth==1 ):
-                print("alt>>",pos2rc(x), end=" "); sys.stdout.flush()
+                #print("alt>>",pos2rc(x), end=" "); sys.stdout.flush()
                 drawalt()
                 invalidate()
                 stabilize()
-                time.sleep(0.3)
+                time.sleep(data.wtime)
             vopt=max(vopt,minimax(depth,alfa,beta,bestline1))
             back()
             if( depth==1 ):
-                print("<<")
+                #print("<<")
                 drawcell(x)
-                invalidate()
-                stabilize()
             #info(depth,x,vopt)
 
             if( vopt>alfa ):
@@ -127,18 +125,16 @@ def minimax(depth,alfa,beta,bestline):
             #data.movestack[depth]=x
             forw(x)
             if( depth==1 ):
-                print("alt>>",pos2rc(x), end=" "); sys.stdout.flush()
+                #print("alt>>",pos2rc(x), end=" "); sys.stdout.flush()
                 drawalt()
                 invalidate()
                 stabilize()
-                time.sleep(0.3)
+                time.sleep(data.wtime)
             vopt=min(vopt,minimax(depth,alfa,beta,bestline1))
             back()
             if( depth==1 ):
-                print("<<")
+                #print("<<")
                 drawcell(x)
-                invalidate()
-                stabilize()
             #info(depth,x,vopt)
 
             if( vopt<beta ):

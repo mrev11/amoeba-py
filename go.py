@@ -5,6 +5,7 @@ import time
 from pvalue     import *
 from pos2rc     import *
 from testpos    import *
+from rating     import *
 
 from draw       import stabilize
 from draw       import drawcell
@@ -48,10 +49,13 @@ def go_move():
 
     print( "Turn="+turn(), "Rating="+str(v), "Move="+pos2rc(x), "Nodes="+str(nodes()) )
 
+    rating_store((v,curlev))
+    label_rate()
+
     if( x!=None ):
         forw(x)
 
-        for n in range(5):
+        for n in range(3):
             wtime=0.2
 
             drawcell(x)

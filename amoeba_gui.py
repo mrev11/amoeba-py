@@ -110,9 +110,10 @@ def main_window():
     area.connect("button_release_event",cb_button_release)
     area.connect("motion_notify_event",cb_motion_notify)
     mask=area.get_events()
-    mask|=256   # GDK_BUTTON_PRESS_MASK         # hol vannak ezek a konstansok
-    mask|=512   # GDK_BUTTON_RELEASE_MASK
-   #mask|=4     # GDK_POINTER_MOTION_MASK
+
+   #mask|=gdk.EventMask.POINTER_MOTION_MASK     #   4   GDK_POINTER_MOTION_MASK
+    mask|=gdk.EventMask.BUTTON_PRESS_MASK       # 256   GDK_BUTTON_PRESS_MASK    (csak ez kell)
+   #mask|=gdk.EventMask.BUTTON_RELEASE_MASK     # 512   GDK_BUTTON_RELEASE_MASK 
     area.set_events(mask)
 
     hbox_foot=hbox(vboxlef)
@@ -232,7 +233,7 @@ def cb_draw(area,context):
 
 #-----------------------------------------------------------------------------------------
 def cb_button_press(area,event):
-    print("BUTTON_PRESS",area,event)
+    #print("BUTTON_PRESS",area,event)
 
     if( pos:=validpos(event) ):
         but,x,y=pos
@@ -248,8 +249,9 @@ def cb_button_press(area,event):
             #stabilize()
             #time.sleep(5)
             markmovecount()
+            print(cell)
             if( cell.winner==0 ):
-                #cb_move()
+                cb_move()
                 pass
 
         elif( but==3 ): #right
@@ -258,21 +260,21 @@ def cb_button_press(area,event):
 
 #-----------------------------------------------------------------------------------------
 def cb_button_release(drawing_area,event):
-    #nem jon ide
-    #print("BUTTON_RELEASE")
+    #nem jon ide (maszkolva)
+    print("BUTTON_RELEASE")
     pass
 
 
 #-----------------------------------------------------------------------------------------
 def cb_motion_notify(drawing_area,e):
-    #nem jon ide
-    #print("MOTION_NOTIFY",drawing_area,e)
+    #nem jon ide (maszkolva)
+    print("MOTION_NOTIFY",drawing_area,e)
     pass
 
 
 #-----------------------------------------------------------------------------------------
 def cb_move(button=None):
-    print("MOVE",button)
+    #print("MOVE",button)
 
     cp=True # egyszer mindenkepp
 
@@ -284,9 +286,9 @@ def cb_move(button=None):
             cell.randomize(topcell())
 
         thinklabel(False)
-        #drawing_area().set_sensitive(False)
+        drawing_area().set_sensitive(False)
         go_move()
-        #drawing_area().set_sensitive(True)
+        drawing_area().set_sensitive(True)
         thinklabel(True)
         markmovecount()
         label_move()
