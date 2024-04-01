@@ -79,6 +79,21 @@ class cell():
             print()
 
 
+    def save():
+        for i in range(size.MAXCELLS):
+            cell.save_move[i]=cell.movestack[i]
+        cell.save_count=cell.movecount
+        cell.save_forw=cell.moveforw
+
+
+    def restore():
+        for i in range(size.MAXCELLS):
+            cell.movestack[i]=cell.save_move[i]
+        cell.movecount=cell.save_count
+        cell.moveforw=cell.save_forw
+
+
+
     ########## objektum metodusok
 
     def __init__(self,row,col):

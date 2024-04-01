@@ -12,10 +12,12 @@ from mod_draw       import stabilize
 from mod_draw       import drawcell
 from mod_draw       import drawtop
 
+from mod_cell       import cell
 from mod_cell       import getmovecount
 from mod_cell       import topcell
 from mod_cell       import turn
 from mod_cell       import forw
+from mod_cell       import back
 
 from mod_minimax    import minimax
 from mod_minimax    import xbest
@@ -26,22 +28,17 @@ from mod_power      import setwidth
 from mod_game_over  import drawmeter
 
 #-----------------------------------------------------------------------------------------
-def go_recalc():
-    time.sleep(1)
-
-
-#-----------------------------------------------------------------------------------------
 def go_move():
 
     bestline=[]
-    
+
     if( topcell()!=None ):
         drawcell(topcell())
 
     curlev=setwidth(getmovecount())
     v=minimax(0,-PVALUE_INFIN,PVALUE_INFIN,bestline)
     x=xbest()
-    
+
     if( v==0 ):
         drawmeter(drawmeter()+1)
     else:
@@ -67,5 +64,45 @@ def go_move():
             stabilize()
             time.sleep(wtime)
 
+
+#-----------------------------------------------------------------------------------------
+def go_recalc():
+
+    bestline=[]
+
+    cell.save()
+    cx=back()
+    if( cx==None ):
+        return None
+    drawcell(cx)
+
+    curlev=setwidth(getmovecount(),True)
+    v=minimax(0,-PVALUE_INFIN,PVALUE_INFIN,bestline)
+    x=xbest()
+
+    print( "Turn="+turn(), "Move="+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()) )
+
+    if( x!=None ):
+        forw(x)
+        recalc_store((v,curlev,x))
+
+        for n in range(8):
+            drawcell(x)
+            invalidate()
+            stabilize()
+            time.sleep(0.2)
+
+            drawtop()
+            invalidate()
+            stabilize()
+            time.sleep(0.1)
+
+        back()
+        drawcell(x)
+
+    forw(cx)
+    drawtop()
+    invalidate()
+    cell.restore()
 
 #-----------------------------------------------------------------------------------------

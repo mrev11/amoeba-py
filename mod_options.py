@@ -93,7 +93,6 @@ if( None!=(v:=os.environ.get("AMOEBA_COLOR")) ):
         cc[2]=max(cc[2],0)
         cc[2]=min(cc[2],100)
         tablecolor=(cc[0]/100.0,cc[1]/100.0,cc[2]/100.0)
-        print(tablecolor)
 
 size.CELLSIZE=cellsize
 size.RADIUS=cellsize*0.3

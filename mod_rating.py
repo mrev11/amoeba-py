@@ -1,7 +1,9 @@
 print(__name__)
 
 import mod_sizes as size
-from mod_cell  import getmovecount
+
+from mod_pos2rc     import pos2rc
+from mod_cell       import getmovecount
 
 
 #-----------------------------------------------------------------------------------------
@@ -50,6 +52,55 @@ def rating_string(mc=None):
 def rating_reset():
     for x in range(size.MAXCELLS):
         data.rating[x]=None
+    
+
+#-----------------------------------------------------------------------------------------
+#-----------------------------------------------------------------------------------------
+def recalc_store(rpm=None):
+
+    print("STORE",rpm)
+
+    mc=getmovecount()
+    if( mc==0 ):
+        pass
+    elif( rpm==None ):
+        data.recalc[mc]=None
+    else:
+        data.recalc[mc]=rpm
+
+    print("recalc_store",mc,rpm)
+    print(data.recalc[0:10])
+
+
+#-----------------------------------------------------------------------------------------
+def recalc_load(mc=None):
+    rp=None    
+    if( mc==None  ):
+        mc=getmovecount()
+    if( mc>=0 ):
+        rp=data.recalc[mc]
+    return rp
+    
+
+#-----------------------------------------------------------------------------------------
+def recalc_string(mc=None):
+    if( mc==None  ):
+        mc=getmovecount()
+    rpm=recalc_load(mc)
+    if( rpm==None ):
+        rpm=""
+    else:
+        r=str(int(rpm[0]))
+        p=str(int(rpm[1]))
+        m=pos2rc(rpm[2])
+        rpm="("+r+"/"+p+":"+m+")"
+    return rpm
+
+
+#-----------------------------------------------------------------------------------------
+def recalc_reset():
+    for x in range(size.MAXCELLS):
+        data.recalc[x]=None
     
 
 #-----------------------------------------------------------------------------------------

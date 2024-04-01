@@ -3,29 +3,29 @@ print(__name__)
 from mod_gtk_proxy  import *
 
 #-----------------------------------------------------------------------------------------
-def xhbox(parent,expand=True,fill=True,padding=0):
+def hbox(parent,expand=True,fill=True,padding=0):
     frm=gtk.Frame()
     box=gtk.HBox()
-    box.set_size_request(100,100)
+    #box.set_size_request(100,100)
     frm.add(box)
     parent.pack_start(frm,expand,fill,padding)
     return box
 
-def xvbox(parent,expand=True,fill=True,padding=0):
+def vbox(parent,expand=True,fill=True,padding=0):
     frm=gtk.Frame()
     box=gtk.VBox()
-    box.set_size_request(100,100)
+    #box.set_size_request(100,100)
     frm.add(box)
     parent.pack_start(frm,expand,fill,padding)
     return box
 
-def hbox(parent,expand=True,fill=True,padding=0):
+def xhbox(parent,expand=True,fill=True,padding=0):
     box=gtk.HBox()
     box.set_size_request(100,100)
     parent.pack_start(box,expand,fill,padding)
     return box
 
-def vbox(parent,expand=True,fill=True,padding=0):
+def xvbox(parent,expand=True,fill=True,padding=0):
     box=gtk.VBox()
     box.set_size_request(100,100)
     parent.pack_start(box,expand,fill,padding)
