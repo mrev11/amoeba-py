@@ -4,7 +4,8 @@ print(__name__)
 import sys
 import builtins
 
-from mod_sizes  import *
+import mod_sizes as size
+
 from mod_pvalue import *
 from mod_pos2rc import *
 
@@ -59,7 +60,7 @@ def movegen(total):
     maxturn=-1
     maxoppo=-1
     
-    for i in range(ROWCOL):
+    for i in range(size.MAXCELLS):
         cx=cell.spiral[i]
         c=cell.cells[cx]
         
@@ -131,10 +132,10 @@ def posvalue(total=None):
 
     v=0
     if( cell.winner==1 ):
-        v=-PVALUE_INFIN
+        v=-PVALUE_INFIN     # white won
 
     elif( cell.winner==2 ):
-        v=PVALUE_INFIN
+        v=PVALUE_INFIN      # black won
 
     else:
         for item in data.best:

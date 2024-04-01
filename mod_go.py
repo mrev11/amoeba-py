@@ -47,7 +47,7 @@ def go_move():
     else:
         drawmeter(0)
 
-    print( "Turn="+turn(), "Rating="+str(v), "Move="+pos2rc(x), "Nodes="+str(nodes()) )
+    print( "Turn="+turn(), "Move="+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()) )
 
     rating_store((v,curlev))
 
@@ -55,7 +55,7 @@ def go_move():
         forw(x)
 
         for n in range(3):
-            wtime=0.2
+            wtime=0.1
 
             drawcell(x)
             invalidate()

@@ -1,7 +1,7 @@
 print(__name__)
 
 import cairo
-
+import mod_options as opt
 
 #-----------------------------------------------------------------------------------------
 def draw_black(context):
@@ -13,7 +13,7 @@ def draw_white(context):
 
 #-----------------------------------------------------------------------------------------
 def draw_empty(context):
-    tabcolor=[0.77,0.66,0.22]
+    tabcolor=opt.tablecolor
     context.set_source_rgb(tabcolor[0],tabcolor[1],tabcolor[2])
 
 #-----------------------------------------------------------------------------------------

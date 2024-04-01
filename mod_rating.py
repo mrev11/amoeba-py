@@ -1,15 +1,15 @@
 print(__name__)
 
-from mod_sizes  import *
-from mod_cell   import getmovecount
+import mod_sizes as size
+from mod_cell  import getmovecount
 
 
 #-----------------------------------------------------------------------------------------
 class data():
     pass
 
-data.rating=[None]*MAXCELLS
-data.recalc=[None]*MAXCELLS
+data.rating=[None]*size.MAXCELLS
+data.recalc=[None]*size.MAXCELLS
 
 
 #-----------------------------------------------------------------------------------------
@@ -48,7 +48,7 @@ def rating_string(mc=None):
 
 #-----------------------------------------------------------------------------------------
 def rating_reset():
-    for x in range(MAXCELLS):
+    for x in range(size.MAXCELLS):
         data.rating[x]=None
     
 

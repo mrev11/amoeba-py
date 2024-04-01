@@ -4,8 +4,9 @@ print(__name__)
 import math
 import cairo
 
+import mod_sizes as size
+
 from mod_gtk_proxy  import *
-from mod_sizes      import *
 from mod_draw_ctx   import *
 from mod_color      import *
 
@@ -15,8 +16,8 @@ def cairo_drawcell(x,y,fig):
 
     context=cairo_context()
 
-    cs=CELLSIZE
-    rd=RADIUS
+    cs=size.CELLSIZE
+    rd=size.RADIUS
 
     # fig==0 empty
     # fig==1 black
@@ -30,21 +31,21 @@ def cairo_drawcell(x,y,fig):
         rd+=1
 
     context.new_sub_path()
-    context.arc(ORIGO_X+x*cs+cs/2, ORIGO_Y+y*cs+cs/2,rd,0,2*math.pi)
+    context.arc(size.ORIGO_X+x*cs+cs/2, size.ORIGO_Y+y*cs+cs/2,rd,0,2*math.pi)
     setcolor(context,fig)
     context.fill()
 
     if( fig>=3 ):
-        rd=RADIUS*0.75
+        rd=size.RADIUS*0.75
         context.new_sub_path()
-        context.arc(ORIGO_X+x*cs+cs/2, ORIGO_Y+y*cs+cs/2,rd,0,2*math.pi)
+        context.arc(size.ORIGO_X+x*cs+cs/2, size.ORIGO_Y+y*cs+cs/2,rd,0,2*math.pi)
         setcolor(context,0)
         context.fill()
 
     if( fig>=5 ):
-        rd=RADIUS*0.4
+        rd=size.RADIUS*0.4
         context.new_sub_path()
-        context.arc(ORIGO_X+x*cs+cs/2, ORIGO_Y+y*cs+cs/2,rd,0,2*math.pi)
+        context.arc(size.ORIGO_X+x*cs+cs/2, size.ORIGO_Y+y*cs+cs/2,rd,0,2*math.pi)
         setcolor(context,fig)
         context.fill()
 

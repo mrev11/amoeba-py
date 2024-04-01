@@ -5,21 +5,23 @@ import math
 import random
 import ctypes as ct
 
+import mod_sizes as size
+
 from mod_ponttab    import *
-from mod_sizes      import *
 from mod_pvalue     import *
+from mod_pos2rc     import *
 
 
 #-----------------------------------------------------------------------------------------
 class cell():
 
-    cells=[None]*MAXCELLS
-    spiral=[None]*MAXCELLS
-    movestack=[None]*MAXCELLS
+    cells=[None]*size.MAXCELLS
+    spiral=[None]*size.MAXCELLS
+    movestack=[None]*size.MAXCELLS
     movecount=0
     moveforw=0
-    winner=0
-    save_move=[None]*MAXCELLS
+    winner=0  #1=white, 2=black
+    save_move=[None]*size.MAXCELLS
     save_count=None
     save_forw=None
 
@@ -27,11 +29,11 @@ class cell():
 
     def classinit():
 
-        for row in range(0,TABLESIZE):
-            for col in range(0,TABLESIZE):
-                cell.cells[row*TABLESIZE+col]=cell(row,col)
+        for row in range(0,size.TABLESIZE):
+            for col in range(0,size.TABLESIZE):
+                cell.cells[row*size.TABLESIZE+col]=cell(row,col)
 
-        for n in range(0,MAXCELLS):
+        for n in range(0,size.MAXCELLS):
             cell.spiral[n]=n
             cell.cells[n].modval()
 
@@ -43,14 +45,14 @@ class cell():
         # kiszamitja a spiralt
 
         if( r==None ):
-            r=TABLESIZE//2
-            c=TABLESIZE//2
+            r=size.TABLESIZE//2
+            c=size.TABLESIZE//2
         elif( c==None ):
             cx=r
-            r=cx//TABLESIZE
-            c=cx%TABLESIZE
+            r=cx//size.TABLESIZE
+            c=cx%size.TABLESIZE
 
-        for cx in range(MAXCELLS):
+        for cx in range(size.MAXCELLS):
             cell.cells[cx].calcdist(r,c)
 
         cell.spiral.sort(key=lambda x:cell.cells[x].dist)
@@ -72,7 +74,7 @@ class cell():
 
     def out():
         print("----------------------------------------------------------------------------------------")
-        for cx in range(ROWCOL):
+        for cx in range(size.MAXCELLS):
             cell.cells[cx].outc(nl="")
             print()
 
@@ -84,14 +86,14 @@ class cell():
         self.col=col
         self.dist=0
         self.figure=0
-        self.count=row*TABLESIZE+col
+        self.count=row*size.TABLESIZE+col
         self.fieldval=[0,0]
         self.valuedir=[0,0]
         self.pattern=[(ct.c_int*8)(),(ct.c_int*8)(),(ct.c_int*8)(),(ct.c_int*8)(),]
         for d in range(4):
             for p in range(8):
                 self.pattern[d][p]=3
-            
+
     def outc(self,nl=None):
         arrow=(chr(8594), chr(8599), chr(8593), chr(8600))
 
@@ -100,7 +102,7 @@ class cell():
             fig='O'
         elif( self.figure==2 ):
             fig='X'
-        print( chr(self.row+ord('a')) + chr(self.col+ord('1')), fig, end=" "  )
+        print( "%-3s %1s"%(pos2rc(self.count), fig), end=" "  )
 
         for d in range(4):
             pat=""
@@ -124,37 +126,38 @@ class cell():
             else:
                 print( end="    " )
 
-  
-        if( self.fieldval[0]+self.fieldval[0]>0 ):
-            if( self.fieldval[0]>0 ):
-                print( "[%4d" %(self.fieldval[0]), end=" ")
-            else:
-                print( end="[     " )
-            if( self.fieldval[1]>0 ):
-                print( "%4d" %(self.fieldval[1]), end="]")
-            else:
-                print( end="    ]" )
 
-  
+        if( self.fieldval[0]>0 ):
+            print( "[%4d" %(self.fieldval[0]), end=" ")
+        else:
+            print( end="[     " )
+        if( self.fieldval[1]>0 ):
+            print( "%4d" %(self.fieldval[1]), end="]")
+        else:
+            print( end="    ]" )
+        print("%5d" % (self.fieldval[0]+self.fieldval[1]), end=""  )
+
+
+
         if( nl==None ):
-            print()  
+            print()
 
 
     def set(self):
         # felteszi magat a tablara
 
-        if( cell.winner==0 and cell.movecount<ROWCOL ):
+        if( cell.winner==0 and cell.movecount<size.MAXCELLS ):
             cell.movestack[cell.movecount]=self.count
             cell.movecount+=1
 
             if( (cell.movecount&1)==0 ):
-                self.figure=1
-                if( self.fieldval[0]>PVALUE_EGY ):
+                self.figure=1 # 1=O=whit
+                if( self.fieldval[0]>=PVALUE_EGY ):
                     cell.winner=self.figure
 
             else:
-                self.figure=2
-                if( self.fieldval[1]>PVALUE_EGY ):
+                self.figure=2 # 2=X=black
+                if( self.fieldval[1]>=PVALUE_EGY ):
                     cell.winner=self.figure
 
             self.modval()
@@ -179,7 +182,7 @@ class cell():
         for i in ix:
             j-=1
             x=self.count+i
-            if( x<0 or ROWCOL<=x ):
+            if( x<0 or size.MAXCELLS<=x ):
                 continue
             c=cell.cells[x]
             if( not c.row==self.row ):
@@ -192,8 +195,8 @@ class cell():
         j=8
         for i in ix:
             j-=1
-            x=self.count-i*(MAXCOL-1)
-            if( x<0 or ROWCOL<=x ):
+            x=self.count-i*(size.TABLESIZE-1)
+            if( x<0 or size.MAXCELLS<=x ):
                 continue
             c=cell.cells[x]
             if( not c.row+c.col==self.row+self.col ):
@@ -206,8 +209,8 @@ class cell():
         j=8
         for i in ix:
             j-=1
-            x=self.count-i*(MAXCOL)
-            if( x<0 or ROWCOL<=x ):
+            x=self.count-i*(size.TABLESIZE)
+            if( x<0 or size.MAXCELLS<=x ):
                 continue
             c=cell.cells[x]
             if( not c.col==self.col ):
@@ -220,8 +223,8 @@ class cell():
         j=8
         for i in ix:
             j-=1
-            x=self.count+i*(MAXCOL+1)
-            if( x<0 or ROWCOL<=x ):
+            x=self.count+i*(size.TABLESIZE+1)
+            if( x<0 or size.MAXCELLS<=x ):
                 continue
             c=cell.cells[x]
             if( not c.row-c.col==self.row-self.col ):
@@ -297,7 +300,14 @@ def topcell():
 
 #-----------------------------------------------------------------------------------------
 def figure(x):
+    # 0=empty, 1=white, 2=black
     return cell.cells[x].figure
+
+
+#-----------------------------------------------------------------------------------------
+def winner():
+    # 0=none, 1=white, 2=black
+    return cell.winner
 
 
 #-----------------------------------------------------------------------------------------

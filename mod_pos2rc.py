@@ -1,6 +1,6 @@
 print(__name__)
 
-from mod_sizes  import *
+import mod_sizes as size
 
 
 #-----------------------------------------------------------------------------------------
@@ -9,8 +9,8 @@ def pos2rc(pos):
         r="-"
         c="-"
     else:
-        r=chr(97+pos//TABLESIZE)
-        c=str(1+(pos%TABLESIZE))
+        r=chr(97+pos//size.TABLESIZE)
+        c=str(1+(pos%size.TABLESIZE))
     return r+c
 
 
@@ -18,19 +18,19 @@ def pos2rc(pos):
 def rc2pos(rc):
     row=ord(rc[0:1])-97
     col=int(rc[1:])
-    return  row*TABLESIZE+col
+    return  row*size.TABLESIZE+col
 
 
 #-----------------------------------------------------------------------------------------
 def cx2rowcol(cx):
-    r=cx//TABLESIZE
-    c=cx%TABLESIZE
+    r=cx//size.TABLESIZE
+    c=cx%size.TABLESIZE
     return r,c
 
 
 #-----------------------------------------------------------------------------------------
 def rowcol2cx(r,c):
-    return r*TABLESIZE+c
+    return r*size.TABLESIZE+c
 
 
 #-----------------------------------------------------------------------------------------

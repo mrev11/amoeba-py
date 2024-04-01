@@ -10,7 +10,9 @@ from mod_power      import *
 from mod_pow        import *
 from mod_pvalue     import *
 from mod_pos2rc     import *
+from mod_infolevel  import *
 
+from mod_cell       import cell
 from mod_cell       import turn_x
 from mod_cell       import turn_o
 from mod_cell       import forw
@@ -41,10 +43,10 @@ def data():
         print(v,":",getattr(data,v))
     print("----------")
 
-data.nodes=None                 # ennyi állást értékelt ki
-data.xbest=None                 # minimax futása után a legjobb lépés
-data.treshold=0                 # ha megközelíti a nyerést, nem keres mégjobbat
-data.movestack=[None]*ROWCOL    # csak debug
+data.nodes=None                     # ennyi állást értékelt ki
+data.xbest=None                     # minimax futása után a legjobb lépés
+data.treshold=0                     # ha megközelíti a nyerést, nem keres mégjobbat
+data.movestack=[None]*size.MAXCELLS # csak debug
 data.wtime=0.3
 
 #-----------------------------------------------------------------------------------------
@@ -63,6 +65,7 @@ def minimax(depth,alfa,beta,bestline):
     vopt=0
     bestline1=[]
     width=powerwidth()
+    ilevel=infolevel()
 
     if( depth==0 ):
         data.nodes=0
@@ -77,6 +80,10 @@ def minimax(depth,alfa,beta,bestline):
         return vopt
 
     candidates=movegen.candidates( width[depth-1] )
+    
+    if( depth==1 ):
+        for cx in candidates:
+            cell.cells[cx].outc()
 
     if( len(candidates)==0 ):
         vopt=-PVALUE_INFIN if turn_x() else PVALUE_INFIN
@@ -89,7 +96,7 @@ def minimax(depth,alfa,beta,bestline):
         for x in candidates:
             #data.movestack[depth]=x
             forw(x)
-            if( depth==1 ):
+            if( depth<=ilevel ):
                 #print("alt>>",pos2rc(x), end=" "); sys.stdout.flush()
                 drawalt()
                 invalidate()
@@ -97,7 +104,7 @@ def minimax(depth,alfa,beta,bestline):
                 time.sleep(data.wtime)
             vopt=max(vopt,minimax(depth,alfa,beta,bestline1))
             back()
-            if( depth==1 ):
+            if( depth<=ilevel ):
                 #print("<<")
                 drawcell(x)
             #info(depth,x,vopt)
@@ -122,7 +129,7 @@ def minimax(depth,alfa,beta,bestline):
         for x in candidates:
             #data.movestack[depth]=x
             forw(x)
-            if( depth==1 ):
+            if( depth<=ilevel ):
                 #print("alt>>",pos2rc(x), end=" "); sys.stdout.flush()
                 drawalt()
                 invalidate()
@@ -130,7 +137,7 @@ def minimax(depth,alfa,beta,bestline):
                 time.sleep(data.wtime)
             vopt=min(vopt,minimax(depth,alfa,beta,bestline1))
             back()
-            if( depth==1 ):
+            if( depth<=ilevel ):
                 #print("<<")
                 drawcell(x)
             #info(depth,x,vopt)

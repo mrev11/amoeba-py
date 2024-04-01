@@ -1,11 +1,11 @@
 #!/bin/python
 
+import mod_sigint
+import mod_options
 
-from mod_gtk_proxy      import gtk
+from mod_gtk_proxy      import *
 from mod_cell           import cell
 from mod_amoeba_gui     import main_window
-
-import mod_sigint
 
 cell.classinit()
 main_window().show_all()

@@ -4,9 +4,9 @@ import sys
 import traceback 
 #traceback.print_stack()
 
+import mod_sizes as size
 
 from mod_gtk_proxy      import *
-from mod_sizes          import *
 from mod_cell           import figure
 from mod_cell           import topcell
 from mod_draw_ctx       import *
@@ -49,8 +49,8 @@ def stabilize():
 #-----------------------------------------------------------------------------------------
 def drawcell(cx,fig=None):
 
-    x=cx%TABLESIZE
-    y=cx//TABLESIZE
+    x=cx%size.TABLESIZE
+    y=cx//size.TABLESIZE
 
     if( fig==None ):
         fig=figure(cx)
@@ -135,7 +135,7 @@ def drawall(deltop=False):
     tx=draw.topidx
     tf=draw.topfig
 
-    for cx in range(0,MAXCELLS):
+    for cx in range(0,size.MAXCELLS):
         if( cx==tx ):
             drawcell(cx,tf)
         else:

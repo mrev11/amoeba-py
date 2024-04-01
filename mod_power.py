@@ -3,10 +3,6 @@ print(__name__)
 import os
 
 from mod_pow    import *
-from mod_cell   import turn_x
-from mod_cell   import turn_o
-
-
 
 #-----------------------------------------------------------------------------------------
 def powerwidth():
@@ -15,7 +11,7 @@ def powerwidth():
 #-----------------------------------------------------------------------------------------
 def setpower(p):
     if( isinstance(p,int) ):
-        data.power=None if(p==0) else width[p]
+        data.power=None if(p==0) else data.width[p]
     else:
         data.power=None if(p=="auto") else powinit(p)
 

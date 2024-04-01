@@ -1,7 +1,7 @@
 print(__name__)
 
 
-from mod_sizes          import *
+import mod_sizes as size
 from mod_gtk_proxy      import gtk
 from mod_draw_circle    import circle_image
 
@@ -9,8 +9,8 @@ from mod_draw_circle    import circle_image
 #-----------------------------------------------------------------------------------------
 class twostatelabel(gtk.HBox):
 
-    image_red   = circle_image( int(CELLSIZE*0.6), (0.7,0,0), (3/4,3/4,3/4)  )
-    image_green = circle_image( int(CELLSIZE*0.6), (0,0.7,0), (3/4,3/4,3/4)  )
+    image_red   = circle_image( int(size.CELLSIZE*0.6), (0.7,0,0), (3/4,3/4,3/4)  )
+    image_green = circle_image( int(size.CELLSIZE*0.6), (0,0.7,0), (3/4,3/4,3/4)  )
 
     def __init__(self,state,text1,text2):
         gtk.HBox.__init__(self)

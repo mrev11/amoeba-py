@@ -1,0 +1,18 @@
+print(__name__)
+
+def size():
+    pass
+
+
+size.TABLESIZE=12
+size.CELLSIZE=48
+size.ORIGO_X=40
+size.ORIGO_Y=40
+size.RADIUS=size.CELLSIZE*0.3
+
+
+size.MAXCOL=size.TABLESIZE                      #ugyanaz
+size.MAXROW=size.TABLESIZE                      #ugyanaz
+size.MAXCELLS=size.TABLESIZE*size.TABLESIZE     #ugyanaz
+size.ROWCOL=size.MAXCOL*size.MAXROW             #ugyanaz
+

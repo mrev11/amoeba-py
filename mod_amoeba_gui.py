@@ -2,14 +2,18 @@ print(__name__)
 
 import sys
 import time
+
+import mod_options  as opt
+import mod_sizes    as size
  
 from mod_gtk_proxy  import *
 from mod_version    import *
-from mod_sizes      import *
 from mod_pow        import *
 from mod_pvalue     import *
 from mod_rating     import *
 from mod_power      import *
+from mod_mwindow    import *
+from mod_infolevel  import *
 
 from mod_draw_icon  import *
 from mod_draw_ctx   import *
@@ -30,7 +34,6 @@ from mod_cell       import topcell
 
 from mod_box        import *
 from mod_button     import *
-from mod_envparam   import *
 from mod_game_over  import *
 from mod_go         import *
 from mod_pos2rc     import *
@@ -46,7 +49,7 @@ from mod_testpos    import *
 #-----------------------------------------------------------------------------------------
 def main_window():
 
-    window=gtk.Window()
+    mainwindow.window=(window:=gtk.Window())
     window.set_title(VERSION)
     window.set_icon(amoeba_icon())
     window.connect("destroy",cb_destroy)
@@ -102,7 +105,7 @@ def main_window():
 
     hbox_table=hbox(vboxlef)
     hbox_table.add(area:=gtk.DrawingArea())
-    area.set_size_request(CELLSIZE*(TABLESIZE+1)+20,CELLSIZE*(TABLESIZE+1)+20)
+    area.set_size_request(size.CELLSIZE*(size.TABLESIZE+1)+20,size.CELLSIZE*(size.TABLESIZE+1)+20)
     area.connect("draw",cb_draw)
     area.connect("button_press_event",cb_button_press)
     area.connect("button_release_event",cb_button_release)
@@ -210,7 +213,7 @@ def main_window():
     combo.set_popup_fixed_width(False)
     """
 
-    combo.set_active(0)
+    combo.set_active(opt.power)
     combo.connect("changed",cb_power)
 
     return window
@@ -223,7 +226,7 @@ def cb_destroy(window=None):
 
 #-----------------------------------------------------------------------------------------
 def cb_draw(area,context):
-    print("DRAW",area,context)
+    #print("DRAW",area,context)
     drawing_area(area)
     cairo_context(context)
     drawall()
@@ -232,7 +235,7 @@ def cb_draw(area,context):
         cb_draw.testpos=0
         testpos()
 
-cb_draw.testpos=1
+cb_draw.testpos=0
 
 #-----------------------------------------------------------------------------------------
 def cb_button_press(area,event):
@@ -240,9 +243,12 @@ def cb_button_press(area,event):
 
     if( pos:=validpos(event) ):
         but,x,y=pos
-        cx=y*TABLESIZE+x
+        cx=y*size.TABLESIZE+x
+        
+        if( game_over() ):
+            pass
 
-        if( but==1 ): #left
+        elif( but==1 ): #left
             forw(cx)
             drawtop()
             label_move()
@@ -278,7 +284,7 @@ def cb_motion_notify(drawing_area,e):
 def cb_move(button=None):
     #print("MOVE",button)
 
-    cp=True # egyszer mindenkepp
+    cp=1 # egyszer mindenkepp
 
     while( cp and not game_over() ):
 
@@ -297,12 +303,12 @@ def cb_move(button=None):
         label_turn()
         label_rate()
 
-        cp=continuous_play()
+        cp=opt.contplay
 
 
 #-----------------------------------------------------------------------------------------
 def cb_back(button):
-    print("BACK",button)
+    #print("BACK",button)
     if( not (cx:=back())==None ):
         drawcell(cx)
         drawtop()
@@ -316,7 +322,7 @@ def cb_back(button):
 
 #-----------------------------------------------------------------------------------------
 def cb_forward(button):
-    print("FORWARD",button)
+    #print("FORWARD",button)
     if( not (cx:=forw())==None ):
         drawcell(cx)
     drawtop()
@@ -353,14 +359,18 @@ def cb_save(button):
 
 #-----------------------------------------------------------------------------------------
 def cb_info(button):
-    print("INFO",button)
-    pass
+    print("INFO",button.get_active())
+
+    if( button.get_active() ):
+        infolevel(1)
+    else:
+        infolevel(0)
 
 
 #-----------------------------------------------------------------------------------------
 def cb_power(button):
     print("POWER",button.get_active_text())
-    power.setpower(button.get_active_text())
+    setpower(button.get_active_text())
 
 
 #-----------------------------------------------------------------------------------------
@@ -401,8 +411,8 @@ def label_turn():
     circl.show()
 
 
-label_turn.black=circle_image(CELLSIZE,(0,0,0),(0xb8/256,0xb8/256,0xb8/256))
-label_turn.white=circle_image(CELLSIZE,(1,1,1),(0xb8/256,0xb8/256,0xb8/256))
+label_turn.black=circle_image(size.CELLSIZE,(0,0,0),(0xb8/256,0xb8/256,0xb8/256))
+label_turn.white=circle_image(size.CELLSIZE,(1,1,1),(0xb8/256,0xb8/256,0xb8/256))
 
 
 #-----------------------------------------------------------------------------------------
