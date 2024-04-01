@@ -5,9 +5,9 @@ import time
 
 from mod_pvalue     import *
 from mod_pos2rc     import *
-from mod_testpos    import *
 from mod_rating     import *
 
+from mod_draw       import invalidate
 from mod_draw       import stabilize
 from mod_draw       import drawcell
 from mod_draw       import drawtop

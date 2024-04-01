@@ -10,7 +10,6 @@ from mod_power      import *
 from mod_pow        import *
 from mod_pvalue     import *
 from mod_pos2rc     import *
-from mod_testpos    import *
 
 from mod_cell       import turn_x
 from mod_cell       import turn_o
@@ -76,9 +75,6 @@ def minimax(depth,alfa,beta,bestline):
         vopt=movegen.posvalue(10)
         bestline=[]
         return vopt
-
-    #testpos()
-    #print( "turn_x={} turn_o={}".format(turn_x(),turn_o()) )
 
     candidates=movegen.candidates( width[depth-1] )
 

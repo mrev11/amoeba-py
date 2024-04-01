@@ -18,7 +18,7 @@ def draw_empty(context):
 
 #-----------------------------------------------------------------------------------------
 def draw_backgr(context):
-    bc=0xc8/256.0
+    bc=0xb8/256.0
     context.set_source_rgb(bc,bc,bc)
 
 

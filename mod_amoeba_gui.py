@@ -8,7 +8,6 @@ from mod_version    import *
 from mod_sizes      import *
 from mod_pow        import *
 from mod_pvalue     import *
-from mod_testpos    import *
 from mod_rating     import *
 from mod_power      import *
 
@@ -37,6 +36,8 @@ from mod_go         import *
 from mod_pos2rc     import *
 from mod_thinklabel import *
 from mod_validpos   import *
+
+from mod_testpos    import *
 
 #import mod_dirlist 
 #mod_dirlist.dirlist(dir(cell))
@@ -222,11 +223,16 @@ def cb_destroy(window=None):
 
 #-----------------------------------------------------------------------------------------
 def cb_draw(area,context):
-    #print("DRAW",area,context)
+    print("DRAW",area,context)
     drawing_area(area)
     cairo_context(context)
     drawall()
 
+    if( cb_draw.testpos ):
+        cb_draw.testpos=0
+        testpos()
+
+cb_draw.testpos=1
 
 #-----------------------------------------------------------------------------------------
 def cb_button_press(area,event):
@@ -402,7 +408,7 @@ label_turn.white=circle_image(CELLSIZE,(1,1,1),(0xb8/256,0xb8/256,0xb8/256))
 #-----------------------------------------------------------------------------------------
 def label_rate():
 
-    print("label_rate",rating_string())
+    #print("label_rate",rating_string())
 
     hlab=main_window.hlab_rate
     rp=rating_string()
