@@ -73,6 +73,11 @@ def main_window():
         background-color: #b8b8b8;
     }
 
+    label {
+        /*ne szurkitse ki a labeleket*/
+        color: #000000;
+    }
+
     button {
         color: #000000;
         background: #e0e0e0;

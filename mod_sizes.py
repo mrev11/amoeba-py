@@ -1,5 +1,9 @@
 print(__name__)
 
+# nem ezek a defaultok 
+# hanem a mod_options.py
+# ad erteket a valtozoknak
+
 TABLESIZE=14
 CELLSIZE=48
 ORIGO_X=40

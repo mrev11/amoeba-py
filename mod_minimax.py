@@ -43,10 +43,9 @@ def data():
         print(v,":",getattr(data,v))
     print("----------")
 
-data.nodes=None                     # ennyi állást értékelt ki
-data.xbest=None                     # minimax futása után a legjobb lépés
-data.treshold=0                     # ha megközelíti a nyerést, nem keres mégjobbat
-data.movestack=[None]*size.MAXCELLS # csak debug
+data.nodes=None     # ennyi állást értékelt ki
+data.xbest=None     # minimax futása után a legjobb lépés
+data.treshold=0     # ha megközelíti a nyerést, nem keres mégjobbat
 data.wtime=0.3
 
 #-----------------------------------------------------------------------------------------
@@ -80,7 +79,7 @@ def minimax(depth,alfa,beta,bestline):
         return vopt
 
     candidates=movegen.candidates( width[depth-1] )
-    
+
     if( depth==1 ):
         for cx in candidates:
             cell.cells[cx].outc()
@@ -94,7 +93,6 @@ def minimax(depth,alfa,beta,bestline):
         vopt=-PVALUE_INFIN
 
         for x in candidates:
-            #data.movestack[depth]=x
             forw(x)
             if( depth<=ilevel ):
                 #print("alt>>",pos2rc(x), end=" "); sys.stdout.flush()
@@ -127,7 +125,6 @@ def minimax(depth,alfa,beta,bestline):
         vopt=+PVALUE_INFIN
 
         for x in candidates:
-            #data.movestack[depth]=x
             forw(x)
             if( depth<=ilevel ):
                 #print("alt>>",pos2rc(x), end=" "); sys.stdout.flush()

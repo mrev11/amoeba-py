@@ -58,18 +58,16 @@ def rating_reset():
 #-----------------------------------------------------------------------------------------
 def recalc_store(rpm=None):
 
-    print("STORE",rpm)
-
     mc=getmovecount()
-    if( mc==0 ):
+    if( mc<=0 or size.MAXCELLS<=mc ):
         pass
     elif( rpm==None ):
         data.recalc[mc]=None
     else:
         data.recalc[mc]=rpm
 
-    print("recalc_store",mc,rpm)
-    print(data.recalc[0:10])
+    #print("recalc_store",mc,rpm)
+    #print(data.recalc[0:10])
 
 
 #-----------------------------------------------------------------------------------------
@@ -77,7 +75,7 @@ def recalc_load(mc=None):
     rp=None    
     if( mc==None  ):
         mc=getmovecount()
-    if( mc>=0 ):
+    if( 0<=mc<size.MAXCELLS ):
         rp=data.recalc[mc]
     return rp
     
