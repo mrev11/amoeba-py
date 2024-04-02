@@ -4,12 +4,11 @@ print(__name__)
 import sys
 import builtins
 
-import mod_sizes as size
+import mod_sizes    as size
 
-from mod_pvalue import *
-from mod_pos2rc import *
-
-from mod_cell   import cell
+from mod_pvalue     import *
+from mod_pos2rc     import *
+from mod_cell       import cell
 
 
 #-----------------------------------------------------------------------------------------
@@ -72,7 +71,7 @@ def movegen(total):
         vs=vt+vo
         
         if( vt>=PVALUE_EGY ):
-            # azonnali nyeres lehetsege
+            # azonnali nyeres lehetseges
             data.best=[(cx,vs,vt,vo)]
             return None
         
@@ -115,9 +114,10 @@ def movegen(total):
 
             if( data.best[i][data.VO]<PVALUE_KET2 and data.best[i][data.VT]<PVALUE_KET1 ):
                 cnt-=1
-                data.best[i]=data.best[cnt]
-                data.best.pop()
-                #builtins.print("DEL")
+                data.best.pop(i) # nem csak a vegerol lehet pop-olni
+                # data.best[i]=data.best[cnt]
+                # data.best.pop()
+                # builtins.print("DEL")
             else:
                 i+=1
                 #builtins.print("KEEP")

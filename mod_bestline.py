@@ -1,18 +1,23 @@
+print(__name__)
 
+import mod_sizes        as size
+import mod_cell         as cell
+import mod_infolevel    as info
 
-import mod_sizes as size
-import mod_cell  as cell
-from   mod_pos2rc  import *
+from  mod_pos2rc        import *
 
 
 #-----------------------------------------------------------------------------------------
 def label_bestline(txt,label=None):
 
+    if( info.level<1 ):
+        txt="" 
+
     if( label!=None ):
         label_bestline.label=label
 
     label=label_bestline.label
-    if( size.CELLSIZE>=40 ):
+    if( size.CELLSIZE>40 ):
         label.set_markup("<b>"+txt+"</b>")
     else:
         label.set_markup(txt)

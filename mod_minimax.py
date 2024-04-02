@@ -3,31 +3,30 @@ print(__name__)
 import sys
 import time
 
-from mod_gtk_proxy  import *
+from mod_gtk_proxy      import *
 
-from mod_sigint     import *
-from mod_power      import *
-from mod_pow        import *
-from mod_pvalue     import *
-from mod_pos2rc     import *
-from mod_bestline   import *
+from mod_sigint         import *
+from mod_pvalue         import *
+from mod_pos2rc         import *
+from mod_bestline       import *
 
-from mod_cell       import cell
-from mod_cell       import turn_x
-from mod_cell       import turn_o
-from mod_cell       import forw
-from mod_cell       import back
-from mod_cell       import getmovecount
+from mod_cell           import cell
+from mod_cell           import turn_x
+from mod_cell           import turn_o
+from mod_cell           import forw
+from mod_cell           import back
+from mod_cell           import getmovecount
 
-from mod_draw_ctx   import *
-from mod_draw       import invalidate
-from mod_draw       import stabilize
-from mod_draw       import drawcell
-from mod_draw       import drawalt
-from mod_draw       import drawtop
+from mod_draw_ctx       import *
+from mod_draw           import invalidate
+from mod_draw           import stabilize
+from mod_draw           import drawcell
+from mod_draw           import drawalt
+from mod_draw           import drawtop
 
-import mod_movegen1 as movegen
-import mod_infolevel as infolevel
+import mod_movegen1     as movegen
+import mod_infolevel    as infolevel
+import mod_power        as power
 
 
 #-----------------------------------------------------------------------------------------
@@ -46,7 +45,6 @@ def data():
 
 data.nodes=None     # ennyi állást értékelt ki
 data.xbest=None     # minimax futása után a legjobb lépés
-data.treshold=0     # ha megközelíti a nyerést, nem keres mégjobbat
 data.wtime=0.3
 
 #-----------------------------------------------------------------------------------------
@@ -64,7 +62,8 @@ def minimax(depth,alfa,beta,bestline):
     xopt=0
     vopt=0
     bestline1=[]
-    width=powerwidth()
+    width=power.getwidth()
+    treshold=len(width)//2
     ilevel=infolevel.level
 
     if( depth==0 ):
@@ -86,9 +85,17 @@ def minimax(depth,alfa,beta,bestline):
             cell.cells[cx].outc()
 
     if( len(candidates)==0 ):
+        # vesztett
         vopt=-PVALUE_INFIN if turn_x() else PVALUE_INFIN
         return vopt
 
+    if( len(candidates)==1 and depth<=1 ):
+        # kenyszer
+        vopt=movegen.posvalue(10)
+        data.xbest=candidates[0]
+        bestline.clear()
+        bestline.append(data.xbest)
+        return vopt
 
     if( turn_x() ):
         vopt=-PVALUE_INFIN
@@ -116,7 +123,7 @@ def minimax(depth,alfa,beta,bestline):
                 if( vopt>=beta ):
                     break
 
-            if( vopt>PVALUE_INFIN-data.treshold ):
+            if( vopt>PVALUE_INFIN-treshold ):
                 break
 
         if( vopt==PVALUE_INFIN ):
@@ -149,7 +156,7 @@ def minimax(depth,alfa,beta,bestline):
                 if( vopt<=alfa ):
                     break
 
-            if( vopt<-PVALUE_INFIN+data.treshold ):
+            if( vopt<-PVALUE_INFIN+treshold ):
                 break
 
         if( vopt==-PVALUE_INFIN ):

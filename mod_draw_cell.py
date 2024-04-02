@@ -4,7 +4,7 @@ print(__name__)
 import math
 import cairo
 
-import mod_sizes as size
+import mod_sizes    as size
 
 from mod_gtk_proxy  import *
 from mod_draw_ctx   import *

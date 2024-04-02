@@ -3,79 +3,65 @@ print(__name__)
 import sys
 import os
 
-import mod_sizes as size
-from  mod_power import *
+import mod_sizes    as size
+import mod_power    as power
 
 #--------------------------------------------------------------
+def data():
+    d=dir(data)
+    a=[]
+    for v in d:
+        if( v.startswith("__") ):
+            continue
+        a.append(v)
+    a.sort()
+    print("----------")
+    for v in a:
+        print(v,":",getattr(data,v))
+    print("----------")
+    
+data.amoebafile=None
 
-tablesize=12
-power=0
-amoebafile=None
+data.tablesize=12
+data.cellsize=48
+data.tablecolor=(0.77,0.66,0.22)
 
-cellsize=48
-contplay=0
-powerblack=None
-powerwhite=None
-tablecolor=(0.77,0.66,0.22)
+data.power=0
+data.powerblack=None
+data.powerwhite=None
+
+data.contplay=0
 
 #--------------------------------------------------------------
-
-opt=None
-for v in sys.argv:
-
-    if( opt!=None ):
-        if( opt=="-t" ):
-            opt=None
-            v=int(v)
-            v=max(v,8)
-            v=min(v,24)
-            tablesize=v
-            continue
-
-        if( opt=="-p" ):
-            opt=None
-            v=int(v)
-            v=max(v,0)
-            v=min(v,8)
-            power=v
-            continue
-
-        amoebafile=v
-
-    elif( v=="-t" ):
-        opt=v
-
-    elif( v=="-p" ):
-        opt=v
-
-
+# evironment variables
+#--------------------------------------------------------------
 
 if( None!=(v:=os.environ.get("AMOEBA_CELLSIZE")) ):
     v=int(v)
     v=max(32,v)
     v=min(64,v)
-    cellsize=v
+    data.cellsize=v
 
 
 if( None!=(v:=os.environ.get("AMOEBA_CONTINUOUS_PLAY")) ):
     v=int(v)
     v=max(0,v)
     v=min(100,v)
-    contplay=v
+    data.contplay=v
 
 
 if( None!=(v:=os.environ.get("AMOEBA_POWER_BLACK")) ):
     v=int(v)
     v=max(0,v)
     v=min(8,v)
-    powerblack=v
+    data.powerblack=v
 
 
 if( None!=(v:=os.environ.get("AMOEBA_POWER_WHITE")) ):
     v=int(v)
     v=max(0,v)
     v=min(8,v)
-    powerwhite=v
+    data.powerwhite=v
 
 
 if( None!=(v:=os.environ.get("AMOEBA_COLOR")) ):
@@ -92,10 +78,50 @@ if( None!=(v:=os.environ.get("AMOEBA_COLOR")) ):
         cc[1]=min(cc[1],100)
         cc[2]=max(cc[2],0)
         cc[2]=min(cc[2],100)
-        tablecolor=(cc[0]/100.0,cc[1]/100.0,cc[2]/100.0)
+        data.tablecolor=(cc[0]/100.0,cc[1]/100.0,cc[2]/100.0)
 
-size.CELLSIZE=cellsize
-size.RADIUS=cellsize*0.3
-size.TABLESIZE=tablesize
-size.MAXCELLS=tablesize*tablesize
+#--------------------------------------------------------------
+# command line argument
+#--------------------------------------------------------------
+
+opt=None
+for v in sys.argv:
+
+    if( opt!=None ):
+        if( opt=="-t" ):
+            opt=None
+            v=int(v)
+            v=max(v,8)
+            v=min(v,24)
+            data.tablesize=v
+            continue
+    
+        if( opt=="-p" ):
+            opt=None
+            v=int(v)
+            v=max(v,0)
+            v=min(v,8)
+            data.power=v
+            continue
+    
+        data.amoebafile=v
+
+    elif( v=="-t" ):
+        opt=v
+
+    elif( v=="-p" ):
+        opt=v
+
+#--------------------------------------------------------------
+
+#data()
+
+size.TABLESIZE  = data.tablesize
+size.MAXCELLS   = data.tablesize*data.tablesize
+size.CELLSIZE   = data.cellsize
+size.RADIUS     = data.cellsize*0.3
+
+power.setpower(data.power, data.powerblack, data.powerwhite)
+
+
 

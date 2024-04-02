@@ -2,7 +2,7 @@ print(__name__)
 
 import cairo
 
-import mod_sizes as size
+import mod_sizes    as size
 from mod_draw_ctx   import *
 from mod_color      import *
 

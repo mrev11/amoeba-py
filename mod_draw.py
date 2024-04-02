@@ -4,7 +4,7 @@ import sys
 import traceback 
 #traceback.print_stack()
 
-import mod_sizes as size
+import mod_sizes        as size
 
 from mod_gtk_proxy      import *
 from mod_cell           import figure

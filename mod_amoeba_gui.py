@@ -3,45 +3,45 @@ print(__name__)
 import sys
 import time
 
-import mod_options  as opt
-import mod_sizes    as size
-import mod_winmain  as winmain
-import mod_infolevel as infolevel
+import mod_options      as opt
+import mod_sizes        as size
+import mod_power        as power
+import mod_winmain      as winmain
+import mod_infolevel    as infolevel
 
-from mod_gtk_proxy  import *
-from mod_version    import *
-from mod_pow        import *
-from mod_pvalue     import *
-from mod_rating     import *
-from mod_power      import *
+from mod_gtk_proxy      import *
+from mod_version        import *
+from mod_pow            import *
+from mod_pvalue         import *
+from mod_rating         import *
 
-from mod_draw_icon  import *
-from mod_draw_ctx   import *
-from mod_draw       import drawall
-from mod_draw       import drawcell
-from mod_draw       import drawtop
-from mod_draw       import drawalt
-from mod_draw       import stabilize
-from mod_draw       import invalidate
+from mod_draw_icon      import *
+from mod_draw_ctx       import *
+from mod_draw           import drawall
+from mod_draw           import drawcell
+from mod_draw           import drawtop
+from mod_draw           import drawalt
+from mod_draw           import stabilize
+from mod_draw           import invalidate
 
-from mod_cell       import cell
-from mod_cell       import forw
-from mod_cell       import back
-from mod_cell       import getmovecount
-from mod_cell       import markmovecount
-from mod_cell       import figure
-from mod_cell       import topcell
+from mod_cell           import cell
+from mod_cell           import forw
+from mod_cell           import back
+from mod_cell           import getmovecount
+from mod_cell           import markmovecount
+from mod_cell           import figure
+from mod_cell           import topcell
 
-from mod_box        import *
-from mod_button     import *
-from mod_game_over  import *
-from mod_go         import *
-from mod_pos2rc     import *
-from mod_thinklabel import *
-from mod_validpos   import *
-from mod_bestline   import label_bestline
+from mod_box            import *
+from mod_button         import *
+from mod_game_over      import *
+from mod_go             import *
+from mod_pos2rc         import *
+from mod_thinklabel     import *
+from mod_validpos       import *
+from mod_bestline       import label_bestline
 
-from mod_testpos    import *
+from mod_testpos        import *
 
 
 def semaphor():
@@ -233,7 +233,7 @@ def main_window():
     combo.set_popup_fixed_width(False)
     """
 
-    combo.set_active(opt.power)
+    combo.set_active(power.getpower())
     combo.connect("changed",cb_power)
 
     return window
@@ -255,7 +255,7 @@ def cb_draw(area,context):
         cb_draw.testpos=0
         testpos()
 
-cb_draw.testpos=1
+cb_draw.testpos=0
 
 #-----------------------------------------------------------------------------------------
 def cb_button_press(area,event):
@@ -329,7 +329,7 @@ def cb_move(button=None):
         label_turn()
         label_rate()
 
-        cp=opt.contplay
+        cp=opt.data.contplay
 
     semaphor.busy=False
 
@@ -374,7 +374,7 @@ def cb_recalc(button):
         return None
     semaphor.busy=True
 
-    print("RECALC",button)
+    #print("RECALC",button)
     thinklabel(False)
     drawing_area().set_sensitive(False)
     go_recalc()
@@ -388,14 +388,16 @@ def cb_recalc(button):
 
 #-----------------------------------------------------------------------------------------
 def cb_new(button):
-    if(semaphor.busy):
+    if(semaphor.busy and button!=None ):
         return None
 
     #print("NEW",button)
 
     while( (cx:=back())!=None ):
         drawcell(cx)
+    drawmeter(0)
 
+    label_bestline("")
     label_move()
     label_turn()
     label_rate()
@@ -430,7 +432,7 @@ def cb_info(button):
 #-----------------------------------------------------------------------------------------
 def cb_power(button):
     print("POWER",button.get_active_text())
-    setpower(button.get_active_text())
+    power.setpower(button.get_active_text())
 
 
 #-----------------------------------------------------------------------------------------

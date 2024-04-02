@@ -13,7 +13,7 @@ def draw_white(context):
 
 #-----------------------------------------------------------------------------------------
 def draw_empty(context):
-    tabcolor=opt.tablecolor
+    tabcolor=opt.data.tablecolor
     context.set_source_rgb(tabcolor[0],tabcolor[1],tabcolor[2])
 
 #-----------------------------------------------------------------------------------------

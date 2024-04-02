@@ -1,4 +1,16 @@
-2024-04-02 bestline kiiras, szamforozas;
+2024-04-02
+   minimax treshold beallitva:
+      ha az elemzofa hosszanak felenel gyorsabb nyerest lat,
+      akkor nem keres meg annal is gyorsabb nyerest, hanem lep
+   minimax kenyszerlepesek:
+      ha lepeskenyszerben van, akkor nem szamit optimumot,
+      hanem azonnal lep
+   game_over: sorozatos jatek onmaga ellen;   
+   parameterek beolvasasa atdolgozva;
+   power adatok beallitasa atdolgozva;
+     
+
+2024-04-02 bestline kiiras, szemaforozas;
 
 2024-04-02
    Recalc funkcio 

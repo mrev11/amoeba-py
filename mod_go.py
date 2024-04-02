@@ -3,6 +3,8 @@ print(__name__)
 
 import time
 
+import mod_options  as opt
+
 from mod_pvalue     import *
 from mod_pos2rc     import *
 from mod_rating     import *
@@ -24,6 +26,7 @@ from mod_minimax    import xbest
 from mod_minimax    import nodes
 
 from mod_power      import setwidth
+from mod_power      import getwidth
 
 from mod_game_over  import drawmeter
 
@@ -39,12 +42,12 @@ def go_move():
     v=minimax(0,-PVALUE_INFIN,PVALUE_INFIN,bestline)
     x=xbest()
 
-    if( v==0 ):
+    if( opt.data.contplay and v==0 ):
         drawmeter(drawmeter()+1)
     else:
         drawmeter(0)
 
-    print( "Turn="+turn(), "Move="+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()) )
+    print( "Turn="+turn(), "Move="+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","") )
 
     rating_store((v,curlev))
 
@@ -80,7 +83,7 @@ def go_recalc():
     v=minimax(0,-PVALUE_INFIN,PVALUE_INFIN,bestline)
     x=xbest()
 
-    print( "Turn="+turn(), "Move="+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()) )
+    print( "Turn="+turn(), "Move="+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","") )
 
     if( x!=None ):
         forw(x)
