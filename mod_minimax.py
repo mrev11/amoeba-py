@@ -10,7 +10,7 @@ from mod_power      import *
 from mod_pow        import *
 from mod_pvalue     import *
 from mod_pos2rc     import *
-from mod_infolevel  import *
+from mod_bestline   import *
 
 from mod_cell       import cell
 from mod_cell       import turn_x
@@ -27,6 +27,7 @@ from mod_draw       import drawalt
 from mod_draw       import drawtop
 
 import mod_movegen1 as movegen
+import mod_infolevel as infolevel
 
 
 #-----------------------------------------------------------------------------------------
@@ -64,7 +65,7 @@ def minimax(depth,alfa,beta,bestline):
     vopt=0
     bestline1=[]
     width=powerwidth()
-    ilevel=infolevel()
+    ilevel=infolevel.level
 
     if( depth==0 ):
         data.nodes=0
@@ -75,7 +76,7 @@ def minimax(depth,alfa,beta,bestline):
 
     if( depth>len(width) ):
         vopt=movegen.posvalue(10)
-        bestline=[]
+        bestline.clear()
         return vopt
 
     candidates=movegen.candidates( width[depth-1] )
@@ -110,7 +111,8 @@ def minimax(depth,alfa,beta,bestline):
             if( vopt>alfa ):
                 alfa=vopt
                 xopt=x
-                #bestline=update_bestline(depth,x,vopt,bestline1)
+                bestline.clear()
+                bestline.extend(update_bestline(depth,x,vopt,bestline1))
                 if( vopt>=beta ):
                     break
 
@@ -142,7 +144,8 @@ def minimax(depth,alfa,beta,bestline):
             if( vopt<beta ):
                 beta=vopt
                 xopt=x
-                #bestline=update_bestline(depth,x,vopt,bestline1)
+                bestline.clear()
+                bestline.extend(update_bestline(depth,x,vopt,bestline1))
                 if( vopt<=alfa ):
                     break
 

@@ -1,9 +1,9 @@
 print(__name__)
 
-import mod_sizes as size
+import mod_sizes    as size
+import mod_winmain  as winmain
 
 from mod_gtk_proxy  import *
-from mod_mwindow    import *
 from mod_cell       import cell
 from mod_cell       import getmovecount
 
@@ -25,7 +25,7 @@ def game_over():
     print("GAME OVER!")
 
     dialog = Gtk.MessageDialog(
-                    transient_for=mainwindow.window,
+                    transient_for=winmain.window,
                     flags=0,
                     message_type=Gtk.MessageType.ERROR,
                     buttons=Gtk.ButtonsType.CLOSE,

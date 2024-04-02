@@ -5,6 +5,8 @@ import time
 
 import mod_options  as opt
 import mod_sizes    as size
+import mod_winmain  as winmain
+import mod_infolevel as infolevel
 
 from mod_gtk_proxy  import *
 from mod_version    import *
@@ -12,8 +14,6 @@ from mod_pow        import *
 from mod_pvalue     import *
 from mod_rating     import *
 from mod_power      import *
-from mod_mwindow    import *
-from mod_infolevel  import *
 
 from mod_draw_icon  import *
 from mod_draw_ctx   import *
@@ -39,17 +39,19 @@ from mod_go         import *
 from mod_pos2rc     import *
 from mod_thinklabel import *
 from mod_validpos   import *
+from mod_bestline   import label_bestline
 
 from mod_testpos    import *
 
-#import mod_dirlist
-#mod_dirlist.dirlist(dir(cell))
 
+def semaphor():
+    pass
+semaphor.busy=False
 
 #-----------------------------------------------------------------------------------------
 def main_window():
 
-    mainwindow.window=(window:=gtk.Window())
+    winmain.window=(window:=gtk.Window())
     window.set_title(VERSION)
     window.set_icon(amoeba_icon())
     window.connect("destroy",cb_destroy)
@@ -104,10 +106,16 @@ def main_window():
 
     hbox_bestline=hbox(vboxlef)
     hbox_bestline.set_size_request(-1,-1) # width,height (-1 unset)
-    hbox_bestline.add(lab:=gtk.Label())
-    lab.set_text("Best line: ")
-    lab.set_xalign(0.06)
+    hbox_bestline.pack_start(lab:=gtk.Label(),0,0,0)
+    space="<span color='#b8b8b8'>_</span>"
+    lab.set_text(space*2+"Best line:")
+    lab.set_xalign(0.1)
     lab.set_use_markup(True)
+
+    hbox_bestline.pack_start(lab:=gtk.Label(),1,1,0)
+    lab.set_xalign(0.0)
+    lab.set_use_markup(True)
+    label_bestline("",lab)
 
     hbox_table=hbox(vboxlef)
     hbox_table.add(area:=gtk.DrawingArea())
@@ -251,6 +259,9 @@ cb_draw.testpos=1
 
 #-----------------------------------------------------------------------------------------
 def cb_button_press(area,event):
+    if(semaphor.busy):
+        return None
+
     #print("BUTTON_PRESS",area,event)
 
     if( pos:=validpos(event) ):
@@ -277,7 +288,6 @@ def cb_button_press(area,event):
         elif( but==3 ): #right
             cell.cells[cx].outc()
 
-
 #-----------------------------------------------------------------------------------------
 def cb_button_release(drawing_area,event):
     #nem jon ide (maszkolva)
@@ -294,8 +304,12 @@ def cb_motion_notify(drawing_area,e):
 
 #-----------------------------------------------------------------------------------------
 def cb_move(button=None):
-    #print("MOVE",button)
+    if(semaphor.busy):
+        return None
 
+    semaphor.busy=True
+
+    #print("MOVE",button)
     cp=1 # egyszer mindenkepp
 
     while( cp and not game_over() ):
@@ -317,9 +331,14 @@ def cb_move(button=None):
 
         cp=opt.contplay
 
+    semaphor.busy=False
+
 
 #-----------------------------------------------------------------------------------------
 def cb_back(button):
+    if(semaphor.busy):
+        return None
+
     #print("BACK",button)
     if( (cx:=back())!=None ):
         drawcell(cx)
@@ -334,6 +353,9 @@ def cb_back(button):
 
 #-----------------------------------------------------------------------------------------
 def cb_forward(button):
+    if(semaphor.busy):
+        return None
+
     #print("FORWARD",button)
     if( (cx:=forw())!=None ):
         drawcell(cx)
@@ -348,6 +370,10 @@ def cb_forward(button):
 
 #-----------------------------------------------------------------------------------------
 def cb_recalc(button):
+    if(semaphor.busy):
+        return None
+    semaphor.busy=True
+
     print("RECALC",button)
     thinklabel(False)
     drawing_area().set_sensitive(False)
@@ -358,8 +384,13 @@ def cb_recalc(button):
     label_turn()
     label_rate()
 
+    semaphor.busy=False
+
 #-----------------------------------------------------------------------------------------
 def cb_new(button):
+    if(semaphor.busy):
+        return None
+
     #print("NEW",button)
 
     while( (cx:=back())!=None ):
@@ -373,11 +404,15 @@ def cb_new(button):
 
 #-----------------------------------------------------------------------------------------
 def cb_load(button):
+    if(semaphor.busy):
+        return None
     print("LOAD",button)
     pass
 
 #-----------------------------------------------------------------------------------------
 def cb_save(button):
+    if(semaphor.busy):
+        return None
     print("SAVE",button)
     pass
 
@@ -387,9 +422,9 @@ def cb_info(button):
     print("INFO",button.get_active())
 
     if( button.get_active() ):
-        infolevel(1)
+        infolevel.level=1
     else:
-        infolevel(0)
+        infolevel.level=0
 
 
 #-----------------------------------------------------------------------------------------
