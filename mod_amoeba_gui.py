@@ -40,6 +40,8 @@ from mod_pos2rc         import *
 from mod_thinklabel     import *
 from mod_validpos       import *
 from mod_bestline       import label_bestline
+from mod_save           import save
+from mod_load           import load
 
 from mod_testpos        import *
 
@@ -387,7 +389,7 @@ def cb_recalc(button):
     semaphor.busy=False
 
 #-----------------------------------------------------------------------------------------
-def cb_new(button):
+def cb_new(button=None):
     if(semaphor.busy and button!=None ):
         return None
 
@@ -408,15 +410,24 @@ def cb_new(button):
 def cb_load(button):
     if(semaphor.busy):
         return None
-    print("LOAD",button)
-    pass
+    #print("LOAD",button)
+
+    cb_new()
+    load()
+    drawall()
+    drawtop()
+    label_bestline("")
+    label_move()
+    label_turn()
+    label_rate()
+
 
 #-----------------------------------------------------------------------------------------
 def cb_save(button):
     if(semaphor.busy):
         return None
-    print("SAVE",button)
-    pass
+    #print("SAVE",button)
+    save()
 
 
 #-----------------------------------------------------------------------------------------

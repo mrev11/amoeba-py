@@ -19,7 +19,7 @@ def data():
     for v in a:
         print(v,":",getattr(data,v))
     print("----------")
-    
+
 data.amoebafile=None
 
 data.tablesize=12
@@ -85,7 +85,9 @@ if( None!=(v:=os.environ.get("AMOEBA_COLOR")) ):
 #--------------------------------------------------------------
 
 opt=None
-for v in sys.argv:
+for x,v in enumerate(sys.argv):
+    if( x==0 ):
+        continue
 
     if( opt!=None ):
         if( opt=="-t" ):
@@ -95,7 +97,7 @@ for v in sys.argv:
             v=min(v,24)
             data.tablesize=v
             continue
-    
+
         if( opt=="-p" ):
             opt=None
             v=int(v)
@@ -103,8 +105,6 @@ for v in sys.argv:
             v=min(v,8)
             data.power=v
             continue
-    
-        data.amoebafile=v
 
     elif( v=="-t" ):
         opt=v
@@ -112,14 +112,27 @@ for v in sys.argv:
     elif( v=="-p" ):
         opt=v
 
+    else:
+        data.amoebafile=v
+
 #--------------------------------------------------------------
 
-#data()
+if( data.amoebafile!=None ):
+    if( data.amoebafile.startswith("amoeba") ):
+        ts=data.amoebafile[6:8]
+        try:
+            ts=int(ts)
+        except:
+            pass
+        if( isinstance(ts,int) and 10<=ts<=24 ):
+            data.tablesize=ts
+        
 
 size.TABLESIZE  = data.tablesize
 size.MAXCELLS   = data.tablesize*data.tablesize
 size.CELLSIZE   = data.cellsize
 size.RADIUS     = data.cellsize*0.3
+
 
 power.setpower(data.power, data.powerblack, data.powerwhite)
 

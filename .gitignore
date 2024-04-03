@@ -16,6 +16,7 @@ rsplink
 gccver.opt
 
 *.exe
+*.zip
 objlin/
 ppo/
 error
@@ -28,3 +29,4 @@ g-*
 
 
 __pycache__
+amoeba??-*

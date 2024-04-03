@@ -17,13 +17,17 @@ data.recalc=[None]*size.MAXCELLS
 #-----------------------------------------------------------------------------------------
 def rating_store(rp=None):
     mc=getmovecount()
+
+    # a ko lerakasa elott hivodik
+    # tehat az elso ko lerakasa elott mc==0
+
     if( rp==None ):
         data.rating[mc]=None
     else:
         data.rating[mc]=rp
 
-    #print("rating_store",mc,rp)
-    #print(data.rating[0:10])
+    # print("rating_store",mc,rp)
+    # print(data.rating[0:10])
 
 
 #-----------------------------------------------------------------------------------------
@@ -59,22 +63,27 @@ def rating_reset():
 def recalc_store(rpm=None):
 
     mc=getmovecount()
-    if( mc<=0 or size.MAXCELLS<=mc ):
+    mc-=1
+    
+    # a ko lerakasa utan hivodik
+    # tehat az elso ko lerakasa utan getmovecount()==1
+    
+    if( mc<0 or size.MAXCELLS<=mc ):
         pass
     elif( rpm==None ):
         data.recalc[mc]=None
     else:
         data.recalc[mc]=rpm
 
-    #print("recalc_store",mc,rpm)
-    #print(data.recalc[0:10])
+    # print("recalc_store",mc,rpm)
+    # print(data.recalc[0:10])
 
 
 #-----------------------------------------------------------------------------------------
 def recalc_load(mc=None):
     rp=None    
     if( mc==None  ):
-        mc=getmovecount()
+        mc=getmovecount()-1
     if( 0<=mc<size.MAXCELLS ):
         rp=data.recalc[mc]
     return rp
@@ -82,8 +91,6 @@ def recalc_load(mc=None):
 
 #-----------------------------------------------------------------------------------------
 def recalc_string(mc=None):
-    if( mc==None  ):
-        mc=getmovecount()
     rpm=recalc_load(mc)
     if( rpm==None ):
         rpm=""

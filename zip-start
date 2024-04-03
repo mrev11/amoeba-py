@@ -1,0 +1,4 @@
+#!/bin/bash
+
+export PYTHONPATH=$(pwd)/amoeba.zip
+python -m amoeba
