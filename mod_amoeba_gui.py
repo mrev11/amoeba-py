@@ -257,7 +257,12 @@ def cb_draw(area,context):
         cb_draw.testpos=0
         testpos()
 
+    if( cb_draw.firstrun ):
+        cb_draw.firstrun=0
+        drawtop()
+
 cb_draw.testpos=0
+cb_draw.firstrun=1
 
 #-----------------------------------------------------------------------------------------
 def cb_button_press(area,event):

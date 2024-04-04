@@ -118,14 +118,15 @@ for x,v in enumerate(sys.argv):
 #--------------------------------------------------------------
 
 if( data.amoebafile!=None ):
-    if( data.amoebafile.startswith("amoeba") ):
-        ts=data.amoebafile[6:8]
+    basename=os.path.basename(data.amoebafile)
+    if( basename.startswith("amoeba") ):
+        tabsiz=basename[6:8]
         try:
-            ts=int(ts)
+            tabsiz=int(tabsiz)
         except:
             pass
-        if( isinstance(ts,int) and 10<=ts<=24 ):
-            data.tablesize=ts
+        if( isinstance(tabsiz,int) and 10<=tabsiz<=24 ):
+            data.tablesize=tabsiz
         
 
 size.TABLESIZE  = data.tablesize
