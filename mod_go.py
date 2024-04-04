@@ -47,11 +47,9 @@ def go_move():
     else:
         drawmeter(0)
 
-    print( "Turn="+turn(), "Move="+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","") )
-
-    rating_store((v,curlev))
-
     if( x!=None ):
+        print( "Turn="+turn(), "Move="+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","") )
+        rating_store((v,curlev))
         forw(x)
 
         for n in range(3):
@@ -83,11 +81,10 @@ def go_recalc():
     v=minimax(0,-PVALUE_INFIN,PVALUE_INFIN,bestline)
     x=xbest()
 
-    print( "Turn="+turn(), "Move="+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","") )
-
     if( x!=None ):
-        forw(x)
+        print( "Turn="+turn(), "Move="+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","") )
         recalc_store((v,curlev,x))
+        forw(x)
 
         for n in range(8):
             drawcell(x)

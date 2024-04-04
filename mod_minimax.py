@@ -89,13 +89,15 @@ def minimax(depth,alfa,beta,bestline):
         vopt=-PVALUE_INFIN if turn_x() else PVALUE_INFIN
         return vopt
 
-    if( len(candidates)==1 and depth<=1 ):
-        # kenyszer
+    """
+    if( depth<=1 and enforced(candidates[0]) ):
+        # azonnal valaszol
         vopt=movegen.posvalue(10)
         data.xbest=candidates[0]
         bestline.clear()
         bestline.append(data.xbest)
         return vopt
+    """
 
     if( turn_x() ):
         vopt=-PVALUE_INFIN
@@ -166,6 +168,16 @@ def minimax(depth,alfa,beta,bestline):
         data.xbest=xopt
 
     return vopt
+
+
+#-----------------------------------------------------------------------------------------
+def enforced(cx):
+    enf=False
+    if( turn_x() and cell.cells[cx].fieldval[0]>=PVALUE_EGY ):
+        enf=True
+    elif( turn_o() and cell.cells[cx].fieldval[1]>=PVALUE_EGY ):
+        enf=True
+    return enf
 
 
 #-----------------------------------------------------------------------------------------

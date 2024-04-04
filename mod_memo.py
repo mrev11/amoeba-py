@@ -8,21 +8,21 @@ def memowrit(fspec,x):
     if( isinstance(x,str) ):
         x=x.encode("UTF-8")
 
+    mode="wb" # wt=text, wb=binary
     try:
-        mode="wb" # wt=text, wb=binary
         file=open(fspec,mode)  
     except Exception as e:
-        print( "open failed",(fspec,mode), e.args); traceback.print_stack()
+        # print( "open failed",(fspec,mode), e.args); traceback.print_stack()
         return False
  
     try:
         nbyte=file.write(x)
     except Exception as e:
         # print( "write failed", (file), e.args ); traceback.print_stack()
-        nbyte=0
+        return False
     finally:
         file.close()
-        #print("closed")
+        # print("closed")
         
     return nbyte==len(x)
     
@@ -30,11 +30,11 @@ def memowrit(fspec,x):
 #-----------------------------------------------------------------------------------------
 def memoread(fspec,binopt=False):
 
+    mode="rb" # wt=text, wb=binary
     try:
-        mode="rb" # wt=text, wb=binary
         file=open(fspec,mode)
     except Exception as e:
-        #print( "open failed",(fspec,mode), e.args); traceback.print_stack()
+        # print( "open failed",(fspec,mode), e.args); traceback.print_stack()
         if( binopt ):
             return b""
         else:
@@ -42,14 +42,14 @@ def memoread(fspec,binopt=False):
     try:
         x=file.read()
     except Exception as e:
-        #print( "read failed",(file), e.args); traceback.print_stack()
+        # print( "read failed",(file), e.args); traceback.print_stack()
         if( binopt ):
             return b""
         else:
             return ""
     finally:
         file.close()
-        #print("closed")
+        # print("closed")
 
     if( binopt ):
         pass
@@ -57,7 +57,7 @@ def memoread(fspec,binopt=False):
         try:
             x=x.decode("UTF-8",errors='replace')
         except Exception as e:
-            print( "decode failed",(file), e.args);  traceback.print_stack()
+            print( "decode failed",(file), e.args); traceback.print_stack()
             x=b""
 
     return x

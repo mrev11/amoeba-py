@@ -17,7 +17,7 @@ def pos2rc(pos):
 #-----------------------------------------------------------------------------------------
 def rc2pos(rc):
     row=ord(rc[0:1])-97
-    col=int(rc[1:])
+    col=int(rc[1:])-1
     return  row*size.TABLESIZE+col
 
 

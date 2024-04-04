@@ -63,12 +63,12 @@ def loadfile(filename):
 
     cells=content[1]
     rates=content[2]
-
+    
     if( left(cells,1)!='{' or right(cells,1)!='}' ):
         print("illegal file format")
         return
     cells=cells[1:len(cells)-1]
-    cells=cells.split(",") # ''.split() -> ['']
+    cells=cells.split(",") # VIGYAZZ: ''.split() -> ['']
     if( tail(cells)=='' ):
         cells.pop()
     for x,v in enumerate(cells):
@@ -80,6 +80,8 @@ def loadfile(filename):
         return
     rates=rates[1:len(rates)-1]
     rates=rates.split(",")
+    if( tail(cells)=='' ):
+        cells.pop()
     for x,v in enumerate(cells):
         rates[x]=ratstr2numdat(rates[x])
     #print("rates",len(rates),rates)
@@ -87,8 +89,8 @@ def loadfile(filename):
     for x in range(len(cells)):
         #sorrend!
         rating_store( rates[x][0] )
-        forw( cells[x] )
         recalc_store( rates[x][1] )
+        forw( cells[x] )
 
     markmovecount
 
@@ -113,11 +115,11 @@ def ratstr2numdat(rs):
     if( empty(rpm) ):
         rpm=None
     else:
-        rpm=rpm.split(":")      #{ rating/power, 'rc' }
+        rpm=rpm.split(":")      #[rating/power,'rc']
         rpm0=rpm[0]
         rpm1=rpm[1]
         
-        rpm0=rpm0.split("/")    #{ rating,power }
+        rpm0=rpm0.split("/")    #[rating,power]
         rpm0[0]=int(rpm0[0])
         rpm0[1]=int(rpm0[1])
 
