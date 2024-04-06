@@ -27,7 +27,7 @@ def hbox(parent,expand=True,fill=True,padding=0):
 
 def vbox(parent,expand=True,fill=True,padding=0):
     box=gtk.VBox()
-    box.set_size_request(100,100)
+    #box.set_size_request(100,100)
     parent.pack_start(box,expand,fill,padding)
     return box
 

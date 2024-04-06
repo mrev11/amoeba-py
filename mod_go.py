@@ -3,32 +3,33 @@ print(__name__)
 
 import time
 
-import mod_options  as opt
+import  mod_options     as opt
 
-from mod_pvalue     import *
-from mod_pos2rc     import *
-from mod_rating     import *
+from    mod_pvalue      import *
+from    mod_pos2rc      import *
+from    mod_rating      import *
 
-from mod_draw       import invalidate
-from mod_draw       import stabilize
-from mod_draw       import drawcell
-from mod_draw       import drawtop
+from    mod_draw        import invalidate
+from    mod_draw        import stabilize
+from    mod_draw        import drawcell
+from    mod_draw        import drawtop
 
-from mod_cell       import cell
-from mod_cell       import getmovecount
-from mod_cell       import topcell
-from mod_cell       import turn
-from mod_cell       import forw
-from mod_cell       import back
+from    mod_cell        import cell
+from    mod_cell        import getmovecount
+from    mod_cell        import topcell
+from    mod_cell        import turn
+from    mod_cell        import forw
+from    mod_cell        import back
 
-from mod_minimax    import minimax
-from mod_minimax    import xbest
-from mod_minimax    import nodes
+from    mod_minimax     import minimax
+from    mod_minimax     import xbest
+from    mod_minimax     import nodes
 
-from mod_power      import setwidth
-from mod_power      import getwidth
+from    mod_power       import setwidth
+from    mod_power       import getwidth
 
-from mod_game_over  import drawmeter
+from    mod_game_over   import drawmeter
+from    mod_options     import data
 
 #-----------------------------------------------------------------------------------------
 def go_move():
@@ -48,8 +49,11 @@ def go_move():
         drawmeter(0)
 
     if( x!=None ):
-        print( "Turn="+turn(), "Move="+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","") )
+        if( opt.data.contplay ):
+            print("Game="+str(opt.data.contplay),end=" ")
+        print( "Turn="+turn(), "Move="+str(getmovecount()+1)+":"+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","") )
         rating_store((v,curlev))
+        recalc_store()
         forw(x)
 
         for n in range(3):
@@ -82,7 +86,7 @@ def go_recalc():
     x=xbest()
 
     if( x!=None ):
-        print( "Turn="+turn(), "Move="+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","") )
+        print( "Turn="+turn(), "Move="+str(getmovecount()+1)+":"+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","") )
         recalc_store((v,curlev,x))
         forw(x)
 

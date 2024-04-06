@@ -149,7 +149,7 @@ def main_window():
     # vboxsep
     #=============================
 
-    vboxsep.set_size_request(10,-1)
+    vboxsep.set_size_request(0,-1)
 
 
     #=============================
@@ -279,18 +279,17 @@ def cb_button_press(area,event):
             pass
 
         elif( but==1 ): #left
+            rating_store() #delete
+            recalc_store() #delete
             forw(cx)
             drawtop()
             label_move()
             label_turn()
             label_rate()
             invalidate()
-            #stabilize()
-            #time.sleep(5)
             markmovecount()
             if( cell.winner==0 ):
                 cb_move()
-                pass
 
         elif( but==3 ): #right
             cell.cells[cx].outc()
@@ -460,14 +459,13 @@ def label_move():
 
     children=hlab.get_children()
     if( len(children)==0 ):
-        hlab.pack_start(gtk.Label(""),0,0,20) #indent
-        hlab.pack_start(gtk.Label("Last move:"),0,0,10)
+        hlab.pack_start(gtk.Label("Last move:"),0,0,14)
         hlab.pack_start(label:=gtk.Label("move"),0,0,0)
         label.set_size_request(60,-1)
         label.set_xalign(0.1)
         children=hlab.get_children()
 
-    label=children[2]
+    label=children[1]
     x="" if(top==None) else ":"+pos2rc(top)
     label.set_markup( "<b>"+str(mov)+x+"</b>" )
 

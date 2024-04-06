@@ -29,14 +29,14 @@ def update_bestline(depth,pos,val,bestline):
     bestline.insert(0,pos)
 
     if( depth==1 ):
-        space="<span color='#b8b8b8'>_</span>"
-        labtxt=space+"<span color='green'>("+str(val)+")</span>"+space
+        sp="<span color='#b8b8b8'>.</span>" # invisible hard space
+        labtxt=sp+sp+"<span color='green'>("+str(val)+")</span>"+sp
 
         color=("'black'","'white'")
         cx=(0 if(cell.turn_x()) else 1)
         for pos in bestline:
             rc=pos2rc(pos)
-            labtxt+="<span color="+color[cx]+">"+rc+"</span> "
+            labtxt+=sp+"<span color="+color[cx]+">"+rc+"</span> "
             cx=(cx+1)%2
         
 

@@ -9,8 +9,12 @@ from mod_draw_circle    import circle_image
 #-----------------------------------------------------------------------------------------
 class twostatelabel(gtk.HBox):
 
-    image_red   = circle_image( int(size.CELLSIZE*0.6), (0.7,0,0), (3/4,3/4,3/4)  )
-    image_green = circle_image( int(size.CELLSIZE*0.6), (0,0.7,0), (3/4,3/4,3/4)  )
+    red=(0.7,0,0)
+    green=(0,0.7,0)
+    grey=(0xb8/0x100,0xb8/0x100,0xb8/0x100,)
+
+    image_red   = circle_image( int(size.CELLSIZE*0.6), red  , grey  )
+    image_green = circle_image( int(size.CELLSIZE*0.6), green, grey  )
 
     def __init__(self,state,text1,text2):
         gtk.HBox.__init__(self)

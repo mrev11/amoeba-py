@@ -54,9 +54,7 @@ class cell():
 
         for cx in range(size.MAXCELLS):
             cell.cells[cx].calcdist(r,c)
-
         cell.spiral.sort(key=lambda x:cell.cells[x].dist)
-
 
 
     def unset():
@@ -185,7 +183,7 @@ class cell():
     def calcdist(self,r,c):
         # tavolsag r,c-tol
         d=math.sqrt( (self.row-r)**2 + (self.col-c)**2 )
-        self.dist=d+ord(random.randbytes(1))/512.0
+        self.dist=d+ord(random.randbytes(1))/256.0 #+[0,1)
 
 
     def modval(self):

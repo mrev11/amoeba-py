@@ -30,11 +30,18 @@ def save():
         savefile(filename,content)    
 
 #-----------------------------------------------------------------------------------------
+def savegame():
+    content=data()
+    filename=amofile(content)
+    savefile(filename,content)    
+
+        
+#-----------------------------------------------------------------------------------------
 def savefile(filename,content):
     print("SAVE TO",filename)
     memowrit(filename,content)
 
-        
+
 #-----------------------------------------------------------------------------------------
 def amofile(content):
     fname="amoeba"+str(size.TABLESIZE)
