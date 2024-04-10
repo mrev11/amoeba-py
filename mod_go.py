@@ -51,7 +51,8 @@ def go_move():
     if( x!=None ):
         if( opt.data.contplay ):
             print("Game="+str(opt.data.contplay),end=" ")
-        print( "Turn="+turn(), "Move="+str(getmovecount()+1)+":"+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","") )
+        print( "Turn="+turn(), "Move="+str(getmovecount()+1)+":"+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","")+movegenstr() )
+        print('-----------------------------------------------------------------------------------------------------------')
         rating_store((v,curlev))
         recalc_store()
         forw(x)
@@ -86,7 +87,8 @@ def go_recalc():
     x=xbest()
 
     if( x!=None ):
-        print( "Turn="+turn(), "Move="+str(getmovecount()+1)+":"+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","") )
+        print( "Turn="+turn(), "Move="+str(getmovecount()+1)+":"+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","")+movegenstr() )
+        print('===========================================================================================================')
         recalc_store((v,curlev,x))
         forw(x)
 
@@ -108,5 +110,27 @@ def go_recalc():
     drawtop()
     invalidate()
     cell.restore()
+
+
+#-----------------------------------------------------------------------------------------
+def movegenstr():
+    mg=""
+    if( opt.data.power_movegen ):
+        mg=opt.data.power_movegen
+
+    if( turn()=="X" and opt.data.powerblack ):
+        if( opt.data.powerblack_movegen!=None  ):
+            mg=opt.data.powerblack_movegen
+        else:
+            mg=""
+
+    if( turn()=="O" and opt.data.powerwhite ):
+        if( opt.data.powerwhite_movegen!=None  ):
+            mg=opt.data.powerwhite_movegen
+        else:
+            mg=""
+
+    return mg
+
 
 #-----------------------------------------------------------------------------------------

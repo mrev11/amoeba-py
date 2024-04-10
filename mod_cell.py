@@ -151,10 +151,11 @@ class cell():
         print("%5d" % (self.fieldval[0]+self.fieldval[1]), end=""  )
 
 
-
         if( nl==None ):
             print()
-
+        else:
+            print(nl,end="")
+            
 
     def set(self):
         # felteszi magat a tablara

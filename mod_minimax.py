@@ -24,7 +24,7 @@ from mod_draw           import drawcell
 from mod_draw           import drawalt
 from mod_draw           import drawtop
 
-import mod_movegen1     as movegen
+import mod_movegen      as movegen
 import mod_infolevel    as infolevel
 import mod_power        as power
 
@@ -82,7 +82,8 @@ def minimax(depth,alfa,beta,bestline):
 
     if( depth==1 ):
         for cx in candidates:
-            cell.cells[cx].outc()
+            cell.cells[cx].outc("") 
+            print( "+" if force(cx) else "" )
 
     if( len(candidates)==0 ):
         # vesztett
@@ -178,6 +179,22 @@ def enforced(cx):
     elif( turn_o() and cell.cells[cx].fieldval[1]>=PVALUE_EGY ):
         enf=True
     return enf
+
+#-----------------------------------------------------------------------------------------
+def force(cx):
+    flag=False
+    if( turn_o() and cell.cells[cx].fieldval[0]>=PVALUE_KET1 ): 
+        if( power.data.power_white==None ):
+            flag=power.data.movegen==0 # nem megy kulon
+        else:
+            flag=power.data.movegen_white==0 # kulon megy
+
+    if( turn_x() and cell.cells[cx].fieldval[1]>=PVALUE_KET1 ): 
+        if( power.data.power_black==None ):
+            flag=power.data.movegen==0 # nem megy kulon
+        else:
+            flag=power.data.movegen_black==0 # kulon megy
+    return flag
 
 
 #-----------------------------------------------------------------------------------------

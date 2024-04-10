@@ -27,7 +27,7 @@ def game_over():
     elif( cell.winner==2 ):
         print(text:="Black won.")
     else:
-        print(text:="Draw, table is near full.")
+        print(text:="Draw - table is near full.")
 
     if( opt.data.contplay ):
         savegame()

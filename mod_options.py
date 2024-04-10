@@ -30,11 +30,21 @@ data.power=0
 data.powerblack=None
 data.powerwhite=None
 
+data.power_movegen=None
+data.powerblack_movegen=None
+data.powerwhite_movegen=None
+
 data.contplay=0
 
 #--------------------------------------------------------------
 # evironment variables
 #--------------------------------------------------------------
+
+if( None!=(v:=os.environ.get("AMOEBA_TABLESIZE")) ):
+    v=int(v)
+    v=max(10,v)
+    v=min(24,v)
+    data.tablesize=v
 
 if( None!=(v:=os.environ.get("AMOEBA_CELLSIZE")) ):
     v=int(v)
@@ -51,6 +61,12 @@ if( None!=(v:=os.environ.get("AMOEBA_CONTINUOUS_PLAY")) ):
 
 
 if( None!=(v:=os.environ.get("AMOEBA_POWER_BLACK")) ):
+    if( 0<v.find("-")  ):
+        data.powerblack_movegen='-'
+        v=v.replace("-","")    
+    if( 0<v.find("+")  ):
+        data.powerblack_movegen='+'
+        v=v.replace("+","")    
     v=int(v)
     v=max(0,v)
     v=min(8,v)
@@ -58,6 +74,12 @@ if( None!=(v:=os.environ.get("AMOEBA_POWER_BLACK")) ):
 
 
 if( None!=(v:=os.environ.get("AMOEBA_POWER_WHITE")) ):
+    if( 0<v.find("-")  ):
+        data.powerwhite_movegen='-'
+        v=v.replace("-","")    
+    if( 0<v.find("+")  ):
+        data.powerwhite_movegen='+'
+        v=v.replace("+","")    
     v=int(v)
     v=max(0,v)
     v=min(8,v)
@@ -100,6 +122,12 @@ for x,v in enumerate(sys.argv):
 
         if( opt=="-p" ):
             opt=None
+            if( 0<v.find("-") ):
+                data.power_movegen='-'
+                v=v.replace("-","")    
+            if( 0<v.find("+") ):
+                data.power_movegen='+'
+                v=v.replace("+","")    
             v=int(v)
             v=max(v,0)
             v=min(v,8)

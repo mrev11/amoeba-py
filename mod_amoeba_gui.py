@@ -10,6 +10,7 @@ import mod_winmain      as winmain
 import mod_infolevel    as infolevel
 
 from mod_gtk_proxy      import *
+from mod_css            import *
 from mod_version        import *
 from mod_pow            import *
 from mod_pvalue         import *
@@ -43,8 +44,6 @@ from mod_bestline       import label_bestline
 from mod_save           import save
 from mod_load           import load
 
-from mod_testpos        import *
-
 
 def semaphor():
     pass
@@ -57,6 +56,7 @@ def main_window():
     window.set_title(VERSION)
     window.set_icon(amoeba_icon())
     window.connect("destroy",cb_destroy)
+    window.connect("key-press-event",cb_key_press)
 
     window.set_border_width(16)
     window.set_resizable(False)
@@ -72,25 +72,7 @@ def main_window():
 
     # https://shallowsky.com/blog/programming/styling-gtk3-with-css-python.html
     css_provider=gtk.CssProvider()
-    css="""
-    window {
-        background-color: #b8b8b8;
-    }
-
-    label {
-        /*ne szurkitse ki a labeleket*/
-        color: #000000;
-    }
-
-    button {
-        color: #000000;
-        background: #e0e0e0;
-        padding: 10px;
-        margin: 5px;
-    }
-    """
-    css_provider.load_from_data(css)
-    #css_provider.load_from_path('amoeba.css')
+    loadcss(css_provider)
     screen=gdk.Screen.get_default()
     context=gtk.StyleContext()
     context.add_provider_for_screen(screen,css_provider,gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
@@ -242,7 +224,7 @@ def main_window():
 
 #-----------------------------------------------------------------------------------------
 def cb_destroy(window=None):
-    gtk.main_quit
+    gtk.main_quit()
     sys.exit()
 
 
@@ -252,17 +234,43 @@ def cb_draw(area,context):
     drawing_area(area)
     cairo_context(context)
     drawall()
-
-    if( cb_draw.testpos ):
-        cb_draw.testpos=0
-        testpos()
-
     if( cb_draw.firstrun ):
-        cb_draw.firstrun=0
+        cb_draw.firstrun=False
         drawtop()
 
-cb_draw.testpos=0
-cb_draw.firstrun=1
+cb_draw.firstrun=True
+
+
+#-----------------------------------------------------------------------------------------
+def cb_key_press(window,event):
+    #print("CB_KEY_PRESS",window,event)
+    #print("KEYVAL",event.keyval)
+
+    if(semaphor.busy):
+        return None
+
+    if( event.keyval == gdk.KEY_Escape  ):
+        gtk.main_quit()
+        sys.exit()
+
+    elif( event.keyval == gdk.KEY_Left  ):
+        cb_back(None)
+
+    elif( event.keyval == gdk.KEY_Right ):
+        cb_forward(None)
+
+    elif( event.keyval == gdk.KEY_Home ):
+        cb_new(None)
+
+    elif( event.keyval == gdk.KEY_End ):
+        while( forw() ):
+            pass
+        drawall()
+        drawtop()
+        label_move()
+        label_turn()
+        label_rate()
+        invalidate()
 
 #-----------------------------------------------------------------------------------------
 def cb_button_press(area,event):
@@ -363,14 +371,11 @@ def cb_forward(button):
         return None
 
     #print("FORWARD",button)
-    if( (cx:=forw())!=None ):
-        drawcell(cx)
+    forw()
     drawtop()
-
     label_move()
     label_turn()
     label_rate()
-
     invalidate()
     #stabilize()
 
@@ -435,19 +440,19 @@ def cb_save(button):
 
 
 #-----------------------------------------------------------------------------------------
-def cb_info(button):
-    print("INFO",button.get_active())
+def cb_info(check):
+    print("INFO",check.get_active())
 
-    if( button.get_active() ):
+    if( check.get_active() ):
         infolevel.level=1
     else:
         infolevel.level=0
 
 
 #-----------------------------------------------------------------------------------------
-def cb_power(button):
-    print("POWER",button.get_active_text())
-    power.setpower(button.get_active_text())
+def cb_power(combo):
+    print("POWER",combo.get_active_text())
+    power.setpower(combo.get_active_text())
 
 
 #-----------------------------------------------------------------------------------------

@@ -2,7 +2,8 @@ print(__name__)
 
 import os
 
-from mod_pow    import *
+from    mod_pow     import *
+import  mod_options as opt
 
 
 #-----------------------------------------------------------------------------------------
@@ -27,6 +28,10 @@ data.width=None                 # [None, [4,4,3,3,2,2,1,1], ... ]
 data.width_black=None           # e.g. [4,4,3,3,2,2,1,1]
 data.width_white=None           # e.g. [4,4,3,3,2,2,1,1]
 data.width_current=None         # e.g. [4,4,3,3,2,2,1,1]
+
+data.movegen=1000
+data.movegen_black=1000
+data.movegen_white=1000
 
 
 #-----------------------------------------------------------------------------------------
@@ -124,6 +129,12 @@ def init_width():
     w[6]=powinit(POW6)
     w[7]=powinit(POW7)
     w[8]=powinit(POW8)
+
+    if( opt.data.power_movegen=='+' ):
+        data.movegen=0
+    if( opt.data.power_movegen=='-' ):
+        data.movegen=1000
+
     return w
 
 def powinit(p):
@@ -139,7 +150,17 @@ def init_width_black():
         p=data.power_black
         p=max(1,p)
         p=min(8,p)
-        print( "Black plays at power", p, data.width[p])
+
+        if( opt.data.powerblack_movegen=='+' ):
+            data.movegen_black=0
+        if( opt.data.powerblack_movegen=='-' ):
+            data.movegen_black=1000
+
+        pw=str(p)
+        if( opt.data.powerblack_movegen ):
+            pw+=opt.data.powerblack_movegen
+
+        print( "Black plays at power", pw, data.width[p])
         return data.width[p]
 
 
@@ -149,7 +170,17 @@ def init_width_white():
         p=data.power_white
         p=max(1,p)
         p=min(8,p)
-        print( "White plays at power", p, data.width[p] )
+
+        if( opt.data.powerwhite_movegen=='+' ):
+            data.movegen_white=0
+        if( opt.data.powerwhite_movegen=='-' ):
+            data.movegen_white=1000
+
+        pw=str(p)
+        if( opt.data.powerwhite_movegen ):
+            pw+=opt.data.powerwhite_movegen
+
+        print( "White plays at power", pw, data.width[p] )
         return data.width[p]
 
 
