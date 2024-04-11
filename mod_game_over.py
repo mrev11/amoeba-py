@@ -50,7 +50,7 @@ def game_over():
                     text="GAME OVER",
                     )
 
-    dialog.format_secondary_text(text+"!")
+    dialog.format_secondary_text(text)
     dialog.set_icon_name("dialog-error")
     dialog.run()
     dialog.destroy()

@@ -1,6 +1,8 @@
 #!/bin/python
 
-#import sys
+import sys
+print(sys.version)
+
 
 import  mod_sigint
 import  mod_options         as opt
