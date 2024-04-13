@@ -1,8 +1,0 @@
-#!/bin/bash
-
-#here doc
-/bin/cat << 'EOF' >$1.py
-#!/bin/python
-EOF
-chmod 755 $1.py
-

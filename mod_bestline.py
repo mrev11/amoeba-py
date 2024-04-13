@@ -17,7 +17,7 @@ def label_bestline(txt,label=None):
         label_bestline.label=label
 
     label=label_bestline.label
-    if( size.CELLSIZE>40 ):
+    if( size.CELLSIZE>56 ):
         label.set_markup("<b>"+txt+"</b>")
     else:
         label.set_markup(txt)
