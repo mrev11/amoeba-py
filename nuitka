@@ -1,0 +1,7 @@
+#!/bin/bash
+
+time python -m nuitka --standalone --onefile  amoeba.py
+
+
+# ezt ajanlja, de nem jo
+# --static-libpython=yes
