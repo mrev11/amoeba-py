@@ -42,7 +42,7 @@ from mod_thinklabel     import *
 from mod_validpos       import *
 from mod_bestline       import label_bestline
 from mod_save           import save
-from mod_load           import load
+from mod_load           import load, loadfile
 
 
 def semaphor():
@@ -103,6 +103,7 @@ def main_window():
 
     hbox_table=hbox(vboxlef)
     hbox_table.add(area:=gtk.DrawingArea())
+    drawing_area(area)
     area.set_size_request(size.CELLSIZE*(size.TABLESIZE+1)+20,size.CELLSIZE*(size.TABLESIZE+1)+20)
     area.connect("draw",cb_draw)
     area.connect("button_press_event",cb_button_press)
@@ -119,9 +120,13 @@ def main_window():
     vbox_move=vbox(hbox_foot)
     vbox_turn=vbox(hbox_foot)
     vbox_rate=vbox(hbox_foot)
-    main_window.hlab_move=hbox(vbox_move)
-    main_window.hlab_turn=hbox(vbox_turn)
-    main_window.hlab_rate=hbox(vbox_rate)
+
+    w=size.CELLSIZE*size.TABLESIZE
+   
+    box=hbox(vbox_move); box.set_size_request(w*0.3,-1); box.pack_start(lab:=gtk.Label(),0,0,0); main_window.lab_move=lab;
+    box=hbox(vbox_turn); box.set_size_request(w*0.2,-1); box.pack_start(lab:=gtk.Label(),0,0,0); main_window.lab_turn=lab;
+    box=hbox(vbox_rate); box.set_size_request(w*0.5,-1); box.pack_start(lab:=gtk.Label(),0,0,0); main_window.lab_rate=lab;
+
     label_move()
     label_turn()
     label_rate()
@@ -231,7 +236,6 @@ def cb_destroy(window=None):
 #-----------------------------------------------------------------------------------------
 def cb_draw(area,context):
     #print("DRAW",area,context)
-    drawing_area(area)
     cairo_context(context)
     drawall()
     if( cb_draw.firstrun ):
@@ -270,6 +274,7 @@ def cb_key_press(window,event):
         label_move()
         label_turn()
         label_rate()
+        label_bestline()
         invalidate()
 
 #-----------------------------------------------------------------------------------------
@@ -361,6 +366,7 @@ def cb_back(button):
     label_move()
     label_turn()
     label_rate()
+    label_bestline()
     invalidate()
     #stabilize()
 
@@ -376,6 +382,7 @@ def cb_forward(button):
     label_move()
     label_turn()
     label_rate()
+    label_bestline()
     invalidate()
     #stabilize()
 
@@ -408,10 +415,10 @@ def cb_new(button=None):
         drawcell(cx)
     drawmeter(0)
 
-    label_bestline("")
     label_move()
     label_turn()
     label_rate()
+    label_bestline("")
     invalidate()
 
 
@@ -421,14 +428,14 @@ def cb_load(button):
         return None
     #print("LOAD",button)
 
-    cb_new()
+    #cb_new() elhalasztva
     load()
     drawall()
     drawtop()
-    label_bestline("")
     label_move()
     label_turn()
     label_rate()
+    label_bestline()
 
 
 #-----------------------------------------------------------------------------------------
@@ -457,40 +464,30 @@ def cb_power(combo):
 
 #-----------------------------------------------------------------------------------------
 def label_move():
-
-    hlab=main_window.hlab_move
+    label=main_window.lab_move
     mov=getmovecount()
     top=topcell()
 
-    children=hlab.get_children()
-    if( len(children)==0 ):
-        hlab.pack_start(gtk.Label("Last move:"),0,0,14)
-        hlab.pack_start(label:=gtk.Label("move"),0,0,0)
-        label.set_size_request(60,-1)
-        label.set_xalign(0.1)
-        children=hlab.get_children()
+    text="Last move: "
+    if( top!=None ):
+        text+="<b>"+str(mov)+":"+pos2rc(top)+"</b>"
 
-    label=children[1]
-    x="" if(top==None) else ":"+pos2rc(top)
-    label.set_markup( "<b>"+str(mov)+x+"</b>" )
+    label.set_markup(text)
 
 #-----------------------------------------------------------------------------------------
 def label_turn():
 
-    hlab=main_window.hlab_turn
+    label=main_window.lab_turn
+    parent=label.get_parent()
+    siblings=parent.get_children()
+    
+    if( len(siblings)>1 ):
+        parent.remove(siblings[1])
+
+    label.set_markup("Turn:")
     mov=getmovecount()
-
-    children=hlab.get_children()
-    if( len(children)==0 ):
-        hlab.pack_start(gtk.Label(""),0,0,10) #indent
-        hlab.pack_start(gtk.Label("Turn:"),0,0,10)
-        hlab.pack_start(gtk.Label("circle"),0,0,0)
-        children=hlab.get_children()
-
-    circl=children[2]
-    hlab.remove(circl)
     circl=label_turn.black if(mov%2==0) else label_turn.white
-    hlab.pack_start(circl,0,0,0)
+    parent.pack_start(circl,0,0,0)
     circl.show()
 
 
@@ -500,36 +497,23 @@ label_turn.white=circle_image(size.CELLSIZE,(1,1,1),(0xb8/256,0xb8/256,0xb8/256)
 
 #-----------------------------------------------------------------------------------------
 def label_rate():
-
-    #print("rating>",rating_string())
-    #print("recalc>",recalc_string())
-
-    hlab=main_window.hlab_rate
-    rp=rating_string()
-
-    children=hlab.get_children()
-    if( len(children)==0 ):
-        hlab.pack_start(gtk.Label(""),0,0,10) #indent
-        hlab.pack_start(gtk.Label("Rating:"),0,0,10)
-        hlab.pack_start(gtk.Label("e"),0,0,0)
-        children=hlab.get_children()
-        label=children[2]
-        label.set_size_request(120,-1)
-        label.set_xalign(0.1)
-    label=children[2]
-
+    label=main_window.lab_rate
     rating=rating_string()
     recalc=recalc_string()
 
+    # print("rating>",rating_string())
+    # print("recalc>",recalc_string())
+
     if( len(recalc)>0 ):
-        r=recalc_load()[0]
-        if( abs(r)>PVALUE_INFIN-100 ):
+        pvalue=int(recalc.split("/")[0])
+        if( abs(pvalue)>PVALUE_INFIN-100 ):
             recalc="<span color='red'>"+recalc+"</span>"
         else:
             recalc="<span color='green'>"+recalc+"</span>"
-        recalc="<span color='#b8b8b8'>!</span>"+recalc # invisible !
+        recalc="<span color='#b8b8b8'>!</span>"+recalc #invisible !
 
-    label.set_markup( "<b>"+rating+recalc+"</b>" )
+    label.set_markup( "Rating: <b>"+rating+recalc+"</b>" )
+
 
 #-----------------------------------------------------------------------------------------
 

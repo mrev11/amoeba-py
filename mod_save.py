@@ -1,19 +1,22 @@
 print(__name__)
 
-import hashlib
+import zlib
 
-from   mod_gtk_proxy    import *
-from   mod_version      import *
-from   mod_memo         import *
-from   mod_cell         import cell
-import mod_sizes        as size
-import mod_rating       as rating
-import mod_winmain      as winmain
+from    mod_gtk_proxy   import *
+from    mod_version     import *
+from    mod_memo        import *
+from    mod_cell        import cell
+from    mod_cell        import getmovecount
+from    mod_pos2rc      import pos2rc
+from    mod_rating      import *
+
+import  mod_sizes       as size
+import  mod_winmain     as winmain
 
 #-----------------------------------------------------------------------------------------
 def save():
-    content=data()
-    filename=amofile(content)
+
+    filename=uniquename()
 
     dlg=gtk.FileChooserDialog(
             "Save to Amoeba File", 
@@ -22,79 +25,80 @@ def save():
             (gtk.STOCK_CANCEL,gtk.ResponseType.CANCEL,gtk.STOCK_SAVE,gtk.ResponseType.OK))
     dlg.set_current_name(filename)
 
+    amoeba="amoeba"+str(size.TABLESIZE)
+    amofilt=gtk.FileFilter()
+    amofilt.set_name("Amoeba files")
+    amofilt.add_pattern(amoeba+"*")
+    dlg.add_filter(amofilt)
+
+    allfilt=gtk.FileFilter()
+    allfilt.set_name("All files")
+    allfilt.add_pattern("*")
+    dlg.add_filter(allfilt)
+
     response=dlg.run()
     filename=dlg.get_filename()
     dlg.destroy()
-
     if( filename ):
-        savefile(filename,content)    
+        savefile(filename)    
+
 
 #-----------------------------------------------------------------------------------------
-def savegame():
-    content=data()
-    filename=amofile(content)
-    savefile(filename,content)    
+def savegame(): # mentes dialog nelkul
+    filename=uniquename()
+    savefile(filename) 
+    return filename   
 
         
 #-----------------------------------------------------------------------------------------
-def savefile(filename,content):
+def savefile(filename):
     print("SAVE TO",filename)
+
+    content="amoeba"+str(size.TABLESIZE)+"("+VERSION+")"
+    content+=chr(10)
+
+    content+=str(cell.spiral[0])
+    for n in range(1,size.TABLESIZE*size.TABLESIZE):
+        content+=","+str(cell.spiral[n])
+    content+=chr(10)
+
+    for n in range(getmovecount()):
+        cellid=cell.movestack[n]
+        move=pos2rc(cellid)
+        rate=rating_string(n+1)
+        calc=recalc_string(n+1)
+        line=bestline_string(n+1)
+        
+        content+=str(n+1)+","+move
+        if( len(rate)>0 or len(calc)>0 or len(line)>0  ):
+            content+=","+rate
+        if( len(calc)>0 or len(line)>0  ):
+            content+=","+calc
+        if( len(line)>0  ):
+            content+=","+line
+            
+        content+=chr(10)
+
+    if( cell.winner==1 ):
+        content+='O'
+    elif( cell.winner==2 ):
+        content+='X'
+    else:
+        content+=' '
+
     memowrit(filename,content)
 
 
 #-----------------------------------------------------------------------------------------
-def amofile(content):
-    fname="amoeba"+str(size.TABLESIZE)
-    fname+="-"
-    fname+=hashlib.md5(content.encode()).hexdigest()[0:8]
-    return fname
-
-#-----------------------------------------------------------------------------------------
-def data():
-
+def uniquename():
     amoeba="amoeba"+str(size.TABLESIZE)
-
-    cells=[]
-    rates=[]
-    rat=rating.data.rating[0:cell.moveforw]
-    rec=rating.data.recalc[0:cell.moveforw]
-    
-    for x in range(len(rat)):
-        cx=cell.movestack[x]
-        cells.append(cx)
-        rates.append(rating.rating_string(x)+rating.recalc_string(x))
-
-    cells=str(cells)   
-    rates=str(rates)   
-
-    cells=transform(cells)
-    rates=transform(rates)
-
-    #print(cells)     
-    #print(rates)     
-
-    content=amoeba+"("+VERSION+")"+chr(10)
-    content+=cells+chr(10)
-    content+=rates+chr(10)
-    
-    if( cell.winner==1 ):
-        content+="O"+chr(10)
-    elif( cell.winner==2 ):
-        content+="X"+chr(10)
-    else:
-        content+=" "+chr(10)
-
-    return content
-
-
-#-----------------------------------------------------------------------------------------
-def transform(x):
-    x=x.replace(' ','')
-    x=x.replace("'",'')
-    x=x.replace('[','{')
-    x=x.replace(']','}')
-    x=x.replace('n.a.','')
-    return x
+    game=""
+    for n in range(getmovecount()):
+        game+=pos2rc(cell.movestack[n])
+    for n in range(size.MAXCELLS):
+        game+=str(cell.spiral[n])
+    next
+    return amoeba+"-"+f"{zlib.crc32(game.encode()):08x}"
 
 
 #-----------------------------------------------------------------------------------------

@@ -16,8 +16,8 @@ from    mod_load            import loadfile
 opt.data()
 #power.data()
 cell.classinit()
+main_window().show_all()
 if( opt.data.amoebafile ):
     loadfile(opt.data.amoebafile)
-main_window().show_all()
 gtk.main()
 

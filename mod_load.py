@@ -10,6 +10,7 @@ from   mod_rating       import *
 
 from   mod_cell         import forw
 from   mod_cell         import markmovecount
+from   mod_cell         import cell
 
 
 #-----------------------------------------------------------------------------------------
@@ -58,77 +59,43 @@ def loadfile(filename):
     content=content.split(chr(10))
 
     if( len(content)<3 ):
-        print("illegal file format")
+        print("illegal file format1")
         return
 
-    cells=content[1]
-    rates=content[2]
-    
-    if( left(cells,1)!='{' or right(cells,1)!='}' ):
-        print("illegal file format")
+    if( content[0].find(amoeba)<0 ):
+        print("illegal file format2")
         return
-    cells=cells[1:len(cells)-1]
-    cells=cells.split(",") # VIGYAZZ: ''.split() -> ['']
-    if( tail(cells)=='' ):
-        cells.pop()
-    for x,v in enumerate(cells):
-        cells[x]=int(v)
-    #print("cells",len(cells),cells)
-
-    if( left(rates,1)!='{' or right(rates,1)!='}' ):
-        print("illegal file format")
-        return
-    rates=rates[1:len(rates)-1]
-    rates=rates.split(",")
-    if( tail(cells)=='' ):
-        cells.pop()
-    for x,v in enumerate(cells):
-        rates[x]=ratstr2numdat(rates[x])
-    #print("rates",len(rates),rates)
-
-    for x in range(len(cells)):
-        #sorrend!
-        rating_store( rates[x][0] )
-        recalc_store( rates[x][1] )
-        forw( cells[x] )
-
-    markmovecount
 
 
-#-----------------------------------------------------------------------------------------
-def ratstr2numdat(rs):
+    if( not hasattr(loadfile,"new") ):
+        from mod_amoeba_gui import cb_new
+        #print("from mod_amoeba_gui import cb_new")
+        loadfile.new=cb_new
+    loadfile.new()
 
-    parpos=rs.find("(")
-    if( parpos<0 ):
-        rp=rs
-        rpm=""
-    else:
-        rp=rs[0:parpos]
-        rpm=rs[parpos+1:len(rs)-1]
+    sp=content[1].split(",")
+    for x,v in enumerate(sp):
+        cell.spiral[x]=int(sp[x])
+   
 
-    if( empty(rp) ):
-        rp=None
-    else:
-        rp=rp.split("/")
-        rp=(int(rp[0]),int(rp[1]))
+    for x in range(2,len(content)-1):
+        line=content[x].split(",")
 
-    if( empty(rpm) ):
-        rpm=None
-    else:
-        rpm=rpm.split(":")      #[rating/power,'rc']
-        rpm0=rpm[0]
-        rpm1=rpm[1]
-        
-        rpm0=rpm0.split("/")    #[rating,power]
-        rpm0[0]=int(rpm0[0])
-        rpm0[1]=int(rpm0[1])
+        if( len(line)>=2 ):
+            forw( rc2pos(line[1]) )
 
-        r=rpm0[0]
-        p=rpm0[1]
-        m=rc2pos(rpm1)
-        rpm=(r,p,m)
+        if( len(line)>=3 ):
+            rating_store( line[2] )
 
-    return rp,rpm
+        if( len(line)>=4 ):
+            recalc_store( line[3] )
+
+        if( len(line)>=5 ):
+            line=line[4:]
+            for x,v in enumerate(line):
+                line[x]=rc2pos(v)
+            bestline_store(line)
+
 
 
 #-----------------------------------------------------------------------------------------
