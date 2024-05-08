@@ -52,10 +52,13 @@ def go_move():
         if( opt.data.contplay ):
             print("Game="+str(opt.data.contplay),end=" ")
         print( "Turn="+turn(), "Move="+str(getmovecount()+1)+":"+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","")+movegenstr() )
+
         print('-----------------------------------------------------------------------------------------------------------')
-        rating_store((v,curlev))
-        recalc_store()
         forw(x)
+        rating_store( ratestr(v,curlev)     )
+        recalc_store()
+        bestline_store(bestline)
+        label_rate()
 
         for n in range(3):
             wtime=0.1
@@ -131,6 +134,16 @@ def movegenstr():
             mg=""
 
     return mg
+
+
+#-----------------------------------------------------------------------------------------
+def ratestr(v,curlev,movegen=""):
+    rs=""
+    if( v!=None ):
+        rs=str(v)
+        rs+="/"+str(curlev)
+        rs+=movegen
+    return rs 
 
 
 #-----------------------------------------------------------------------------------------

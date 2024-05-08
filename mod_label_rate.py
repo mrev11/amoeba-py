@@ -1,0 +1,24 @@
+print(__name__)
+
+import  mod_winmain             as winmain
+
+#-----------------------------------------------------------------------------------------
+def label_rate():
+    label=main_window.lab_rate
+    rating=rating_string()
+    recalc=recalc_string()
+
+    # print("rating>",rating_string())
+    # print("recalc>",recalc_string())
+
+    if( len(recalc)>0 ):
+        pvalue=int(recalc.split("/")[0])
+        if( abs(pvalue)>PVALUE_INFIN-100 ):
+            recalc="<span color='red'>"+recalc+"</span>"
+        else:
+            recalc="<span color='green'>"+recalc+"</span>"
+        recalc="<span color='#b8b8b8'>!</span>"+recalc #invisible !
+
+    label.set_markup( "Rating: <b>"+rating+recalc+"</b>" )
+
+#-----------------------------------------------------------------------------------------

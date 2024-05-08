@@ -1,48 +1,56 @@
 print(__name__)
 
-import sys
-import time
+import  sys
+import  time
 
-import mod_options      as opt
-import mod_sizes        as size
-import mod_power        as power
-import mod_winmain      as winmain
-import mod_infolevel    as infolevel
+import  mod_options     as opt
+import  mod_sizes       as size
+import  mod_power       as power
+import  mod_winmain     as winmain
+import  mod_infolevel   as infolevel
 
-from mod_gtk_proxy      import *
-from mod_css            import *
-from mod_version        import *
-from mod_pow            import *
-from mod_pvalue         import *
-from mod_rating         import *
 
-from mod_draw_icon      import *
-from mod_draw_ctx       import *
-from mod_draw           import drawall
-from mod_draw           import drawcell
-from mod_draw           import drawtop
-from mod_draw           import drawalt
-from mod_draw           import stabilize
-from mod_draw           import invalidate
+from    mod_label_move  import *
+from    mod_label_turn  import *
+from    mod_label_rate  import *
 
-from mod_cell           import cell
-from mod_cell           import forw
-from mod_cell           import back
-from mod_cell           import getmovecount
-from mod_cell           import markmovecount
-from mod_cell           import figure
-from mod_cell           import topcell
 
-from mod_box            import *
-from mod_button         import *
-from mod_game_over      import *
-from mod_go             import *
-from mod_pos2rc         import *
-from mod_thinklabel     import *
-from mod_validpos       import *
-from mod_bestline       import label_bestline
-from mod_save           import save
-from mod_load           import load, loadfile
+from    mod_gtk_proxy   import *
+from    mod_css         import *
+from    mod_version     import *
+from    mod_pow         import *
+from    mod_pvalue      import *
+from    mod_rating      import *
+
+from    mod_draw_icon   import *
+from    mod_draw_ctx    import *
+from    mod_draw        import drawall
+from    mod_draw        import drawcell
+from    mod_draw        import drawtop
+from    mod_draw        import drawalt
+from    mod_draw        import stabilize
+from    mod_draw        import invalidate
+
+from    mod_cell        import cell
+from    mod_cell        import forw
+from    mod_cell        import back
+from    mod_cell        import getmovecount
+from    mod_cell        import markmovecount
+from    mod_cell        import figure
+from    mod_cell        import topcell
+
+from    mod_box         import *
+from    mod_button      import *
+from    mod_game_over   import *
+from    mod_go          import *
+from    mod_pos2rc      import *
+from    mod_thinklabel  import *
+from    mod_validpos    import *
+from    mod_bestline    import label_bestline
+from    mod_save        import save
+from    mod_load        import load, loadfile
+
+
 
 
 def semaphor():
@@ -122,7 +130,7 @@ def main_window():
     vbox_rate=vbox(hbox_foot)
 
     w=size.CELLSIZE*size.TABLESIZE
-   
+
     box=hbox(vbox_move); box.set_size_request(w*0.3,-1); box.pack_start(lab:=gtk.Label(),0,0,0); main_window.lab_move=lab;
     box=hbox(vbox_turn); box.set_size_request(w*0.2,-1); box.pack_start(lab:=gtk.Label(),0,0,0); main_window.lab_turn=lab;
     box=hbox(vbox_rate); box.set_size_request(w*0.5,-1); box.pack_start(lab:=gtk.Label(),0,0,0); main_window.lab_rate=lab;
@@ -461,58 +469,6 @@ def cb_power(combo):
     print("POWER",combo.get_active_text())
     power.setpower(combo.get_active_text())
 
-
-#-----------------------------------------------------------------------------------------
-def label_move():
-    label=main_window.lab_move
-    mov=getmovecount()
-    top=topcell()
-
-    text="Last move: "
-    if( top!=None ):
-        text+="<b>"+str(mov)+":"+pos2rc(top)+"</b>"
-
-    label.set_markup(text)
-
-#-----------------------------------------------------------------------------------------
-def label_turn():
-
-    label=main_window.lab_turn
-    parent=label.get_parent()
-    siblings=parent.get_children()
-    
-    if( len(siblings)>1 ):
-        parent.remove(siblings[1])
-
-    label.set_markup("Turn:")
-    mov=getmovecount()
-    circl=label_turn.black if(mov%2==0) else label_turn.white
-    parent.pack_start(circl,0,0,0)
-    circl.show()
-
-
-label_turn.black=circle_image(size.CELLSIZE,(0,0,0),(0xb8/256,0xb8/256,0xb8/256))
-label_turn.white=circle_image(size.CELLSIZE,(1,1,1),(0xb8/256,0xb8/256,0xb8/256))
-
-
-#-----------------------------------------------------------------------------------------
-def label_rate():
-    label=main_window.lab_rate
-    rating=rating_string()
-    recalc=recalc_string()
-
-    # print("rating>",rating_string())
-    # print("recalc>",recalc_string())
-
-    if( len(recalc)>0 ):
-        pvalue=int(recalc.split("/")[0])
-        if( abs(pvalue)>PVALUE_INFIN-100 ):
-            recalc="<span color='red'>"+recalc+"</span>"
-        else:
-            recalc="<span color='green'>"+recalc+"</span>"
-        recalc="<span color='#b8b8b8'>!</span>"+recalc #invisible !
-
-    label.set_markup( "Rating: <b>"+rating+recalc+"</b>" )
 
 
 #-----------------------------------------------------------------------------------------
