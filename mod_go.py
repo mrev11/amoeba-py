@@ -31,6 +31,8 @@ from    mod_power       import getwidth
 from    mod_game_over   import drawmeter
 from    mod_options     import data
 
+from link import symtab
+
 #-----------------------------------------------------------------------------------------
 def go_move():
 
@@ -58,7 +60,7 @@ def go_move():
         rating_store( ratestr(v,curlev)     )
         recalc_store()
         bestline_store(bestline)
-        label_rate()
+        symtab.gui.label_rate()
 
         for n in range(3):
             wtime=0.1

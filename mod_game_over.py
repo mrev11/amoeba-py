@@ -4,13 +4,13 @@ import time
 
 import  mod_sizes       as size
 import  mod_options     as opt
-import  mod_winmain     as winmain
 
 from    mod_gtk_proxy  import *
 from    mod_cell       import cell
 from    mod_cell       import getmovecount
 from    mod_save       import savegame
 
+from link import symtab
 
 #-----------------------------------------------------------------------------------------
 def game_over():
@@ -43,7 +43,7 @@ def game_over():
         return False
 
     dialog = Gtk.MessageDialog(
-                    transient_for=winmain.window,
+                    transient_for=symtab.gui.window,
                     flags=0,
                     message_type=Gtk.MessageType.ERROR,
                     buttons=Gtk.ButtonsType.CLOSE,

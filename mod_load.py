@@ -1,6 +1,5 @@
 print(__name__)
 
-import mod_winmain      as winmain
 import mod_sizes        as size
 
 from   mod_gtk_proxy    import *
@@ -12,6 +11,7 @@ from   mod_cell         import forw
 from   mod_cell         import markmovecount
 from   mod_cell         import cell
 
+from link import symtab
 
 #-----------------------------------------------------------------------------------------
 def load():
@@ -19,7 +19,7 @@ def load():
 
     dlg=gtk.FileChooserDialog(
             "Load Amoeba File",
-            winmain.window,
+            symtab.gui.window,
             gtk.FileChooserAction.OPEN,
             (gtk.STOCK_CANCEL,gtk.ResponseType.CANCEL,gtk.STOCK_OPEN,gtk.ResponseType.OK))
 

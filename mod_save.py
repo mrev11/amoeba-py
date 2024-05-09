@@ -11,7 +11,8 @@ from    mod_pos2rc      import pos2rc
 from    mod_rating      import *
 
 import  mod_sizes       as size
-import  mod_winmain     as winmain
+
+from link import symtab
 
 #-----------------------------------------------------------------------------------------
 def save():
@@ -20,7 +21,7 @@ def save():
 
     dlg=gtk.FileChooserDialog(
             "Save to Amoeba File", 
-            winmain.window, 
+            symtab.gui.window, 
             gtk.FileChooserAction.SAVE,
             (gtk.STOCK_CANCEL,gtk.ResponseType.CANCEL,gtk.STOCK_SAVE,gtk.ResponseType.OK))
     dlg.set_current_name(filename)

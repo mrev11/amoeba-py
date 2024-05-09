@@ -1,12 +1,12 @@
 print(__name__)
 
-import  mod_winmain             as winmain
+from link import symtab
 
 #-----------------------------------------------------------------------------------------
 def label_rate():
-    label=main_window.lab_rate
-    rating=rating_string()
-    recalc=recalc_string()
+    label=symtab.gui.lab_rate
+    rating=symtab.rating.rating_string()
+    recalc=symtab.rating.recalc_string()
 
     # print("rating>",rating_string())
     # print("recalc>",recalc_string())
@@ -19,6 +19,6 @@ def label_rate():
             recalc="<span color='green'>"+recalc+"</span>"
         recalc="<span color='#b8b8b8'>!</span>"+recalc #invisible !
 
-    label.set_markup( "Rating: <b>"+rating+recalc+"</b>" )
+    label.set_markup( " Rating: <b>"+rating+recalc+"</b>" )
 
 #-----------------------------------------------------------------------------------------

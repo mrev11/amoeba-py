@@ -1,12 +1,12 @@
 print(__name__)
 
+
 import  sys
 import  time
 
 import  mod_options     as opt
 import  mod_sizes       as size
 import  mod_power       as power
-import  mod_winmain     as winmain
 import  mod_infolevel   as infolevel
 
 
@@ -51,8 +51,9 @@ from    mod_save        import save
 from    mod_load        import load, loadfile
 
 
+from    link            import symtab
 
-
+#-----------------------------------------------------------------------------------------
 def semaphor():
     pass
 semaphor.busy=False
@@ -60,8 +61,10 @@ semaphor.busy=False
 #-----------------------------------------------------------------------------------------
 def main_window():
 
-    winmain.window=(window:=gtk.Window())
+    window=gtk.Window()
+    symtab.gui.window=window
     window.set_title(VERSION)
+
     window.set_icon(amoeba_icon())
     window.connect("destroy",cb_destroy)
     window.connect("key-press-event",cb_key_press)
@@ -100,7 +103,7 @@ def main_window():
     hbox_bestline.set_size_request(-1,-1) # width,height (-1 unset)
     hbox_bestline.pack_start(lab:=gtk.Label(),0,0,0)
     space="<span color='#b8b8b8'>_</span>"
-    lab.set_text(space*2+"Best line:")
+    lab.set_text(" Best line:")
     lab.set_xalign(0.1)
     lab.set_use_markup(True)
 
@@ -131,9 +134,9 @@ def main_window():
 
     w=size.CELLSIZE*size.TABLESIZE
 
-    box=hbox(vbox_move); box.set_size_request(w*0.3,-1); box.pack_start(lab:=gtk.Label(),0,0,0); main_window.lab_move=lab;
-    box=hbox(vbox_turn); box.set_size_request(w*0.2,-1); box.pack_start(lab:=gtk.Label(),0,0,0); main_window.lab_turn=lab;
-    box=hbox(vbox_rate); box.set_size_request(w*0.5,-1); box.pack_start(lab:=gtk.Label(),0,0,0); main_window.lab_rate=lab;
+    box=hbox(vbox_move); box.set_size_request(w*0.3,-1); box.pack_start(lab:=gtk.Label(),0,0,0); symtab.gui.lab_move=lab;
+    box=hbox(vbox_turn); box.set_size_request(w*0.2,-1); box.pack_start(lab:=gtk.Label(),0,0,0); symtab.gui.lab_turn=lab;
+    box=hbox(vbox_rate); box.set_size_request(w*0.5,-1); box.pack_start(lab:=gtk.Label(),0,0,0); symtab.gui.lab_rate=lab;
 
     label_move()
     label_turn()

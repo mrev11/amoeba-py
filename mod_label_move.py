@@ -1,17 +1,17 @@
 print(__name__)
 
 
-import  mod_winmain             as winmain
+from link import symtab
 
 #-----------------------------------------------------------------------------------------
 def label_move():
-    label=winmain.lab_move
-    mov=getmovecount()
-    top=topcell()
+    label=symtab.gui.lab_move
+    mov=symtab.cell.getmovecount()
+    top=symtab.cell.topcell()
 
-    text="Last move: "
+    text=" Last move: "
     if( top!=None ):
-        text+="<b>"+str(mov)+":"+pos2rc(top)+"</b>"
+        text+="<b>"+str(mov)+":"+symtab.pos2rc.pos2rc(top)+"</b>"
 
     label.set_markup(text)
 
