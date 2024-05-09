@@ -10,15 +10,15 @@ def symtab(modnam=None):
 
     if( modnam!=None ):
         mod=getattr(symtab,modnam,None)
-        if( mod!=None ): 
+        if( mod!=None ):
             print( "*",modnam, mod:=getattr(symtab,modnam,None) )
             for symnam in dir(mod):
                 if( symnam[0]=='_' ):
                     continue
                 print( " ",modnam+"."+symnam, sym:=getattr(mod,symnam,None) )
             print(".")
-    else:        
 
+    else:
         for modnam in dir(symtab):
             if( modnam[0]=="_" ):
                 continue
@@ -35,9 +35,9 @@ def symtab(modnam=None):
 #-----------------------------------------------------------------------------------------
 def load(modnam,alias=None):
 
-    modnam=modnam.strip()
-    if( alias==None ):
+    if( alias==None or len(alias.strip())==0 ):
         alias=modnam
+    modnam=modnam.strip()
     alias=alias.strip()
     modref=import_module(modnam) # esteleg mar imporalva van mashonnan
 

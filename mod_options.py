@@ -49,7 +49,7 @@ if( None!=(v:=os.environ.get("AMOEBA_TABLESIZE")) ):
 if( None!=(v:=os.environ.get("AMOEBA_CELLSIZE")) ):
     v=int(v)
     v=max(32,v)
-    v=min(64,v)
+    v=min(96,v)
     data.cellsize=v
 
 

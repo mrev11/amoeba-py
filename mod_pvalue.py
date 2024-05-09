@@ -1,10 +1,10 @@
 print(__name__)
 
 PVALUE_INFIN  =  9999
-PVALUE_EGY    =   100
-PVALUE_KET2   =    20
-PVALUE_KET1   =    10
-PVALUE_HAR2   =     6
+PVALUE_EGY    =   200
+PVALUE_KET2   =    40
+PVALUE_KET1   =    20
+PVALUE_HAR2   =    15
 PVALUE_HAR1   =     3
 PVALUE_NEGY2  =     2
 PVALUE_NEGY1  =     1

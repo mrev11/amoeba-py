@@ -88,8 +88,11 @@ def main_window():
     context=gtk.StyleContext()
     context.add_provider_for_screen(screen,css_provider,gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
-    hboxwin=gtk.HBox()
-    window.add(hboxwin)
+    vboxwin=gtk.VBox()
+    window.add(vboxwin)
+    hbox_bestline=hbox(vboxwin)
+
+    hboxwin=hbox(vboxwin)
     vboxlef=vbox(hboxwin)
     vboxsep=vbox(hboxwin)
     vboxrig=vbox(hboxwin)
@@ -99,7 +102,6 @@ def main_window():
     # vboxlef
     #=============================
 
-    hbox_bestline=hbox(vboxlef)
     hbox_bestline.set_size_request(-1,-1) # width,height (-1 unset)
     hbox_bestline.pack_start(lab:=gtk.Label(),0,0,0)
     space="<span color='#b8b8b8'>_</span>"
@@ -154,41 +156,37 @@ def main_window():
     # vboxrig
     #=============================
 
-    hbox_sep0=hbox(vboxrig,False)
+    hbox_sep1=hbox(vboxrig,False)
     hbox_stat=hbox(vboxrig,False)
     hbox_stat.add(thinklabel())
-
-
-    hbox_sep1=hbox(vboxrig,False)
     hbox_move=hbox(vboxrig,False)
     hbox_back=hbox(vboxrig,False)
     hbox_forw=hbox(vboxrig,False)
-    hbox_sep2=hbox(vboxrig,False)
     hbox_info=hbox(vboxrig,False)
     hbox_calc=hbox(vboxrig,False)
     hbox_powr=hbox(vboxrig,False)
-    hbox_sep3=hbox(vboxrig,False)
+    hbox_sep2=hbox(vboxrig,False)
     hbox_new =hbox(vboxrig,False)
     hbox_load=hbox(vboxrig,False)
     hbox_save=hbox(vboxrig,False)
-    hbox_fill=hbox(vboxrig,False)
+    hbox_sep3=hbox(vboxrig,True)
 
-    butsiz=50
-    hbox_sep0.set_size_request(-1,20)
-    hbox_stat.set_size_request(-1,20)
+    """
+    butsiz=-1
     hbox_sep1.set_size_request(-1,20)
+    hbox_stat.set_size_request(-1,20)
     hbox_move.set_size_request(-1,butsiz)
     hbox_back.set_size_request(-1,butsiz)
     hbox_forw.set_size_request(-1,butsiz)
-    hbox_sep2.set_size_request(-1,20)
     hbox_info.set_size_request(-1,20)
     hbox_calc.set_size_request(-1,butsiz)
     hbox_powr.set_size_request(-1,20)
-    hbox_sep3.set_size_request(-1,20)
+    hbox_sep2.set_size_request(-1,20)
     hbox_new .set_size_request(-1,butsiz)
     hbox_load.set_size_request(-1,butsiz)
     hbox_save.set_size_request(-1,butsiz)
-    hbox_fill.set_size_request(-1,-1)
+    hbox_sep3.set_size_request(-1,-1)
+    """
 
 
     hbox_move.add(button_with_mnemonic_from_stock("_Move","gtk-execute",cb_move))
