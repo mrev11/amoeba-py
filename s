@@ -6,13 +6,13 @@
 # AMOEBA_CONTINUOUS_PLAY=n  : onmaga ellen jatszik  n darab partit
 
 
- export AMOEBA_CONTINUOUS_PLAY=2
- export AMOEBA_POWER_BLACK=2
- export AMOEBA_POWER_WHITE=2
+ export AMOEBA_CONTINUOUS_PLAY=10
+ export AMOEBA_POWER_BLACK=3
+ export AMOEBA_POWER_WHITE=3
 
 export AMOEBA_CELLSIZE=48
 export AMOEBA_COLOR=77,66,22
 
 
-amoeba.py  -t 12  | tee  log-amoeba
+amoeba.py  -t 12  #| tee  log-amoeba
 

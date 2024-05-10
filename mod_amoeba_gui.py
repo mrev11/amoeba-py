@@ -171,22 +171,21 @@ def main_window():
     hbox_save=hbox(vboxrig,False)
     hbox_sep3=hbox(vboxrig,True)
 
-    """
-    butsiz=-1
+
+    butsiz=50
     hbox_sep1.set_size_request(-1,20)
-    hbox_stat.set_size_request(-1,20)
+    hbox_stat.set_size_request(-1,-1)
     hbox_move.set_size_request(-1,butsiz)
     hbox_back.set_size_request(-1,butsiz)
     hbox_forw.set_size_request(-1,butsiz)
-    hbox_info.set_size_request(-1,20)
+    hbox_info.set_size_request(-1,-1)
     hbox_calc.set_size_request(-1,butsiz)
-    hbox_powr.set_size_request(-1,20)
+    hbox_powr.set_size_request(-1,-1)
     hbox_sep2.set_size_request(-1,20)
     hbox_new .set_size_request(-1,butsiz)
     hbox_load.set_size_request(-1,butsiz)
     hbox_save.set_size_request(-1,butsiz)
     hbox_sep3.set_size_request(-1,-1)
-    """
 
 
     hbox_move.add(button_with_mnemonic_from_stock("_Move","gtk-execute",cb_move))
