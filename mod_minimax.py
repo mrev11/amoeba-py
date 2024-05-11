@@ -13,6 +13,7 @@ from mod_bestline       import *
 from mod_cell           import cell
 from mod_cell           import turn_x
 from mod_cell           import turn_o
+from mod_cell           import turn
 from mod_cell           import forw
 from mod_cell           import back
 from mod_cell           import getmovecount
@@ -86,19 +87,18 @@ def minimax(depth,alfa,beta,bestline):
             print( "+" if force(cx) else "" )
 
     if( len(candidates)==0 ):
-        # vesztett
+        # elemzofa levele
+        # valamelyik fel nyert
+        # vagy betelt a tabla
         vopt=-PVALUE_INFIN if turn_x() else PVALUE_INFIN
         return vopt
 
-    """
-    if( depth<=1 and enforced(candidates[0]) ):
-        # azonnal valaszol
-        vopt=movegen.posvalue(10)
-        data.xbest=candidates[0]
-        bestline.clear()
-        bestline.append(data.xbest)
-        return vopt
-    """
+    if( enforced(candidates[0]) ):
+        # kényszerhelyzet 
+        if( depth<=1 ):
+            # azonnal valaszol
+            data.xbest=candidates[0]
+            return None
 
     if( turn_x() ):
         vopt=-PVALUE_INFIN

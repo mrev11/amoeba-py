@@ -51,13 +51,23 @@ def go_move():
         drawmeter(0)
 
     if( x!=None ):
-        if( opt.data.contplay ):
-            print("Game="+str(opt.data.contplay),end=" ")
-        print( "Turn="+turn(), "Move="+str(getmovecount()+1)+":"+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","")+movegenstr() )
+        if( opt.data.contplay>1 ):
+            print("Game="+str(symtab.game_over.game_over.gamecount)+"/"+str(opt.data.contplay),end=" ")
+
+        rts=ratestr(v,curlev) # forw elott
+        pws=powstr(curlev)    # forw elott
+
+        print(  "Turn="+turn(), 
+                "Move="+str(getmovecount()+1)+":"+pos2rc(x), 
+                "Rating="+str(v), 
+                "Nodes="+str(nodes()), 
+                "Power="+str(getwidth()).replace(" ","")+movegenstr() )
 
         print('-----------------------------------------------------------------------------------------------------------')
+
         forw(x)
-        rating_store( ratestr(v,curlev)     )
+
+        rating_store(rts)
         recalc_store()
         bestline_store(bestline)
         symtab.gui.label_rate()
@@ -92,10 +102,23 @@ def go_recalc():
     x=xbest()
 
     if( x!=None ):
-        print( "Turn="+turn(), "Move="+str(getmovecount()+1)+":"+pos2rc(x), "Rating="+str(v), "Nodes="+str(nodes()), "Power="+str(getwidth()).replace(" ","")+movegenstr() )
+
+        rts=calcstr(v,curlev,x) # forw elott
+        pws=powstr(curlev)      # forw elott
+
+        print(  "Turn="+turn(), 
+                "Move="+str(getmovecount()+1)+":"+pos2rc(x), 
+                "Rating="+str(v), 
+                "Nodes="+str(nodes()), 
+                "Power="+str(getwidth()).replace(" ","")+movegenstr() )
+
         print('===========================================================================================================')
-        recalc_store((v,curlev,x))
+
         forw(x)
+
+        recalc_store(rts )
+        bestline_store(bestline)
+        symtab.gui.label_rate()
 
         for n in range(8):
             drawcell(x)
@@ -139,13 +162,24 @@ def movegenstr():
 
 
 #-----------------------------------------------------------------------------------------
-def ratestr(v,curlev,movegen=""):
+def powstr(x): # forw() elott kell hivni
+    return str(x).strip()+movegenstr()
+
+
+#-----------------------------------------------------------------------------------------
+def ratestr(v,curlev):
     rs=""
     if( v!=None ):
-        rs=str(v)
-        rs+="/"+str(curlev)
-        rs+=movegen
+        rs=str(v)+"/"+powstr(curlev)
     return rs 
 
+
+#-----------------------------------------------------------------------------------------
+def calcstr(v,curlev,move):
+    cs=""
+    if( v!=None ):
+        cs=ratestr(v,curlev)
+        cs+=":"+pos2rc(move)
+    return cs
 
 #-----------------------------------------------------------------------------------------

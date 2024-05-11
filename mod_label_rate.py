@@ -1,5 +1,7 @@
 print(__name__)
 
+from    mod_pvalue      import *
+
 from link import symtab
 
 #-----------------------------------------------------------------------------------------
@@ -8,8 +10,8 @@ def label_rate():
     rating=symtab.rating.rating_string()
     recalc=symtab.rating.recalc_string()
 
-    # print("rating>",rating_string())
-    # print("recalc>",recalc_string())
+    #print("rating>",rating )
+    #print("recalc>",recalc )
 
     if( len(recalc)>0 ):
         pvalue=int(recalc.split("/")[0])

@@ -55,7 +55,7 @@ if( None!=(v:=os.environ.get("AMOEBA_CELLSIZE")) ):
 
 if( None!=(v:=os.environ.get("AMOEBA_CONTINUOUS_PLAY")) ):
     v=int(v)
-    v=max(0,v)
+    v=max(-1,v)
     v=min(100,v)
     data.contplay=v
 

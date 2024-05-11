@@ -41,7 +41,8 @@ def load(modnam,alias=None):
     alias=alias.strip()
     modref=import_module(modnam) # esteleg mar imporalva van mashonnan
 
-    print("loaded:",modref,"as",alias)
+    if( load.debug ):
+        print("loaded:",modref,"as",alias)
 
     mod=getattr(symtab,alias,None)
     if( mod==None ):
@@ -56,6 +57,8 @@ def load(modnam,alias=None):
         if( getattr(sym,"__module__",None)!=modnam  ):
             continue
         setattr(mod,symnam,sym)
+
+load.debug=False
 
 
 #-----------------------------------------------------------------------------------------

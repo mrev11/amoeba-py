@@ -292,28 +292,27 @@ def cb_button_press(area,event):
 
     #print("BUTTON_PRESS",area,event)
 
-    if( pos:=validpos(event) ):
+    if( pos:=validpos(event) ): # pos: (but,x,y) or None
         but,x,y=pos
         cx=y*size.TABLESIZE+x
 
-        if( game_over() ):
-            pass
-
-        elif( but==1 ): #left
-            rating_store() #delete
-            recalc_store() #delete
-            forw(cx)
-            drawtop()
-            label_move()
-            label_turn()
-            label_rate()
-            invalidate()
-            markmovecount()
-            if( cell.winner==0 ):
-                cb_move()
-
-        elif( but==3 ): #right
+        if( but==1 ): # left
+            if( not game_over() ):
+                forw(cx)
+                markmovecount()
+                rating_store() #delete
+                recalc_store() #delete
+                drawtop()
+                label_move()
+                label_turn()
+                label_rate()
+                invalidate()
+                if( cell.winner==0 ):
+                    cb_move()
+        
+        elif( but==3 ): # right
             cell.cells[cx].outc()
+        
 
 #-----------------------------------------------------------------------------------------
 def cb_button_release(drawing_area,event):
@@ -337,8 +336,7 @@ def cb_move(button=None):
     semaphor.busy=True
 
     #print("MOVE",button)
-    cp=1 # egyszer mindenkepp
-
+    cp=(0<=opt.data.contplay  or button!=None)
     while( cp and not game_over() ):
 
         if( getmovecount()==0 ):
@@ -353,10 +351,10 @@ def cb_move(button=None):
         thinklabel(True)
         markmovecount()
         label_move()
-        label_turn()
-        label_rate()
+        #label_turn()
+        #label_rate()
 
-        cp=opt.data.contplay
+        cp=(0<=opt.data.contplay)
 
     semaphor.busy=False
 

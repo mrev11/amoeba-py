@@ -16,7 +16,7 @@ from link import symtab
 def game_over():
 
     maxmove=size.MAXCELLS
-    maxdraw=4
+    maxdraw=8
     if( getmovecount()<maxmove and cell.winner==0 and (not opt.data.contplay or drawmeter()<maxdraw) ):
         return False
 
@@ -29,17 +29,13 @@ def game_over():
     else:
         print(text:="Draw - table is near full.")
 
-    if( opt.data.contplay ):
+    if( 1<opt.data.contplay ):
         savegame()
 
-    if( opt.data.contplay>1 ):
-        if(game_over.new==None):
-            from mod_amoeba_gui import cb_new
-            game_over.new=cb_new
-            #print("from mod_amoeba_gui import cb_new")
-        game_over.new(None)
-        opt.data.contplay-=1
+    if( game_over.gamecount<opt.data.contplay ):
         time.sleep(5)
+        symtab.gui.cb_new(None)        
+        game_over.gamecount+=1
         return False
 
     dialog = Gtk.MessageDialog(
@@ -57,7 +53,7 @@ def game_over():
     
     return True
 
-game_over.new=None
+game_over.gamecount=1
 
 #-----------------------------------------------------------------------------------------
 def drawmeter(x=None):

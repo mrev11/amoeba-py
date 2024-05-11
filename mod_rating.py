@@ -20,6 +20,8 @@ data.bestline=[None]*size.MAXCELLS
 
 #-----------------------------------------------------------------------------------------
 def rating_store(rp=None):
+    assert isinstance(rp,(type(None),str) )
+
     mc=getmovecount()
     if( mc>0 ):
         data.rating[mc-1]=rp
@@ -39,6 +41,8 @@ def rating_string(mc=None):
 
 #-----------------------------------------------------------------------------------------
 def recalc_store(rpm=None):
+    assert isinstance(rpm,(type(None),str) )
+
     mc=getmovecount()
     if( mc>0 ):
         data.recalc[mc-1]=rpm
