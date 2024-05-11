@@ -311,7 +311,7 @@ def cb_button_press(area,event):
                     cb_move()
         
         elif( but==3 ): # right
-            cell.cells[cx].outc()
+            print(cell.cells[cx].cell_pattern())
         
 
 #-----------------------------------------------------------------------------------------

@@ -73,14 +73,18 @@ def movegen(total):
             data.candidates=[(cx,vs,vt,vo)]
             break
 
+
+
+
+
+
         if( maxoppo>=PVALUE_EGY ):
             # azonnali vesztes fenyeget
             # csak a nyerolepesek erdekesek
             continue
 
-        if( vs<=minv and vt<PVALUE_KET1+MOVEGEN  ):
-            # erdektelen
-            continue
+
+
 
         maxturn=max(maxturn,vt)
         maxoppo=max(maxoppo,vo)
@@ -95,6 +99,17 @@ def movegen(total):
             continue
 
 
+
+
+
+
+
+
+        if( vs<=minv and vt<PVALUE_KET1+MOVEGEN  ):
+            # erdektelen
+            continue
+
+    
         if( vt>=PVALUE_KET1+MOVEGEN ):
 
             # kozbeiktathato lepes
@@ -104,9 +119,16 @@ def movegen(total):
             data.candidates.append((cx,vs,vt,vo))
             cnt+=1
 
+
+
+
         elif( cnt<total ):
             data.candidates.append((cx,vs,vt,vo))
             cnt+=1
+
+
+
+
 
         else:
             minv=PVALUE_INFIN
@@ -115,10 +137,22 @@ def movegen(total):
                     minv=v[data.VS]
                     minx=x
 
+
+
+
+
             if( vs>minv ):
                 # ha jobb mint az eddigi minimum
                 # akkor a minimalis helyere kerul
                 data.candidates[minx]=(cx,vs,vt,vo)
+
+
+
+
+
+
+
+
 
     if( cnt>1 ):
         data.candidates.sort(reverse=True, key=lambda v:v[data.VS])

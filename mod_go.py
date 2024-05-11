@@ -30,6 +30,7 @@ from    mod_power       import getwidth
 
 from    mod_game_over   import drawmeter
 from    mod_options     import data
+from    mod_total_nodes import total_nodes
 
 from link import symtab
 
@@ -41,29 +42,48 @@ def go_move():
     if( topcell()!=None ):
         drawcell(topcell())
 
-    curlev=setwidth(getmovecount())
-    v=minimax(0,-PVALUE_INFIN,PVALUE_INFIN,bestline)
-    x=xbest()
+    print('-----------------------------------------------------------------------------------')
+    if( opt.data.contplay>1 ):
+        print("Game="+str(1+symtab.game_over.game_over.gamecount)+"/"+str(opt.data.contplay),end=" ")
+        print("Move="+str(getmovecount()),end=" " )
+        print("Draw="+str(drawmeter()))
 
-    if( opt.data.contplay and v==0 ):
+
+    curlev=setwidth(getmovecount())
+    v=None
+    x=None
+    
+    if( False and turn()=='O' and getmovecount()==1 ):
+        # short games
+        x=0
+    else:
+        v=minimax(0,-PVALUE_INFIN,PVALUE_INFIN,bestline)
+        x=xbest()
+
+    if( opt.data.contplay and v!=None and v==0 ):
         drawmeter(drawmeter()+1)
     else:
         drawmeter(0)
 
+
+    total_nodes(symtab.minimax.data.nodes)
+
     if( x!=None ):
-        if( opt.data.contplay>1 ):
-            print("Game="+str(symtab.game_over.game_over.gamecount)+"/"+str(opt.data.contplay),end=" ")
 
         rts=ratestr(v,curlev) # forw elott
         pws=powstr(curlev)    # forw elott
 
-        print(  "Turn="+turn(), 
-                "Move="+str(getmovecount()+1)+":"+pos2rc(x), 
-                "Rating="+str(v), 
-                "Nodes="+str(nodes()), 
-                "Power="+str(getwidth()).replace(" ","")+movegenstr() )
+        print()
+        print(turn(),end=" ")
+        if( v!=None ):
+            print(f'[{v:5}]',end=" ")
+        else:
+            print(f'[{"":5}]',end=" ")
+        print(f'{pos2rc(x):3}',end="  ")
+        print(f'Nodes={nodes():,}',end="  ")
+        print(f'Power={powstr(curlev)}',end="  ")
+        print(line2str(bestline,v))
 
-        print('-----------------------------------------------------------------------------------------------------------')
 
         forw(x)
 
@@ -139,6 +159,18 @@ def go_recalc():
     invalidate()
     cell.restore()
 
+#-----------------------------------------------------------------------------------------
+def line2str(line,v):
+    x=""
+    if( len(line)>0 and v!=None ):
+        x=str(len(line))+":"
+        x+=pos2rc(line[0])
+        for n in range(1,len(line)):
+            x+=","+pos2rc(line[n])
+        next
+        if( abs(v)>9000 ):
+            x+="#"
+    return x
 
 #-----------------------------------------------------------------------------------------
 def movegenstr():

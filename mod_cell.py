@@ -65,16 +65,8 @@ class cell():
             c.figure=0
             cell.winner=0
             c.modval()
-            #cell.out()
             return c.count
         return None
-
-
-    def out():
-        print("----------------------------------------------------------------------------------------")
-        for cx in range(size.MAXCELLS):
-            cell.cells[cx].outc(nl="")
-            print()
 
 
     def save():
@@ -107,16 +99,9 @@ class cell():
             for p in range(8):
                 self.pattern[d][p]=3
 
-    def outc(self,nl=None):
+    def cell_pattern(self,nl=None):
         arrow=(chr(8594), chr(8599), chr(8593), chr(8600))
-
-        fig=' '
-        if( self.figure==1 ):
-            fig='O'
-        elif( self.figure==2 ):
-            fig='X'
-        print( "%-3s %1s"%(pos2rc(self.count), fig), end=" "  )
-
+        str=f'{pos2rc(self.count):3}'
         for d in range(4):
             pat=""
             for p in range(0,8):
@@ -129,33 +114,32 @@ class cell():
                     pat+="X"
                 else:
                     pat+="?"
-            print( " "+arrow[d], pat[0:4]+"."+pat[4:8], end=" ")
-            if( self.figure==0 and (p:=ponttab(self.pattern[d],1))>0 ):
-                print( "%3d" %(p), end=" ")
-            else:
-                print( end="    " )
-            if( self.figure==0 and (p:=ponttab(self.pattern[d],2))>0 ):
-                print( "%3d" %(p), end=" ")
-            else:
-                print( end="    " )
-
+            str+=f' {arrow[d]}({pat[0:4]}.{pat[4:8]})'
 
         if( self.fieldval[0]>0 ):
-            print( "[%4d" %(self.fieldval[0]), end=" ")
+            str+=f'{self.fieldval[0]:5}'
         else:
-            print( end="[     " )
+            str+=f'{"":5}'
+
         if( self.fieldval[1]>0 ):
-            print( "%4d" %(self.fieldval[1]), end="]")
+            str+=f'{self.fieldval[1]:5}'
         else:
-            print( end="    ]" )
-        print("%5d" % (self.fieldval[0]+self.fieldval[1]), end=""  )
+            str+=f'{"":5}'
+
+        if( self.fieldval[0]>0 or self.fieldval[1]>0  ):
+            str+=f'  [{self.fieldval[0]+self.fieldval[1]:3}]'
+        else:
+            str+=f'  [   ]'
+
+        return str
 
 
-        if( nl==None ):
-            print()
-        else:
-            print(nl,end="")
-            
+
+
+
+
+
+
 
     def set(self):
         # felteszi magat a tablara
@@ -175,7 +159,6 @@ class cell():
                     cell.winner=self.figure
 
             self.modval()
-            #cell.out()
             return True
         return False
 

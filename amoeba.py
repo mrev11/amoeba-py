@@ -43,17 +43,16 @@ link.load( "mod_save          " ,  "save          ")
 link.load( "mod_sigint        " ,  "sigint        ")     
 link.load( "mod_sizes         " ,  "size          ")     
 link.load( "mod_thinklabel    " ,  "thinklabel    ")     
+link.load( "mod_total_nodes   " ,  "total_nodes   ")     
 link.load( "mod_twostatlab    " ,  "twostatlab    ")     
 link.load( "mod_validpos      " ,  "validpos      ")     
 link.load( "mod_version       " ,  "version       ")     
-link.symtab()
-
-
-
+#link.symtab()
 link.symtab.opt.data()
-link.symtab.power.data()
-link.symtab.cell.cell.classinit()
+#link.symtab.power.data()
 
+
+link.symtab.cell.cell.classinit()
 link.symtab.gui.main_window().show_all()
 
 if( link.symtab.opt.data.amoebafile ):

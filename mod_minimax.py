@@ -9,6 +9,7 @@ from mod_sigint         import *
 from mod_pvalue         import *
 from mod_pos2rc         import *
 from mod_bestline       import *
+from mod_total_nodes    import total_nodes
 
 from mod_cell           import cell
 from mod_cell           import turn_x
@@ -17,6 +18,7 @@ from mod_cell           import turn
 from mod_cell           import forw
 from mod_cell           import back
 from mod_cell           import getmovecount
+from mod_cell           import winner
 
 from mod_draw_ctx       import *
 from mod_draw           import invalidate
@@ -24,6 +26,7 @@ from mod_draw           import stabilize
 from mod_draw           import drawcell
 from mod_draw           import drawalt
 from mod_draw           import drawtop
+
 
 import mod_movegen      as movegen
 import mod_infolevel    as infolevel
@@ -81,16 +84,20 @@ def minimax(depth,alfa,beta,bestline):
 
     candidates=movegen.candidates( width[depth-1] )
 
-    if( depth==1 ):
-        for cx in candidates:
-            cell.cells[cx].outc("") 
-            print( "+" if force(cx) else "" )
+    #if( depth==1 ):
+    #    for cx in candidates:
+    #        cell.cells[cx].outc("") 
+    #        print( "+" if force(cx) else "" )
 
     if( len(candidates)==0 ):
         # elemzofa levele
-        # valamelyik fel nyert
-        # vagy betelt a tabla
-        vopt=-PVALUE_INFIN if turn_x() else PVALUE_INFIN
+
+        if( winner()==1 ):
+            vopt=-PVALUE_INFIN
+        elif( winner()==2):
+            vopt= PVALUE_INFIN
+        else:
+            vopt=posvalue(10)
         return vopt
 
     if( enforced(candidates[0]) ):
@@ -116,7 +123,8 @@ def minimax(depth,alfa,beta,bestline):
             if( depth<=ilevel ):
                 #print("<<")
                 drawcell(x)
-            #info(depth,x,vopt)
+
+            info(depth,x,vopt)
 
             if( vopt>alfa ):
                 alfa=vopt
@@ -149,7 +157,8 @@ def minimax(depth,alfa,beta,bestline):
             if( depth<=ilevel ):
                 #print("<<")
                 drawcell(x)
-            #info(depth,x,vopt)
+
+            info(depth,x,vopt)
 
             if( vopt<beta ):
                 beta=vopt
@@ -170,6 +179,14 @@ def minimax(depth,alfa,beta,bestline):
 
     return vopt
 
+
+#-----------------------------------------------------------------------------------------
+def info(depth,x,v):
+    if( depth==1 ):
+        print(turn(),f"[{v:5d}]",end=" ")
+        print(cell.cells[x].cell_pattern(),end="")
+        print("+" if force(x) else "")
+    sys.stdout.flush()
 
 #-----------------------------------------------------------------------------------------
 def enforced(cx):

@@ -5,10 +5,11 @@ import time
 import  mod_sizes       as size
 import  mod_options     as opt
 
-from    mod_gtk_proxy  import *
-from    mod_cell       import cell
-from    mod_cell       import getmovecount
-from    mod_save       import savegame
+from    mod_gtk_proxy   import *
+from    mod_cell        import cell
+from    mod_cell        import getmovecount
+from    mod_save        import savegame
+from    mod_total_nodes import total_nodes
 
 from link import symtab
 
@@ -29,11 +30,13 @@ def game_over():
     else:
         print(text:="Draw - table is near full.")
 
+    total_nodes()
+
     if( 1<opt.data.contplay ):
         savegame()
 
-    if( game_over.gamecount<opt.data.contplay ):
-        time.sleep(5)
+    if( game_over.gamecount+1<opt.data.contplay ):
+        time.sleep(3)
         symtab.gui.cb_new(None)        
         game_over.gamecount+=1
         return False
@@ -53,7 +56,7 @@ def game_over():
     
     return True
 
-game_over.gamecount=1
+game_over.gamecount=0
 
 #-----------------------------------------------------------------------------------------
 def drawmeter(x=None):
