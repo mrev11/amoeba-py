@@ -4,6 +4,7 @@ import os
 
 from    mod_pow     import *
 import  mod_options as opt
+import  link
 
 
 #-----------------------------------------------------------------------------------------
@@ -11,7 +12,7 @@ def data():
     d=dir(data)
     a=[]
     for v in d:
-        if( v.startswith("__") ):
+        if( v.startswith("_") ):
             continue
         a.append(v)
     a.sort()
@@ -97,7 +98,18 @@ def setwidth(movecount,recalc=False):
     else:
         data.width_current=data.width[5]
 
-    #print("sewidth",data.width_current)
+    if( link.symtab.cell.turn_x() and data.movegen_black==0 ):
+        data.width_current=data.width_current.copy()
+        data.width_current.append(0)
+        data.width_current.append(0)
+
+    if( link.symtab.cell.turn_o() and data.movegen_white==0 ):
+        data.width_current=data.width_current.copy()
+        data.width_current.append(0)
+        data.width_current.append(0)
+
+
+    #print("setwidth",data.width_current)
 
     return current_level()
 

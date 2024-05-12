@@ -1,5 +1,7 @@
 print(__name__)
 
+import sys
+
 import mod_sizes        as size
 
 from   mod_gtk_proxy    import *
@@ -45,6 +47,7 @@ def loadfile(filename):
     amoeba="amoeba"+str(size.TABLESIZE)
 
     print("LOAD FROM",filename)
+    sys.stdout.flush()
     content=memoread(filename)
 
     if( len(content)<=0 ):

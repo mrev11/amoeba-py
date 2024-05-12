@@ -11,7 +11,7 @@ def data():
     d=dir(data)
     a=[]
     for v in d:
-        if( v.startswith("__") ):
+        if( v.startswith("_") ):
             continue
         a.append(v)
     a.sort()

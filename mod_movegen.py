@@ -31,7 +31,7 @@ data.VO=3   # oppo
 
 
 #-----------------------------------------------------------------------------------------
-def movegen(total):
+def movegen(total,think=None):
 
     #sorrend!
     data.candidates.clear()
@@ -39,13 +39,14 @@ def movegen(total):
     if( cell.winner!=0 ):
         return None
 
+    #print("MOVEGEN>",total,think)
+
+
     MOVEGEN=power.data.movegen;
-    if( (cell.moveforw&1)==0 ):
-        if( power.data.power_black ):
-            MOVEGEN=power.data.movegen_black;
-    else:
-        if( power.data.power_white ):
-            MOVEGEN=power.data.movegen_white;
+    if( think==1 and power.data.power_white ):
+        MOVEGEN=power.data.movegen_white;
+    if( think==2 and power.data.power_black ):
+        MOVEGEN=power.data.movegen_black;
 
     turn=1 if (cell.movecount&1)==0 else 0
     oppo=1 if (cell.movecount&1)!=0 else 0
@@ -109,7 +110,7 @@ def movegen(total):
             # erdektelen
             continue
 
-    
+
         if( vt>=PVALUE_KET1+MOVEGEN ):
 
             # kozbeiktathato lepes
@@ -118,6 +119,7 @@ def movegen(total):
             total+=1
             data.candidates.append((cx,vs,vt,vo))
             cnt+=1
+            #print_movegen(think)
 
 
 
@@ -125,6 +127,7 @@ def movegen(total):
         elif( cnt<total ):
             data.candidates.append((cx,vs,vt,vo))
             cnt+=1
+            #print_movegen(think)
 
 
 
@@ -145,6 +148,7 @@ def movegen(total):
                 # ha jobb mint az eddigi minimum
                 # akkor a minimalis helyere kerul
                 data.candidates[minx]=(cx,vs,vt,vo)
+                #print_movegen(think)
 
 
 
@@ -155,12 +159,15 @@ def movegen(total):
 
 
     if( cnt>1 ):
-        data.candidates.sort(reverse=True, key=lambda v:v[data.VS])
+        data.candidates.sort(reverse=True, key=lambda v:v[data.VS] )
+        pass
+                     
+    #print_movegen(think)
 
     return cnt
 
 #-----------------------------------------------------------------------------------------
-def posvalue(total=None):
+def posvalue(total):
     if( cell.winner==1 ):
         v=-PVALUE_INFIN     # white won
 
@@ -168,9 +175,7 @@ def posvalue(total=None):
         v=PVALUE_INFIN      # black won
 
     else:
-        if( total!=None ):
-            movegen(total)
-
+        movegen(total)
         v=0
         for item in data.candidates:
             v+=item[data.VT]
@@ -181,9 +186,8 @@ def posvalue(total=None):
 
 
 #-----------------------------------------------------------------------------------------
-def candidates(total=None):
-    if( total!=None ):
-        movegen(total)
+def candidates(total,turn):
+    movegen(total,turn)
     list=[]
     for item in data.candidates:
         list.append(item[data.CX])
@@ -191,22 +195,18 @@ def candidates(total=None):
 
 
 #-----------------------------------------------------------------------------------------
-def print_candidates():
-    print( "turn=" + ("black" if (cell.movecount&1)==0 else "white") )
-    print( "oppo=" + ("black" if (cell.movecount&1)!=0 else "white") )
-    for x,v in enumerate(data.candidates):
-        print(x, pos2rc(v[0]), v)
+def print_movegen(turn=None):
+    if not turn: turn=' '
+    if turn==1: turn='O'
+    if turn==2: turn='X'
+    print(turn, len(data.candidates), end=" ")
+    for item in data.candidates:
+        print( f'({item[data.CX]},{item[data.VS]})', end=" "   )
+    print()
+
 
 
 #-----------------------------------------------------------------------------------------
-
-
-
-
-
-
-
-
 
 
 

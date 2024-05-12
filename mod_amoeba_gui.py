@@ -312,6 +312,7 @@ def cb_button_press(area,event):
         
         elif( but==3 ): # right
             print(cell.cells[cx].cell_pattern())
+            sys.stdout.flush()
         
 
 #-----------------------------------------------------------------------------------------
@@ -466,7 +467,7 @@ def cb_info(check):
 def cb_power(combo):
     print("POWER",combo.get_active_text())
     power.setpower(combo.get_active_text())
-
+    sys.stdout.flush()
 
 
 #-----------------------------------------------------------------------------------------

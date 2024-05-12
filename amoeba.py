@@ -7,6 +7,7 @@ from  mod_gtk_proxy  import gtk,gdk
 
 import link
 #link.load.debug=True
+
 link.load( "mod_options       " ,  "opt           ")     
 link.load( "mod_amoeba_gui    " ,  "gui           ")     
 link.load( "mod_bestline      " ,  "bestline      ")     
@@ -47,13 +48,17 @@ link.load( "mod_total_nodes   " ,  "total_nodes   ")
 link.load( "mod_twostatlab    " ,  "twostatlab    ")     
 link.load( "mod_validpos      " ,  "validpos      ")     
 link.load( "mod_version       " ,  "version       ")     
-#link.symtab()
+
+link.symtab()
 link.symtab.opt.data()
-#link.symtab.power.data()
+link.symtab.power.data()
 
 
 link.symtab.cell.cell.classinit()
 link.symtab.gui.main_window().show_all()
+
+sys.stdout.flush()
+
 
 if( link.symtab.opt.data.amoebafile ):
     link.symtab.load.loadfile( link.symtab.opt.data.amoebafile )
