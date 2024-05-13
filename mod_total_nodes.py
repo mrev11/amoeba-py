@@ -1,5 +1,7 @@
 
-from    time    import process_time 
+import  sys
+import  time
+
 import  mod_cell    as cell
 
 
@@ -18,9 +20,10 @@ def total_nodes(n=None):
         print("white="+numstr(total_nodes.nodes_white), end="  ")  
         print("black="+numstr(total_nodes.nodes_black), end="  ")  
         
-        if( 1<=(sec:=process_time()) ):
+        if( 1<=(sec:=time.process_time()) ):
             print( "time="+timestr(sec), end="  " )
             print( numstr(int(nodes/sec))+"/s" )
+        sys.stdout.flush()
 
 total_nodes.nodes_black=0
 total_nodes.nodes_white=0

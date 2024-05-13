@@ -1,5 +1,6 @@
 print(__name__)
 
+import sys
 import zlib
 
 from    mod_gtk_proxy   import *
@@ -54,6 +55,7 @@ def savegame(): # mentes dialog nelkul
 #-----------------------------------------------------------------------------------------
 def savefile(filename):
     print("SAVE TO",filename)
+    sys.stdout.flush()
 
     content="amoeba"+str(size.TABLESIZE)+"("+VERSION+")"
     content+=chr(10)

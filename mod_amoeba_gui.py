@@ -352,8 +352,8 @@ def cb_move(button=None):
         thinklabel(True)
         markmovecount()
         label_move()
-        #label_turn()
-        #label_rate()
+        label_turn()
+        label_rate()
 
         cp=(0<=opt.data.contplay)
 
