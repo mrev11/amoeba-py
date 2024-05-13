@@ -31,13 +31,15 @@ from    mod_draw        import drawalt
 from    mod_draw        import stabilize
 from    mod_draw        import invalidate
 
-from    mod_cell        import cell
 from    mod_cell        import forw
 from    mod_cell        import back
 from    mod_cell        import getmovecount
 from    mod_cell        import markmovecount
 from    mod_cell        import figure
 from    mod_cell        import topcell
+from    mod_cell        import cell_pattern
+from    mod_cell        import winner
+from    mod_cell        import randomize
 
 from    mod_box         import *
 from    mod_button      import *
@@ -307,11 +309,11 @@ def cb_button_press(area,event):
                 label_turn()
                 label_rate()
                 invalidate()
-                if( cell.winner==0 ):
+                if( winner()==0 ):
                     cb_move()
         
         elif( but==3 ): # right
-            print(cell.cells[cx].cell_pattern())
+            print(cell_pattern(cx))
             sys.stdout.flush()
         
 
@@ -341,9 +343,9 @@ def cb_move(button=None):
     while( cp and not game_over() ):
 
         if( getmovecount()==0 ):
-            cell.randomize()
+            randomize()
         elif( getmovecount()==1 ):
-            cell.randomize(topcell())
+            randomize(topcell())
 
         thinklabel(False)
         drawing_area().set_sensitive(False)
@@ -355,7 +357,7 @@ def cb_move(button=None):
         label_turn()
         label_rate()
 
-        cp=(0<=opt.data.contplay)
+        cp=(1<=opt.data.contplay)
 
     semaphor.busy=False
 

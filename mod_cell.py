@@ -37,24 +37,10 @@ class cell():
             cell.spiral[n]=n
             cell.cells[n].modval()
 
-        cell.randomize()
+        randomize()
 
 
 
-    def randomize(r=None,c=None):
-        # kiszamitja a spiralt
-
-        if( r==None ):
-            r=size.TABLESIZE//2
-            c=size.TABLESIZE//2
-        elif( c==None ):
-            cx=r
-            r=cx//size.TABLESIZE
-            c=cx%size.TABLESIZE
-
-        for cx in range(size.MAXCELLS):
-            cell.cells[cx].calcdist(r,c)
-        cell.spiral.sort(key=lambda x:cell.cells[x].dist)
 
 
     def unset():
@@ -68,19 +54,6 @@ class cell():
             return c.count
         return None
 
-
-    def save():
-        for i in range(size.MAXCELLS):
-            cell.save_move[i]=cell.movestack[i]
-        cell.save_count=cell.movecount
-        cell.save_forw=cell.moveforw
-
-
-    def restore():
-        for i in range(size.MAXCELLS):
-            cell.movestack[i]=cell.save_move[i]
-        cell.movecount=cell.save_count
-        cell.moveforw=cell.save_forw
 
 
 
@@ -98,45 +71,6 @@ class cell():
         for d in range(4):
             for p in range(8):
                 self.pattern[d][p]=3
-
-    def cell_pattern(self,nl=None):
-        arrow=(chr(8594), chr(8599), chr(8593), chr(8600))
-        str=f'{pos2rc(self.count):3}'
-        for d in range(4):
-            pat=""
-            for p in range(0,8):
-                code=self.pattern[d][p]
-                if( code==0 ):
-                    pat+="-"
-                elif( code==1 ):
-                    pat+="O"
-                elif( code==2 ):
-                    pat+="X"
-                else:
-                    pat+="?"
-            str+=f' {arrow[d]}({pat[0:4]}.{pat[4:8]})'
-
-        if( self.fieldval[0]>0 ):
-            str+=f'{self.fieldval[0]:5}'
-        else:
-            str+=f'{"":5}'
-
-        if( self.fieldval[1]>0 ):
-            str+=f'{self.fieldval[1]:5}'
-        else:
-            str+=f'{"":5}'
-
-        if( self.fieldval[0]>0 or self.fieldval[1]>0  ):
-            str+=f'  [{self.fieldval[0]+self.fieldval[1]:3}]'
-        else:
-            str+=f'  [   ]'
-
-        return str
-
-
-
-
-
 
 
 
@@ -323,4 +257,95 @@ def turn():
 
 
 #-----------------------------------------------------------------------------------------
+# az alabbiak utolag lettek kiveve kozonseges fuggvenybe,
+# hogy konnyebb legyen oket C implementacioval helyettesiteni
+# (kozonseges fuggvenyt irni konnyu, objektumot irni komplikalt)
+#-----------------------------------------------------------------------------------------
+def cell_pattern(cx):
+    self=cell.cells[cx]
+    arrow=(chr(8594), chr(8599), chr(8593), chr(8600))
+    str=f'{pos2rc(self.count):3}'
+    for d in range(4):
+        pat=""
+        for p in range(0,8):
+            code=self.pattern[d][p]
+            if( code==0 ):
+                pat+="-"
+            elif( code==1 ):
+                pat+="O"
+            elif( code==2 ):
+                pat+="X"
+            else:
+                pat+="?"
+        str+=f' {arrow[d]}({pat[0:4]}.{pat[4:8]})'
 
+    if( self.fieldval[0]>0 ):
+        str+=f'{self.fieldval[0]:5}'
+    else:
+        str+=f'{"":5}'
+
+    if( self.fieldval[1]>0 ):
+        str+=f'{self.fieldval[1]:5}'
+    else:
+        str+=f'{"":5}'
+
+    if( self.fieldval[0]>0 or self.fieldval[1]>0  ):
+        str+=f'  [{self.fieldval[0]+self.fieldval[1]:3}]'
+    else:
+        str+=f'  [   ]'
+
+    return str
+
+
+#-----------------------------------------------------------------------------------------
+def winner(x=None):
+    if( x!=None ):
+        cell.winner=x
+    return cell.winner
+
+
+#-----------------------------------------------------------------------------------------
+def spiral():
+    return cell.spiral
+
+
+#-----------------------------------------------------------------------------------------
+def save():
+    for i in range(size.MAXCELLS):
+        cell.save_move[i]=cell.movestack[i]
+    cell.save_count=cell.movecount
+    cell.save_forw=cell.moveforw
+
+
+#-----------------------------------------------------------------------------------------
+def restore():
+    for i in range(size.MAXCELLS):
+        cell.movestack[i]=cell.save_move[i]
+    cell.movecount=cell.save_count
+    cell.moveforw=cell.save_forw
+
+
+#-----------------------------------------------------------------------------------------
+def randomize(r=None,c=None):
+    # kiszamitja a spiralt
+
+    if( r==None ):
+        r=size.TABLESIZE//2
+        c=size.TABLESIZE//2
+    elif( c==None ):
+        cx=r
+        r=cx//size.TABLESIZE
+        c=cx%size.TABLESIZE
+
+    for cx in range(size.MAXCELLS):
+        cell.cells[cx].calcdist(r,c)
+
+    cell.spiral.sort(key=lambda x:cell.cells[x].dist)
+
+
+#-----------------------------------------------------------------------------------------
+def fieldval(cx):
+    return cell.cells[cx].fieldval
+
+
+#-----------------------------------------------------------------------------------------

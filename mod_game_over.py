@@ -6,7 +6,7 @@ import  mod_sizes       as size
 import  mod_options     as opt
 
 from    mod_gtk_proxy   import *
-from    mod_cell        import cell
+from    mod_cell        import winner
 from    mod_cell        import getmovecount
 from    mod_save        import savegame
 from    mod_total_nodes import total_nodes
@@ -18,14 +18,14 @@ def game_over():
 
     maxmove=size.MAXCELLS
     maxdraw=8
-    if( getmovecount()<maxmove and cell.winner==0 and (not opt.data.contplay or drawmeter()<maxdraw) ):
+    if( getmovecount()<maxmove and winner()==0 and (not opt.data.contplay or drawmeter()<maxdraw) ):
         return False
 
 
     text=None
-    if( cell.winner==1 ):
+    if( winner()==1 ):
         print(text:="White won.")     
-    elif( cell.winner==2 ):
+    elif( winner()==2 ):
         print(text:="Black won.")
     else:
         print(text:="Draw - table is near full.")

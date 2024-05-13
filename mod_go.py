@@ -15,7 +15,8 @@ from    mod_draw        import stabilize
 from    mod_draw        import drawcell
 from    mod_draw        import drawtop
 
-from    mod_cell        import cell
+from    mod_cell        import save
+from    mod_cell        import restore
 from    mod_cell        import getmovecount
 from    mod_cell        import topcell
 from    mod_cell        import turn
@@ -107,7 +108,7 @@ def go_recalc():
 
     bestline=[]
 
-    cell.save()
+    save()
     cx=back()
     if( cx==None ):
         return None
@@ -161,7 +162,7 @@ def go_recalc():
     forw(cx)
     drawtop()
     invalidate()
-    cell.restore()
+    restore()
 
 #-----------------------------------------------------------------------------------------
 def line2str(line,v):

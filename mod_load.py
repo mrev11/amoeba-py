@@ -11,7 +11,7 @@ from   mod_rating       import *
 
 from   mod_cell         import forw
 from   mod_cell         import markmovecount
-from   mod_cell         import cell
+from   mod_cell         import spiral
 
 from link import symtab
 
@@ -78,7 +78,7 @@ def loadfile(filename):
 
     sp=content[1].split(",")
     for x,v in enumerate(sp):
-        cell.spiral[x]=int(sp[x])
+        spiral()[x]=int(sp[x])
    
 
     for x in range(2,len(content)-1):

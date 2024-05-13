@@ -11,7 +11,8 @@ from    mod_pos2rc      import *
 from    mod_bestline    import *
 from    mod_total_nodes import total_nodes
 
-from    mod_cell        import cell
+from    mod_cell        import fieldval
+from    mod_cell        import cell_pattern
 from    mod_cell        import turn_x
 from    mod_cell        import turn_o
 from    mod_cell        import turn
@@ -200,29 +201,29 @@ def minimax(depth,alfa,beta,bestline):
 def info(depth,x,v):
     if( depth==1 ):
         print(turn(),f"[{v:5d}]",end=" ")
-        print(cell.cells[x].cell_pattern(),end="")
+        print(cell_pattern(x),end="")
         print("+" if force(x) else "")
     sys.stdout.flush()
 
 #-----------------------------------------------------------------------------------------
 def enforced(cx):
     enf=False
-    if( turn_x() and cell.cells[cx].fieldval[0]>=PVALUE_EGY ):
+    if( turn_x() and fieldval(cx)[0]>=PVALUE_EGY ):
         enf=True
-    elif( turn_o() and cell.cells[cx].fieldval[1]>=PVALUE_EGY ):
+    elif( turn_o() and fieldval(cx)[1]>=PVALUE_EGY ):
         enf=True
     return enf
 
 #-----------------------------------------------------------------------------------------
 def force(cx):
     flag=False
-    if( turn_o() and cell.cells[cx].fieldval[0]>=PVALUE_KET1 ): 
+    if( turn_o() and fieldval(cx)[0]>=PVALUE_KET1 ): 
         if( power.data.power_white==None ):
             flag=power.data.movegen==0 # nem megy kulon
         else:
             flag=power.data.movegen_white==0 # kulon megy
 
-    if( turn_x() and cell.cells[cx].fieldval[1]>=PVALUE_KET1 ): 
+    if( turn_x() and fieldval(cx)[1]>=PVALUE_KET1 ): 
         if( power.data.power_black==None ):
             flag=power.data.movegen==0 # nem megy kulon
         else:

@@ -5,7 +5,7 @@
 # AMOEBA_CONTINUOUS_PLAY=1  : onmaga ellen jatszik (1 partit)
 # AMOEBA_CONTINUOUS_PLAY=n  : onmaga ellen jatszik  n darab partit
 
-export AMOEBA_CONTINUOUS_PLAY=10
+#export AMOEBA_CONTINUOUS_PLAY=1
 export AMOEBA_POWER_BLACK=2+
 export AMOEBA_POWER_WHITE=3
 
