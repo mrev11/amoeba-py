@@ -1,15 +1,17 @@
 print(__name__)
 
 
+import sys
 import math
 import random
 import ctypes as ct
 
-import mod_sizes as size
+import  mod_sizes       as size
+import  mod_power       as power
 
-from mod_ponttab    import *
-from mod_pvalue     import *
-from mod_pos2rc     import *
+from    mod_ponttab     import *
+from    mod_pvalue      import *
+from    mod_pos2rc      import *
 
 
 #-----------------------------------------------------------------------------------------
@@ -194,7 +196,6 @@ def forw(cx=None):
 
     if( not cx==None ):
         if( cell.cells[cx].set() ):
-            markmovecount()
             return True
 
     elif( cell.movecount<cell.moveforw ):
@@ -261,7 +262,15 @@ def turn():
 # hogy konnyebb legyen oket C implementacioval helyettesiteni
 # (kozonseges fuggvenyt irni konnyu, objektumot irni komplikalt)
 #-----------------------------------------------------------------------------------------
-def cell_pattern(cx):
+def cell_classinit():
+    cell.classinit()
+
+#-----------------------------------------------------------------------------------------
+def movestack(n):
+    return cell.movestack[n]
+
+#-----------------------------------------------------------------------------------------
+def print_pattern(cx):
     self=cell.cells[cx]
     arrow=(chr(8594), chr(8599), chr(8593), chr(8600))
     str=f'{pos2rc(self.count):3}'
@@ -294,7 +303,8 @@ def cell_pattern(cx):
     else:
         str+=f'  [   ]'
 
-    return str
+    print(str,end="")
+    sys.stdout.flush()
 
 
 #-----------------------------------------------------------------------------------------
@@ -305,9 +315,10 @@ def winner(x=None):
 
 
 #-----------------------------------------------------------------------------------------
-def spiral():
-    return cell.spiral
-
+def spiral(x,cx=None):
+    if( cx!=None ):
+        cell.spiral[x]=cx
+    return cell.spiral[x]
 
 #-----------------------------------------------------------------------------------------
 def save():
@@ -340,12 +351,240 @@ def randomize(r=None,c=None):
     for cx in range(size.MAXCELLS):
         cell.cells[cx].calcdist(r,c)
 
-    cell.spiral.sort(key=lambda x:cell.cells[x].dist)
+    print(len(cell.spiral),cell.spiral)
+    def key(x):
+        print(x)
+        if( cell.spiral[x]==None ):
+            return 9999.0
+        return cell.cells[x].dist    
+    cell.spiral.sort(key=key)
 
 
 #-----------------------------------------------------------------------------------------
 def fieldval(cx):
     return cell.cells[cx].fieldval
+
+
+#-----------------------------------------------------------------------------------------
+# movegen
+#-----------------------------------------------------------------------------------------
+def data():
+    d=dir(data)
+    a=[]
+    for v in d:
+        if( v.startswith("__") ):
+            continue
+        a.append(v)
+    a.sort()
+    print("----------")
+    for v in a:
+        print(v,":",getattr(data,v))
+    print("----------")
+
+data.candidates=[]
+
+data.CX=0   # index
+data.VS=1   # sum
+data.VT=2   # turn
+data.VO=3   # oppo
+
+
+#-----------------------------------------------------------------------------------------
+def movegen(total,think=None):
+
+    #sorrend!
+    data.candidates.clear()
+
+    if( cell.winner!=0 ):
+        return None
+
+    #print("MOVEGEN>",total,think)
+
+
+    MOVEGEN=power.data.movegen;
+    if( think==1 and power.data.power_white ):
+        MOVEGEN=power.data.movegen_white;
+    if( think==2 and power.data.power_black ):
+        MOVEGEN=power.data.movegen_black;
+
+    turn=1 if (cell.movecount&1)==0 else 0
+    oppo=1 if (cell.movecount&1)!=0 else 0
+
+    cnt=0
+    minx=-1
+    minv=-1
+    maxturn=-1
+    maxoppo=-1
+
+    for i in range(size.MAXCELLS):
+        cx=cell.spiral[i]
+        c=cell.cells[cx]
+
+        if( c.figure!=0 ):
+            continue
+
+        vt=c.fieldval[turn]
+        vo=c.fieldval[oppo]
+        vs=vt+vo
+
+        if( vt>=PVALUE_EGY ):
+            # azonnali nyerolepes
+            cnt=1
+            data.candidates=[(cx,vs,vt,vo)]
+            break
+
+
+
+
+
+
+        if( maxoppo>=PVALUE_EGY ):
+            # azonnali vesztes fenyeget
+            # csak a nyerolepesek erdekesek
+            continue
+
+
+
+
+        maxturn=max(maxturn,vt)
+        maxoppo=max(maxoppo,vo)
+
+        if( maxoppo>=PVALUE_EGY ):
+            # azonnali vesztes fenyeget
+            # ha nem talalunk azonnali nyerest
+            # akkor kotelezo lesz ide rakni
+
+            cnt=1
+            data.candidates=[(cx,vs,vt,vo)]
+            continue
+
+
+
+
+
+
+
+
+        if( vs<=minv and vt<PVALUE_KET1+MOVEGEN  ):
+            # erdektelen
+            continue
+
+
+        if( vt>=PVALUE_KET1+MOVEGEN ):
+
+            # kozbeiktathato lepes
+            # eredmeny halmaz bovitve
+
+            total+=1
+            data.candidates.append((cx,vs,vt,vo))
+            cnt+=1
+            #print_movegen(think)
+
+
+
+
+        elif( cnt<total ):
+            data.candidates.append((cx,vs,vt,vo))
+            cnt+=1
+            #print_movegen(think)
+
+
+
+
+
+        else:
+            minv=PVALUE_INFIN
+            for x,v in enumerate(data.candidates):
+                if( v[data.VS]<minv ):
+                    minv=v[data.VS]
+                    minx=x
+
+
+
+
+
+            if( vs>minv ):
+                # ha jobb mint az eddigi minimum
+                # akkor a minimalis helyere kerul
+                data.candidates[minx]=(cx,vs,vt,vo)
+                #print_movegen(think)
+
+
+
+
+
+
+
+
+
+    if( cnt>1 ):
+        data.candidates.sort(reverse=True, key=lambda v:v[data.VS] )
+        pass
+                     
+    #print_movegen(think)
+
+    return cnt
+
+#-----------------------------------------------------------------------------------------
+def posvalue(total):
+    if( cell.winner==1 ):
+        v=-PVALUE_INFIN     # white won
+
+    elif( cell.winner==2 ):
+        v=PVALUE_INFIN      # black won
+
+    else:
+        movegen(total)
+        v=0
+        for item in data.candidates:
+            v+=item[data.VT]
+            v-=item[data.VO]
+        if( cell.movecount&1 ):
+            v=-v
+    return v
+
+
+#-----------------------------------------------------------------------------------------
+def candidates(total,turn):
+    movegen(total,turn)
+    list=[]
+    for item in data.candidates:
+        list.append(item[data.CX])
+    return list
+
+
+#-----------------------------------------------------------------------------------------
+def print_movegen(turn=None):
+    if not turn: turn=' '
+    if turn==1: turn='O'
+    if turn==2: turn='X'
+    print(turn, len(data.candidates), end=" ")
+    for item in data.candidates:
+        print( f'({item[data.CX]},{item[data.VS]})', end=" "   )
+    print()
+
+
+#-----------------------------------------------------------------------------------------
+def force(cx):
+    flag=False
+    if( turn_o() and fieldval(cx)[0]>=PVALUE_KET1 ):
+        if( power.data.power_white==None ):
+            flag=power.data.movegen==0 # nem megy kulon
+        else:
+            flag=power.data.movegen_white==0 # kulon megy
+
+    if( turn_x() and fieldval(cx)[1]>=PVALUE_KET1 ):
+        if( power.data.power_black==None ):
+            flag=power.data.movegen==0 # nem megy kulon
+        else:
+            flag=power.data.movegen_black==0 # kulon megy
+    return flag
+
+
+#-----------------------------------------------------------------------------------------
+def tablesize(size=None):
+    return 12
+
 
 
 #-----------------------------------------------------------------------------------------

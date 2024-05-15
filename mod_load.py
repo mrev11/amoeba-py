@@ -8,7 +8,9 @@ from   mod_gtk_proxy    import *
 from   mod_pos2rc       import *
 from   mod_memo         import *
 from   mod_rating       import *
+from   mod_game_over    import drawmeter
 
+from   mod_cell         import back
 from   mod_cell         import forw
 from   mod_cell         import markmovecount
 from   mod_cell         import spiral
@@ -69,23 +71,21 @@ def loadfile(filename):
         print("illegal file format2")
         return
 
-
-    if( not hasattr(loadfile,"new") ):
-        from mod_amoeba_gui import cb_new
-        #print("from mod_amoeba_gui import cb_new")
-        loadfile.new=cb_new
-    loadfile.new()
+    while( (cx:=back())!=None ):
+        drawcell(cx)
+    drawmeter(0)
 
     sp=content[1].split(",")
     for x,v in enumerate(sp):
-        spiral()[x]=int(sp[x])
-   
+        spiral(x,int(sp[x]))
+
 
     for x in range(2,len(content)-1):
         line=content[x].split(",")
 
         if( len(line)>=2 ):
             forw( rc2pos(line[1]) )
+            markmovecount()
 
         if( len(line)>=3 ):
             rating_store( line[2] )
@@ -120,5 +120,5 @@ def tail(list):
     if( l>0 ):
         t=list[l-1]
     return t
-    
+
 #-----------------------------------------------------------------------------------------

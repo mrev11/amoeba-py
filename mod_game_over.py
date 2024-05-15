@@ -18,7 +18,7 @@ def game_over():
 
     maxmove=size.MAXCELLS
     maxdraw=8
-    if( getmovecount()<maxmove and winner()==0 and (not opt.data.contplay or drawmeter()<maxdraw) ):
+    if( getmovecount()<maxmove and winner()==0 and (opt.data.contplay<1 or drawmeter()<maxdraw) ):
         return False
 
 
@@ -39,6 +39,7 @@ def game_over():
         time.sleep(3)
         symtab.gui.cb_new(None)        
         game_over.gamecount+=1
+        drawmeter(0)
         return False
 
     dialog = Gtk.MessageDialog(
@@ -53,6 +54,13 @@ def game_over():
     dialog.set_icon_name("dialog-error")
     dialog.run()
     dialog.destroy()
+
+    game_over.gamecount=0
+    drawmeter(0)
+
+    if( 0<opt.data.contplay ):
+        opt.data.contplay=1
+
     
     return True
 

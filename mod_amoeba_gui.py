@@ -37,7 +37,7 @@ from    mod_cell        import getmovecount
 from    mod_cell        import markmovecount
 from    mod_cell        import figure
 from    mod_cell        import topcell
-from    mod_cell        import cell_pattern
+from    mod_cell        import print_pattern
 from    mod_cell        import winner
 from    mod_cell        import randomize
 
@@ -313,7 +313,8 @@ def cb_button_press(area,event):
                     cb_move()
         
         elif( but==3 ): # right
-            print(cell_pattern(cx))
+            print_pattern(cx)
+            print()
             sys.stdout.flush()
         
 
@@ -461,9 +462,10 @@ def cb_info(check):
 
     if( check.get_active() ):
         infolevel.level=1
+        label_bestline.label.show()
     else:
         infolevel.level=0
-
+        label_bestline.label.hide()
 
 #-----------------------------------------------------------------------------------------
 def cb_power(combo):

@@ -6,9 +6,12 @@ import zlib
 from    mod_gtk_proxy   import *
 from    mod_version     import *
 from    mod_memo        import *
+
 from    mod_cell        import winner
 from    mod_cell        import spiral
 from    mod_cell        import getmovecount
+from    mod_cell        import movestack
+
 from    mod_pos2rc      import pos2rc
 from    mod_rating      import *
 
@@ -42,7 +45,7 @@ def save():
     response=dlg.run()
     filename=dlg.get_filename()
     dlg.destroy()
-    if( filename ):
+    if( response==Gtk.ResponseType.OK ):
         savefile(filename)    
 
 
@@ -61,13 +64,13 @@ def savefile(filename):
     content="amoeba"+str(size.TABLESIZE)+"("+VERSION+")"
     content+=chr(10)
 
-    content+=str(spiral()[0])
+    content+=str(spiral(0))
     for n in range(1,size.TABLESIZE*size.TABLESIZE):
-        content+=","+str(spiral()[n])
+        content+=","+str(spiral(n))
     content+=chr(10)
 
     for n in range(getmovecount()):
-        cellid=cell.movestack[n]
+        cellid=movestack(n)
         move=pos2rc(cellid)
         rate=rating_string(n+1)
         calc=recalc_string(n+1)
@@ -98,9 +101,9 @@ def uniquename():
     amoeba="amoeba"+str(size.TABLESIZE)
     game=""
     for n in range(getmovecount()):
-        game+=pos2rc(cell.movestack[n])
+        game+=pos2rc(movestack(n))
     for n in range(size.MAXCELLS):
-        game+=str(spiral()[n])
+        game+=str(spiral(n))
     next
     return amoeba+"-"+f"{zlib.crc32(game.encode()):08x}"
 

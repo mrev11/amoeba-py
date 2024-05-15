@@ -12,7 +12,7 @@ from    mod_bestline    import *
 from    mod_total_nodes import total_nodes
 
 from    mod_cell        import fieldval
-from    mod_cell        import cell_pattern
+from    mod_cell        import print_pattern
 from    mod_cell        import turn_x
 from    mod_cell        import turn_o
 from    mod_cell        import turn
@@ -20,6 +20,8 @@ from    mod_cell        import forw
 from    mod_cell        import back
 from    mod_cell        import getmovecount
 from    mod_cell        import winner
+from    mod_cell        import candidates
+from    mod_cell        import posvalue
 
 from    mod_draw_ctx    import *
 from    mod_draw        import invalidate
@@ -31,7 +33,6 @@ from    mod_draw        import drawtop
 from    mod_power       import setwidth
 from    mod_power       import getwidth
 
-import  mod_movegen     as movegen
 import  mod_infolevel   as infolevel
 import  mod_power       as power
 
@@ -57,7 +58,7 @@ data.width=None     # az elemzofa szelessege
 data.turn=None      # ki gondolkodik
 data.treshold=None
 data.ilevel=None
-data.wtime=0.3
+data.wtime=0.2
 
 #-----------------------------------------------------------------------------------------
 def nodes():
@@ -83,7 +84,7 @@ def init_minimax(swflg=None):
 
     data.treshold=len(data.width)//2
     data.ilevel=infolevel.level
-    
+
     return curlev
 
 
@@ -95,18 +96,18 @@ def minimax(depth,alfa,beta,bestline):
     xopt=0
     vopt=0
     bestline1=[]
-    
+
     data.nodes+=1
     depth+=1
 
     if( depth>len(data.width) ):
-        vopt=movegen.posvalue(10)
+        vopt=posvalue(10)
         bestline.clear()
         return vopt
 
-    candidates=movegen.candidates( data.width[depth-1],data.turn)
+    candidate_moves=candidates( data.width[depth-1],data.turn)
 
-    if( len(candidates)==0 ):
+    if( len(candidate_moves)==0 ):
         # elemzofa levele
 
         if( winner()==1 ):
@@ -114,20 +115,20 @@ def minimax(depth,alfa,beta,bestline):
         elif( winner()==2):
             vopt= PVALUE_INFIN
         else:
-            vopt=movegen.posvalue(10)
+            vopt=posvalue(10)
         return vopt
 
-    if( enforced(candidates[0]) ):
-        # kényszerhelyzet 
+    if( enforced(candidate_moves[0]) ):
+        # kényszerhelyzet
         if( depth<=1 ):
             # azonnal valaszol
-            data.xbest=candidates[0]
+            data.xbest=candidate_moves[0]
             return None
 
     if( turn_x() ):
         vopt=-PVALUE_INFIN
 
-        for x in candidates:
+        for x in candidate_moves:
             forw(x)
             if( depth<=data.ilevel ):
                 #print("alt>>",pos2rc(x), end=" "); sys.stdout.flush()
@@ -161,7 +162,7 @@ def minimax(depth,alfa,beta,bestline):
     if( turn_o() ):
         vopt=+PVALUE_INFIN
 
-        for x in candidates:
+        for x in candidate_moves:
             forw(x)
             if( depth<=data.ilevel ):
                 #print("alt>>",pos2rc(x), end=" "); sys.stdout.flush()
@@ -200,10 +201,12 @@ def minimax(depth,alfa,beta,bestline):
 #-----------------------------------------------------------------------------------------
 def info(depth,x,v):
     if( depth==1 ):
-        print(turn(),f"[{v:5d}]",end=" ")
-        print(cell_pattern(x),end="")
-        print("+" if force(x) else "")
-    sys.stdout.flush()
+        print(turn(),f"[{v:5d}]",end="")
+        sys.stdout.flush()
+        print_pattern(x)
+        print()
+        sys.stdout.flush()
+
 
 #-----------------------------------------------------------------------------------------
 def enforced(cx):
@@ -213,22 +216,6 @@ def enforced(cx):
     elif( turn_o() and fieldval(cx)[1]>=PVALUE_EGY ):
         enf=True
     return enf
-
-#-----------------------------------------------------------------------------------------
-def force(cx):
-    flag=False
-    if( turn_o() and fieldval(cx)[0]>=PVALUE_KET1 ): 
-        if( power.data.power_white==None ):
-            flag=power.data.movegen==0 # nem megy kulon
-        else:
-            flag=power.data.movegen_white==0 # kulon megy
-
-    if( turn_x() and fieldval(cx)[1]>=PVALUE_KET1 ): 
-        if( power.data.power_black==None ):
-            flag=power.data.movegen==0 # nem megy kulon
-        else:
-            flag=power.data.movegen_black==0 # kulon megy
-    return flag
 
 
 #-----------------------------------------------------------------------------------------

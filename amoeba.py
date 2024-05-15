@@ -32,9 +32,6 @@ link.load( "mod_label_turn    " ,  "gui           ")
 link.load( "mod_load          " ,  "load          ")     
 link.load( "mod_memo          " ,  "memo          ")     
 link.load( "mod_minimax       " ,  "minimax       ")     
-link.load( "mod_movegen       " ,  "movegen       ")     
-link.load( "mod_pattern_value " ,  "pattern_value ")     
-link.load( "mod_ponttab       " ,  "ponttab       ")     
 link.load( "mod_pos2rc        " ,  "pos2rc        ")     
 link.load( "mod_power         " ,  "power         ")     
 link.load( "mod_pow           " ,  "pow           ")     
@@ -54,7 +51,7 @@ link.symtab.opt.data()
 link.symtab.power.data()
 
 
-link.symtab.cell.cell.classinit()
+link.symtab.cell.cell_classinit()
 link.symtab.gui.main_window().show_all()
 
 sys.stdout.flush()

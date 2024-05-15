@@ -6,6 +6,9 @@ import os
 import mod_sizes    as size
 import mod_power    as power
 
+from   mod_cell     import  tablesize
+
+
 #--------------------------------------------------------------
 def data():
     d=dir(data)
@@ -45,6 +48,7 @@ if( None!=(v:=os.environ.get("AMOEBA_TABLESIZE")) ):
     v=max(10,v)
     v=min(24,v)
     data.tablesize=v
+    tablesize(v)
 
 if( None!=(v:=os.environ.get("AMOEBA_CELLSIZE")) ):
     v=int(v)
@@ -118,6 +122,7 @@ for x,v in enumerate(sys.argv):
             v=max(v,8)
             v=min(v,24)
             data.tablesize=v
+            tablesize(v)
             continue
 
         if( opt=="-p" ):
