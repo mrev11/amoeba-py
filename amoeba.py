@@ -8,12 +8,13 @@ from  mod_gtk_proxy  import gtk,gdk
 import link
 #link.load.debug=True
 
+link.load( "mod_cell          " ,  "cell          ")     
 link.load( "mod_options       " ,  "opt           ")     
+
 link.load( "mod_amoeba_gui    " ,  "gui           ")     
 link.load( "mod_bestline      " ,  "bestline      ")     
 link.load( "mod_box           " ,  "box           ")     
 link.load( "mod_button        " ,  "button        ")     
-link.load( "mod_cell          " ,  "cell          ")     
 link.load( "mod_color         " ,  "color         ")     
 link.load( "mod_css           " ,  "css           ")     
 link.load( "mod_draw_cell     " ,  "draw_cell     ")     
@@ -50,12 +51,10 @@ link.symtab()
 link.symtab.opt.data()
 link.symtab.power.data()
 
-
 link.symtab.cell.cell_classinit()
 link.symtab.gui.main_window().show_all()
 
 sys.stdout.flush()
-
 
 if( link.symtab.opt.data.amoebafile ):
     link.symtab.load.loadfile( link.symtab.opt.data.amoebafile )

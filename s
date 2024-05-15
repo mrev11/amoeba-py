@@ -14,5 +14,5 @@ export AMOEBA_POWER_WHITE=3
 # export AMOEBA_COLOR=77,66,22
 
 
-amoeba.py "$@" | tee  log-amoeba
+amoeba "$@" | tee  log-amoeba
 

@@ -5,6 +5,7 @@ import os
 
 import mod_sizes    as size
 import mod_power    as power
+import mod_memo     as memo
 
 from   mod_cell     import  tablesize
 
@@ -147,6 +148,16 @@ for x,v in enumerate(sys.argv):
 
     else:
         data.amoebafile=v
+        v=memo.memoread(v)
+        v=v[6:8]
+        if( v.isdigit() ):
+            v=int(v)
+            v=max(v,8)
+            v=min(v,24)
+            data.tablesize=v
+            tablesize(v)
+        
+        
 
 #--------------------------------------------------------------
 

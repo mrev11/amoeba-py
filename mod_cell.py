@@ -6,24 +6,23 @@ import math
 import random
 import ctypes as ct
 
-import  mod_sizes       as size
-import  mod_power       as power
-
 from    mod_ponttab     import *
 from    mod_pvalue      import *
-from    mod_pos2rc      import *
 
+import  link
 
 #-----------------------------------------------------------------------------------------
 class cell():
 
-    cells=[None]*size.MAXCELLS
-    spiral=[None]*size.MAXCELLS
-    movestack=[None]*size.MAXCELLS
-    movecount=0
-    moveforw=0
-    winner=0  #1=white, 2=black
-    save_move=[None]*size.MAXCELLS
+    TABLESIZE=12
+    MAXCELLS=TABLESIZE*TABLESIZE
+    cells=None
+    spiral=None
+    movestack=None
+    movecount=None
+    moveforw=None
+    winner=None
+    save_move=None
     save_count=None
     save_forw=None
 
@@ -31,18 +30,25 @@ class cell():
 
     def classinit():
 
-        for row in range(0,size.TABLESIZE):
-            for col in range(0,size.TABLESIZE):
-                cell.cells[row*size.TABLESIZE+col]=cell(row,col)
+        cell.cells=[None]*cell.MAXCELLS
+        cell.spiral=[None]*cell.MAXCELLS
+        cell.movestack=[None]*cell.MAXCELLS
+        cell.movecount=0
+        cell.moveforw=0
+        cell.winner=0  #1=white, 2=black
+        cell.save_move=[None]*cell.MAXCELLS
+        cell.save_count=None
+        cell.save_forw=None
 
-        for n in range(0,size.MAXCELLS):
+        for row in range(0,cell.TABLESIZE):
+            for col in range(0,cell.TABLESIZE):
+                cell.cells[row*cell.TABLESIZE+col]=cell(row,col)
+
+        for n in range(0,cell.MAXCELLS):
             cell.spiral[n]=n
             cell.cells[n].modval()
 
         randomize()
-
-
-
 
 
     def unset():
@@ -57,8 +63,6 @@ class cell():
         return None
 
 
-
-
     ########## objektum metodusok
 
     def __init__(self,row,col):
@@ -66,7 +70,7 @@ class cell():
         self.col=col
         self.dist=0
         self.figure=0
-        self.count=row*size.TABLESIZE+col
+        self.count=row*cell.TABLESIZE+col
         self.fieldval=[0,0]
         self.valuedir=[0,0]
         self.pattern=[(ct.c_int*8)(),(ct.c_int*8)(),(ct.c_int*8)(),(ct.c_int*8)(),]
@@ -76,11 +80,10 @@ class cell():
 
 
 
-
     def set(self):
         # felteszi magat a tablara
 
-        if( cell.winner==0 and cell.movecount<size.MAXCELLS ):
+        if( cell.winner==0 and cell.movecount<cell.MAXCELLS ):
             cell.movestack[cell.movecount]=self.count
             cell.movecount+=1
 
@@ -115,7 +118,7 @@ class cell():
         for i in ix:
             j-=1
             x=self.count+i
-            if( x<0 or size.MAXCELLS<=x ):
+            if( x<0 or cell.MAXCELLS<=x ):
                 continue
             c=cell.cells[x]
             if( not c.row==self.row ):
@@ -128,8 +131,8 @@ class cell():
         j=8
         for i in ix:
             j-=1
-            x=self.count-i*(size.TABLESIZE-1)
-            if( x<0 or size.MAXCELLS<=x ):
+            x=self.count-i*(cell.TABLESIZE-1)
+            if( x<0 or cell.MAXCELLS<=x ):
                 continue
             c=cell.cells[x]
             if( not c.row+c.col==self.row+self.col ):
@@ -142,8 +145,8 @@ class cell():
         j=8
         for i in ix:
             j-=1
-            x=self.count-i*(size.TABLESIZE)
-            if( x<0 or size.MAXCELLS<=x ):
+            x=self.count-i*(cell.TABLESIZE)
+            if( x<0 or cell.MAXCELLS<=x ):
                 continue
             c=cell.cells[x]
             if( not c.col==self.col ):
@@ -156,8 +159,8 @@ class cell():
         j=8
         for i in ix:
             j-=1
-            x=self.count+i*(size.TABLESIZE+1)
-            if( x<0 or size.MAXCELLS<=x ):
+            x=self.count+i*(cell.TABLESIZE+1)
+            if( x<0 or cell.MAXCELLS<=x ):
                 continue
             c=cell.cells[x]
             if( not c.row-c.col==self.row-self.col ):
@@ -273,7 +276,7 @@ def movestack(n):
 def print_pattern(cx):
     self=cell.cells[cx]
     arrow=(chr(8594), chr(8599), chr(8593), chr(8600))
-    str=f'{pos2rc(self.count):3}'
+    str=f' {pos2rc(self.count):3}'
     for d in range(4):
         pat=""
         for p in range(0,8):
@@ -322,7 +325,7 @@ def spiral(x,cx=None):
 
 #-----------------------------------------------------------------------------------------
 def save():
-    for i in range(size.MAXCELLS):
+    for i in range(cell.MAXCELLS):
         cell.save_move[i]=cell.movestack[i]
     cell.save_count=cell.movecount
     cell.save_forw=cell.moveforw
@@ -330,7 +333,7 @@ def save():
 
 #-----------------------------------------------------------------------------------------
 def restore():
-    for i in range(size.MAXCELLS):
+    for i in range(cell.MAXCELLS):
         cell.movestack[i]=cell.save_move[i]
     cell.movecount=cell.save_count
     cell.moveforw=cell.save_forw
@@ -341,23 +344,20 @@ def randomize(r=None,c=None):
     # kiszamitja a spiralt
 
     if( r==None ):
-        r=size.TABLESIZE//2
-        c=size.TABLESIZE//2
+        r=cell.TABLESIZE//2
+        c=cell.TABLESIZE//2
     elif( c==None ):
         cx=r
-        r=cx//size.TABLESIZE
-        c=cx%size.TABLESIZE
+        r=cx//cell.TABLESIZE
+        c=cx%cell.TABLESIZE
 
-    for cx in range(size.MAXCELLS):
+    for cx in range(cell.MAXCELLS):
         cell.cells[cx].calcdist(r,c)
 
-    print(len(cell.spiral),cell.spiral)
-    def key(x):
-        print(x)
-        if( cell.spiral[x]==None ):
-            return 9999.0
+    def dist(x):
+        #print("KEY",x, cell.cells[x].dist)
         return cell.cells[x].dist    
-    cell.spiral.sort(key=key)
+    cell.spiral.sort(key=dist)
 
 
 #-----------------------------------------------------------------------------------------
@@ -400,7 +400,7 @@ def movegen(total,think=None):
 
     #print("MOVEGEN>",total,think)
 
-
+    power=link.symtab.power
     MOVEGEN=power.data.movegen;
     if( think==1 and power.data.power_white ):
         MOVEGEN=power.data.movegen_white;
@@ -416,7 +416,7 @@ def movegen(total,think=None):
     maxturn=-1
     maxoppo=-1
 
-    for i in range(size.MAXCELLS):
+    for i in range(cell.MAXCELLS):
         cx=cell.spiral[i]
         c=cell.cells[cx]
 
@@ -582,9 +582,21 @@ def force(cx):
 
 
 #-----------------------------------------------------------------------------------------
-def tablesize(size=None):
-    return 12
+def pos2rc(pos):
+    if( pos==None ):
+        r=""
+        c=""
+    else:
+        r=chr(97+pos//cell.TABLESIZE)
+        c=str(1+(pos%cell.TABLESIZE))
+    return r+c
 
+#-----------------------------------------------------------------------------------------
+def tablesize(size=None):
+    if( size!=None  ):
+        cell.TABLESIZE=size
+        cell.MAXCELLS=size*size
+    return cell.TABLESIZE
 
 
 #-----------------------------------------------------------------------------------------

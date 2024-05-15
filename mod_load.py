@@ -2,20 +2,20 @@ print(__name__)
 
 import sys
 
-import mod_sizes        as size
+import  mod_sizes        as size
 
-from   mod_gtk_proxy    import *
-from   mod_pos2rc       import *
-from   mod_memo         import *
-from   mod_rating       import *
-from   mod_game_over    import drawmeter
+from    mod_gtk_proxy    import *
+from    mod_pos2rc       import *
+from    mod_memo         import *
+from    mod_rating       import *
+from    mod_game_over    import drawmeter
 
-from   mod_cell         import back
-from   mod_cell         import forw
-from   mod_cell         import markmovecount
-from   mod_cell         import spiral
+from    mod_cell         import back
+from    mod_cell         import forw
+from    mod_cell         import markmovecount
+from    mod_cell         import spiral
 
-from link import symtab
+from    link            import symtab
 
 #-----------------------------------------------------------------------------------------
 def load():
@@ -58,6 +58,7 @@ def loadfile(filename):
 
     if( not content.startswith(amoeba) ):
         print("not an '"+amoeba+"' file")
+        sys.stdout.flush()
         return
 
     content=content.replace(chr(13),'')
@@ -99,7 +100,10 @@ def loadfile(filename):
                 line[x]=rc2pos(v)
             bestline_store(line)
 
-
+        symtab.gui.label_move()
+        symtab.gui.label_turn()
+        symtab.gui.label_rate()
+        symtab.bestline.label_bestline()
 
 #-----------------------------------------------------------------------------------------
 def empty(x):
