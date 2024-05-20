@@ -47,7 +47,7 @@ link.load( "mod_twostatlab    " ,  "twostatlab    ")
 link.load( "mod_validpos      " ,  "validpos      ")     
 link.load( "mod_version       " ,  "version       ")     
 
-link.symtab()
+#link.symtab()
 link.symtab.opt.data()
 link.symtab.power.data()
 

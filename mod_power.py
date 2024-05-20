@@ -3,6 +3,9 @@ print(__name__)
 import os
 
 from    mod_pow     import *
+from    mod_cell    import movegen_white
+from    mod_cell    import movegen_black
+
 import  mod_options as opt
 import  link
 
@@ -163,10 +166,12 @@ def init_width_black():
         p=max(1,p)
         p=min(8,p)
 
+        data.movegen_black=data.movegen
         if( opt.data.powerblack_movegen=='+' ):
             data.movegen_black=0
         if( opt.data.powerblack_movegen=='-' ):
             data.movegen_black=1000
+        movegen_black(data.movegen_black) # mod_cell
 
         pw=str(p)
         if( opt.data.powerblack_movegen ):
@@ -183,10 +188,12 @@ def init_width_white():
         p=max(1,p)
         p=min(8,p)
 
+        data.movegen_white=data.movegen
         if( opt.data.powerwhite_movegen=='+' ):
             data.movegen_white=0
         if( opt.data.powerwhite_movegen=='-' ):
             data.movegen_white=1000
+        movegen_white(data.movegen_white) # mod_cell
 
         pw=str(p)
         if( opt.data.powerwhite_movegen ):
