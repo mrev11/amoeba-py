@@ -51,7 +51,7 @@ def grid():
     #context.select_font_face("Arial",cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_NORMAL)
     
     for i in range(0,size.TABLESIZE):
-        dx=size.ORIGO_X-cs*0.6-cs*alt(i<10,0,0.1)
+        dx=size.ORIGO_X-cs*0.6-cs*alt(i<9,0,0.1)
         dy=size.ORIGO_Y-cs*0.2
         x=dx+(i+1)*cs
         y=dy

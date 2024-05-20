@@ -309,6 +309,7 @@ def cb_button_press(area,event):
                 label_turn()
                 label_rate()
                 invalidate()
+                stabilize()
                 if( winner()==0 ):
                     cb_move()
         

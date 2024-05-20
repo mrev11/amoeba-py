@@ -39,6 +39,7 @@ data.powerblack_movegen=None
 data.powerwhite_movegen=None
 
 data.contplay=0
+data.blink=3
 
 #--------------------------------------------------------------
 # evironment variables
@@ -63,6 +64,12 @@ if( None!=(v:=os.environ.get("AMOEBA_CONTINUOUS_PLAY")) ):
     v=max(-1,v)
     v=min(100,v)
     data.contplay=v
+
+if( None!=(v:=os.environ.get("AMOEBA_BLINK")) ):
+    v=int(v)
+    v=max(0,v)
+    v=min(10,v)
+    data.blink=v
 
 
 if( None!=(v:=os.environ.get("AMOEBA_POWER_BLACK")) ):

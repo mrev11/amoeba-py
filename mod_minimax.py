@@ -71,11 +71,15 @@ def xbest():
 #-----------------------------------------------------------------------------------------
 def init_minimax(swflg=None):
 
-    curlev=setwidth(getmovecount(),swflg)
+    curlev=setwidth(mc:=getmovecount(),swflg)
 
     data.nodes=0
     data.xbest=None
     data.width=power.getwidth()
+    
+    if(mc<5):
+        data.width=[6,5,4,3,2,1]
+    
 
     if(getmovecount()%2==1):
         data.turn=1

@@ -32,7 +32,6 @@ from    mod_power       import setwidth
 from    mod_power       import getwidth
 
 from    mod_game_over   import drawmeter
-from    mod_options     import data
 from    mod_total_nodes import total_nodes
 
 from link import symtab
@@ -42,8 +41,10 @@ def go_move():
 
     bestline=[]
 
+
     if( topcell()!=None ):
         drawcell(topcell())
+
 
     print('-----------------------------------------------------------------------------------')
     if( opt.data.contplay>1 ):
@@ -89,18 +90,23 @@ def go_move():
         bestline_store(bestline)
         symtab.gui.label_rate()
 
-        for n in range(3):
-            wtime=0.1
+        wtime=0.1
+        for n in range(opt.data.blink):
+
+            drawtop()
+            invalidate()
+            stabilize()
+            time.sleep(wtime)
 
             drawcell(x)
             invalidate()
             stabilize()
             time.sleep(wtime)
 
-            drawtop()
-            invalidate()
-            stabilize()
-            time.sleep(wtime)
+        drawtop()
+        invalidate()
+        stabilize()
+        time.sleep(0.02)
 
 
 #-----------------------------------------------------------------------------------------
@@ -208,7 +214,7 @@ def ratestr(v,curlev):
     rs=""
     if( v!=None ):
         rs=str(v)+"/"+powstr(curlev)
-    return rs 
+    return rs
 
 
 #-----------------------------------------------------------------------------------------
