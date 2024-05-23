@@ -10,7 +10,6 @@ from    mod_pvalue      import *
 from    mod_pos2rc      import *
 from    mod_rating      import *
 
-from    mod_draw        import invalidate
 from    mod_draw        import stabilize
 from    mod_draw        import drawcell
 from    mod_draw        import drawtop
@@ -28,6 +27,7 @@ from    mod_minimax     import minimax
 from    mod_minimax     import xbest
 from    mod_minimax     import nodes
 
+import  mod_power       as  power
 from    mod_power       import setwidth
 from    mod_power       import getwidth
 
@@ -40,11 +40,6 @@ from link import symtab
 def go_move():
 
     bestline=[]
-
-
-    if( topcell()!=None ):
-        drawcell(topcell())
-
 
     print('-----------------------------------------------------------------------------------')
     if( opt.data.contplay>1 ):
@@ -66,6 +61,8 @@ def go_move():
     total_nodes(symtab.minimax.data.nodes)
 
     if( x!=None ):
+
+        drawcell(topcell())
 
         rts=ratestr(v,curlev) # forw elott
         pws=powstr(curlev)    # forw elott
@@ -94,17 +91,14 @@ def go_move():
         for n in range(opt.data.blink):
 
             drawtop()
-            invalidate()
             stabilize()
             time.sleep(wtime)
 
             drawcell(x)
-            invalidate()
             stabilize()
             time.sleep(wtime)
 
         drawtop()
-        invalidate()
         stabilize()
         time.sleep(0.02)
 
@@ -153,12 +147,10 @@ def go_recalc():
 
         for n in range(8):
             drawcell(x)
-            invalidate()
             stabilize()
             time.sleep(0.2)
 
             drawtop()
-            invalidate()
             stabilize()
             time.sleep(0.1)
 
@@ -167,7 +159,7 @@ def go_recalc():
 
     forw(cx)
     drawtop()
-    invalidate()
+    stabilize()
     restore()
 
 #-----------------------------------------------------------------------------------------
@@ -186,21 +178,10 @@ def line2str(line,v):
 #-----------------------------------------------------------------------------------------
 def movegenstr():
     mg=""
-    if( opt.data.power_movegen ):
-        mg=opt.data.power_movegen
-
-    if( turn()=="X" and opt.data.powerblack ):
-        if( opt.data.powerblack_movegen!=None  ):
-            mg=opt.data.powerblack_movegen
-        else:
-            mg=""
-
-    if( turn()=="O" and opt.data.powerwhite ):
-        if( opt.data.powerwhite_movegen!=None  ):
-            mg=opt.data.powerwhite_movegen
-        else:
-            mg=""
-
+    if( turn()=="X" and 0==power.data.movegen_black ):
+        mg="+"
+    if( turn()=="O" and 0==power.data.movegen_white ):
+        mg="+"
     return mg
 
 

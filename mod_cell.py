@@ -401,11 +401,12 @@ def movegen(total,think=None):
     #print("MOVEGEN>",total,think)
 
     power=link.symtab.power
-    MOVEGEN=power.data.movegen;
-    if( think==1 and power.data.power_white ):
+    if( think==1 ):
         MOVEGEN=power.data.movegen_white;
-    if( think==2 and power.data.power_black ):
+    elif( think==2 ):
         MOVEGEN=power.data.movegen_black;
+    else:
+        MOVEGEN=1000;
 
     turn=1 if (cell.movecount&1)==0 else 0
     oppo=1 if (cell.movecount&1)!=0 else 0

@@ -24,7 +24,6 @@ from    mod_cell        import candidates
 from    mod_cell        import posvalue
 
 from    mod_draw_ctx    import *
-from    mod_draw        import invalidate
 from    mod_draw        import stabilize
 from    mod_draw        import drawcell
 from    mod_draw        import drawalt
@@ -137,7 +136,6 @@ def minimax(depth,alfa,beta,bestline):
             if( depth<=data.ilevel ):
                 #print("alt>>",pos2rc(x), end=" "); sys.stdout.flush()
                 drawalt()
-                invalidate()
                 stabilize()
                 time.sleep(data.wtime)
             vopt=max(vopt,minimax(depth,alfa,beta,bestline1))
@@ -171,7 +169,6 @@ def minimax(depth,alfa,beta,bestline):
             if( depth<=data.ilevel ):
                 #print("alt>>",pos2rc(x), end=" "); sys.stdout.flush()
                 drawalt()
-                invalidate()
                 stabilize()
                 time.sleep(data.wtime)
             vopt=min(vopt,minimax(depth,alfa,beta,bestline1))

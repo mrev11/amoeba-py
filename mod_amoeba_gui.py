@@ -29,7 +29,6 @@ from    mod_draw        import drawcell
 from    mod_draw        import drawtop
 from    mod_draw        import drawalt
 from    mod_draw        import stabilize
-from    mod_draw        import invalidate
 
 from    mod_cell        import forw
 from    mod_cell        import back
@@ -248,11 +247,6 @@ def cb_draw(area,context):
     #print("DRAW",area,context)
     cairo_context(context)
     drawall()
-    if( cb_draw.firstrun ):
-        cb_draw.firstrun=False
-        drawtop()
-
-cb_draw.firstrun=True
 
 
 #-----------------------------------------------------------------------------------------
@@ -279,13 +273,12 @@ def cb_key_press(window,event):
     elif( event.keyval == gdk.KEY_End ):
         while( forw() ):
             pass
-        drawall()
         drawtop()
+        stabilize()
         label_move()
         label_turn()
         label_rate()
         label_bestline()
-        invalidate()
 
 #-----------------------------------------------------------------------------------------
 def cb_button_press(area,event):
@@ -308,7 +301,6 @@ def cb_button_press(area,event):
                 label_move()
                 label_turn()
                 label_rate()
-                invalidate()
                 stabilize()
                 if( winner()==0 ):
                     cb_move()
@@ -378,8 +370,7 @@ def cb_back(button):
     label_turn()
     label_rate()
     label_bestline()
-    invalidate()
-    #stabilize()
+    stabilize()
 
 
 #-----------------------------------------------------------------------------------------
@@ -394,8 +385,7 @@ def cb_forward(button):
     label_turn()
     label_rate()
     label_bestline()
-    invalidate()
-    #stabilize()
+    stabilize()
 
 #-----------------------------------------------------------------------------------------
 def cb_recalc(button):
@@ -430,7 +420,7 @@ def cb_new(button=None):
     label_turn()
     label_rate()
     label_bestline("")
-    invalidate()
+    stabilize()
 
 
 #-----------------------------------------------------------------------------------------
@@ -441,8 +431,8 @@ def cb_load(button):
 
     #cb_new() elhalasztva
     load()
-    drawall()
     drawtop()
+    stabilize()
     label_move()
     label_turn()
     label_rate()

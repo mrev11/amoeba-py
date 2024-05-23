@@ -2,18 +2,19 @@ print(__name__)
 
 import sys
 
-import  mod_sizes        as size
+import  mod_sizes       as size
 
-from    mod_gtk_proxy    import *
-from    mod_pos2rc       import *
-from    mod_memo         import *
-from    mod_rating       import *
-from    mod_game_over    import drawmeter
+from    mod_gtk_proxy   import *
+from    mod_pos2rc      import *
+from    mod_memo        import *
+from    mod_rating      import *
+from    mod_game_over   import drawmeter
+from    mod_draw        import drawcell
 
-from    mod_cell         import back
-from    mod_cell         import forw
-from    mod_cell         import markmovecount
-from    mod_cell         import spiral
+from    mod_cell        import back
+from    mod_cell        import forw
+from    mod_cell        import markmovecount
+from    mod_cell        import spiral
 
 from    link            import symtab
 

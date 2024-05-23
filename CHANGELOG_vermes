@@ -1,3 +1,15 @@
+2024-05-23
+  A tabla rajzolasa ujraszervezve:
+  Tenyleges rajzolas kizarolag akkor tortenik,
+  amikor a gtk meghivja a cb_draw() callback fuggvenyt.
+  A cb_draw (indirekt) meghivasat programbol a stabilize() 
+  vegrehajtasaval lehet kivaltani. Az olyan fuggvenyek, 
+  mint drawcell, drawtop, drawalt csak nyilvantartast vezetnek, 
+  ami alapjan a drawall() kirajzolja az egesz tablat.
+  drawall() meghivasaank egyedul cb_draw-bol van ertelme, 
+  minden egyeb helyrol hatastalan.
+
+
 2024-05-20 
     szabalyozhato pislogas;
 
