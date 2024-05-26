@@ -163,6 +163,7 @@ def main_window():
     hbox_move=hbox(vboxrig,False)
     hbox_back=hbox(vboxrig,False)
     hbox_forw=hbox(vboxrig,False)
+    hbox_demo=hbox(vboxrig,False)
     hbox_info=hbox(vboxrig,False)
     hbox_calc=hbox(vboxrig,False)
     hbox_powr=hbox(vboxrig,False)
@@ -192,6 +193,7 @@ def main_window():
     hbox_move.add(button_with_mnemonic_from_stock("_Move","gtk-execute",cb_move))
     hbox_back.add(button_with_mnemonic_from_stock("_Back","gtk-go-back",cb_back))
     hbox_forw.add(button_with_mnemonic_from_stock("_Forward","gtk-go-forward",cb_forward))
+    hbox_demo.add(button_with_mnemonic_from_stock("_Demo","gtk-execute",cb_demo))
     hbox_calc.add(button_with_mnemonic_from_stock("_Recalc","gtk-execute",cb_recalc))
     hbox_new.add(button_with_mnemonic_from_stock("_New","gtk-new",cb_new))
     hbox_load.add(button_with_mnemonic_from_stock("_Load","gtk-open",cb_load))
@@ -354,6 +356,44 @@ def cb_move(button=None):
         cp=(1<=opt.data.contplay)
 
     semaphor.busy=False
+
+
+#-----------------------------------------------------------------------------------------
+def cb_demo(button):
+
+    if( game_over() ):
+        return None
+
+    hbox=button.get_children()[0]
+    but=hbox.get_children()[0]
+    lab=hbox.get_children()[1]
+
+    cb_demo.demo=not cb_demo.demo
+    if( cb_demo.demo ):
+        lab.set_text("_Stop")
+        lab.set_use_underline(True)
+
+    while( cb_demo.demo and not game_over() ):
+        if( getmovecount()==0 ):
+            randomize()
+        elif( getmovecount()==1 ):
+            randomize(topcell())
+
+        thinklabel(False)
+        drawing_area().set_sensitive(False)
+        go_move()
+        drawing_area().set_sensitive(True)
+        thinklabel(True)
+        markmovecount()
+        label_move()
+        label_turn()
+        label_rate()
+
+    cb_demo.demo=False
+    lab.set_text("_Demo")
+    lab.set_use_underline(True)
+
+cb_demo.demo=False
 
 
 #-----------------------------------------------------------------------------------------

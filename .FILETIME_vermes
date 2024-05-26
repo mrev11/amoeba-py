@@ -1,13 +1,16 @@
-03a22cd91ac9f20697e0c30d7ad6422d07d6fa74 2024052320:38:58-UTC ./CHANGELOG_vermes
+476c01dca3df0bb60ff078f9207ea293e3a0b15d 2024052611:02:27-UTC ./CHANGELOG_vermes
+3defc4601fe75de545b2ef939736b8b79739aef0 2024052608:21:44-UTC ./mod_amoeba_gui.py
+b65e6b20ec21d77a031814b7fcd7e39143cb07c1 2024052321:09:33-UTC ./log-amoeba
+07aaad2eaaa7c056e12ca6745e193358b5503970 2024052321:09:27-UTC ./amoeba16-24c47bc4
+5b06798a305b884b466c7e944f5fa18fbce784fe 2024052320:39:07-UTC ./__pycache__/amoeba.cpython-312.pyc
+f78cbe72e22235de8bdeaf6bb6cbe0ab7a0d6cb8 2024052320:39:07-UTC ./__pycache__/mod_version.cpython-312.pyc
 d21e057a85d4a73d578c89b17472245bb50dbb6a 2024052320:38:11-UTC ./mod_version.py
-2c052ce6009de37d7637851976aa876a7ece9794 2024052320:37:47-UTC ./log-amoeba
 8ecf423861d89e92418eb832b8c09b298946393f 2024052310:50:54-UTC ./__pycache__/mod_amoeba_gui.cpython-312.pyc
 7c786d6a33940abf498728b7af4169f5568caf12 2024052310:50:54-UTC ./__pycache__/mod_draw.cpython-312.pyc
 f92ba1cf5ae70ca8fda4df32fa268d638d994abc 2024052310:50:54-UTC ./__pycache__/mod_go.cpython-312.pyc
 948fce5bd8b54af4a580b93b651641a5e522e91f 2024052310:50:54-UTC ./__pycache__/mod_load.cpython-312.pyc
 6f7600ce899fc91f9efda747324d3c0cbeeb0990 2024052310:50:54-UTC ./__pycache__/mod_minimax.cpython-312.pyc
 1892b3363221b8141670b01c8c03f9f0adce8482 2024052310:32:55-UTC ./mod_draw.py
-69b7b54bd193743c375ea5505a9022d5ce53d7c2 2024052310:16:38-UTC ./mod_amoeba_gui.py
 4fb6ba61a8bdfa7b703a700889036dcb5467a1f3 2024052307:45:09-UTC ./mod_go.py
 a2b556ebe4bb64da3845b11065551ee86646a168 2024052307:44:39-UTC ./mod_minimax.py
 7d5f5e609a71e328d6e84675c653ad4c7c8d5a6b 2024052307:15:47-UTC ./mod_load.py
@@ -52,7 +55,6 @@ ce710d953721ef985ae14d602bb23ec9e1ed28e0 2024051514:14:42-UTC ./__pycache__/mod_
 784f7903b97ac0c39286b55117629fe259d98109 2024051514:14:42-UTC ./__pycache__/mod_total_nodes.cpython-312.pyc
 3a0f6c8a1fb512f6ecc755b1ba5683e35dd50286 2024051514:14:42-UTC ./__pycache__/mod_twostatlab.cpython-312.pyc
 dad9210730a6285a4da668c35907515dc3c37dde 2024051514:14:42-UTC ./__pycache__/mod_validpos.cpython-312.pyc
-264e9b5f6904faebad95e29eae5bec029e1a91c3 2024051514:14:42-UTC ./__pycache__/mod_version.cpython-312.pyc
 79b33c7dd54bd1807d928e2c03e04ff5ef23c021 2024051509:18:42-UTC ./mod_sizes.py
 722c30c830a12e1f1327fa6e89f96c819c224df7 2024051422:08:16-UTC ./mod_game_over.py
 3a33ab2f8c93bc145fff3b09bb8e327da7eab2ed 2024051420:15:01-UTC ./mod_save.py
