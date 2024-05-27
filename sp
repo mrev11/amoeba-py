@@ -16,5 +16,5 @@ export AMOEBA_TABLESIZE=16
 # export AMOEBA_COLOR=77,66,22
 export AMOEBA_BLINK=1
 
-amoeba "$@" -p 1+  | tee  log-amoebap
+amoeba "$@" -p 3  | tee  log-amoebap
 

@@ -10,6 +10,7 @@ from    mod_memo        import *
 from    mod_rating      import *
 from    mod_game_over   import drawmeter
 from    mod_draw        import drawcell
+from    mod_draw        import drawtop
 
 from    mod_cell        import back
 from    mod_cell        import forw
@@ -105,6 +106,9 @@ def loadfile(filename):
         symtab.gui.label_turn()
         symtab.gui.label_rate()
         symtab.bestline.label_bestline()
+
+    drawtop()
+    
 
 #-----------------------------------------------------------------------------------------
 def empty(x):
