@@ -85,7 +85,7 @@ def init_minimax(swflg=None):
     else:
         data.turn=2
 
-    data.treshold=len(data.width)//2
+    data.treshold=0#len(data.width)//2
     data.ilevel=infolevel.level
 
     return curlev

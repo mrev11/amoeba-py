@@ -25,7 +25,6 @@ log-*
 
 commit-message
 g-*
-/*.savex
 
 
 __pycache__

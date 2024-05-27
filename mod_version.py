@@ -1,3 +1,6 @@
 print(__name__)
 
-VERSION="Amoeba 2.1 for PyGTK"
+from mod_cell import version
+
+
+VERSION="Amoeba 2.1"+version()+" for PyGTK"

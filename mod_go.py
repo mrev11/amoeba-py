@@ -75,7 +75,7 @@ def go_move():
             print(f'[{"":5}]',end=" ")
         print(f'{pos2rc(x):3}',end="  ")
         print(f'Nodes={nodes():,}',end="  ")
-        print(f'Power={powstr(curlev)}',end="  ")
+        print(f'Power={powstr(curlev)}',end="   ")
         print(line2str(bestline,v))
         sys.stdout.flush()
 

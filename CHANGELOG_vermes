@@ -1,3 +1,8 @@
+2024-05-27 
+  Egyesitve a tiszta python es C bovitmenyes verzio:
+    PYTHONPATH=cell   -> C bovitmenny mukodik
+    PYTHONPATH=cellp  -> pure Python program
+
 2024-05-26 Demo button;
 
 2024-05-23 2.1 verzio;
