@@ -397,7 +397,7 @@ static PyMethodDef AmoebaMethods[]={
     {"tablesize"        ,tablesize      ,METH_VARARGS, "Tablesize."                    },
     {"movestack"        ,movestack      ,METH_VARARGS, "Stack for moves."              },
     {"posvalue"         ,posvalue       ,METH_VARARGS, "Static position  evaluation."  },
-    {"candidates"       ,candidates     ,METH_VARARGS, "Find candidate mooves."        },
+    {"candidates"       ,candidates     ,METH_VARARGS, "Find candidate moves."         },
     {"turn_o"           ,turn_o         ,METH_VARARGS, "O to move."                    },
     {"turn_x"           ,turn_x         ,METH_VARARGS, "X to move."                    },
     {"fieldval"         ,fieldval       ,METH_VARARGS, "Pattern value of cell."        },

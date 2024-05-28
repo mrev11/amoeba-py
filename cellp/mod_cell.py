@@ -28,17 +28,10 @@ class FLDVAL():
 
 
 class SIBLING():
-    def __init__(self,x,d,m):
-        self.cx=x               # szomszed cella indexe
+    def __init__(self,c,d,m):
+        self.cell=c             # szomszed cella referencia
         self.direction=d        # milyen iranyban van a szomszed
         self.mask=m             # modosulo bit pozicioja
-
-class BEST():
-    def __init__(self):
-        self.cx=None            # cella index
-        self.vo=0               # oppo  az ellenfel alakzatainak erteke
-        self.vt=0               # turn  a sajat alakzatok erteke
-        self.vs=0               # vo es vt osszege
 
 
 #-----------------------------------------------------------------------------------------
@@ -148,7 +141,7 @@ class cell():
                 continue #onmaga
             x=self.count+i
             if( 0<=x<rowcol and cell.cells[x].row==self.row ):
-                self.siblings.append(SIBLING(x,KELET,mask))
+                self.siblings.append(SIBLING(cell.cells[x],KELET,mask))
             else:
                 self.wall[KELET]|=mask
             mask=mask<<1
@@ -161,7 +154,7 @@ class cell():
                 continue #onmaga
             x=self.count-i*(cell.TABLESIZE-1)
             if( 0<=x<rowcol  and  cell.cells[x].row+cell.cells[x].col==self.row+self.col ):
-                self.siblings.append(SIBLING(x,EKELET,mask))
+                self.siblings.append(SIBLING(cell.cells[x],EKELET,mask))
             else:
                 self.wall[EKELET]|=mask
             mask=mask<<1
@@ -174,7 +167,7 @@ class cell():
                 continue #onmaga
             x=self.count-i*cell.TABLESIZE
             if( 0<=x<rowcol  and  cell.cells[x].col==self.col ):
-                self.siblings.append(SIBLING(x,ESZAK,mask))
+                self.siblings.append(SIBLING(cell.cells[x],ESZAK,mask))
             else:
                 self.wall[ESZAK]|=mask
             mask=mask<<1
@@ -187,7 +180,7 @@ class cell():
                 continue #onmaga
             x=self.count+i*(cell.TABLESIZE+1)
             if( 0<=x<rowcol  and  cell.cells[x].row-cell.cells[x].col==self.row-self.col ):
-                self.siblings.append(SIBLING(x,DKELET,mask))
+                self.siblings.append(SIBLING(cell.cells[x],DKELET,mask))
             else:
                 self.wall[DKELET]|=mask
             mask=mask<<1
@@ -221,9 +214,9 @@ class cell():
             c=cell.cells[ cell.movestack[cell.movecount] ]
             c.figure=0
             cell.winner=0
-            for s in c.siblings:
-                if( cell.cells[s.cx].figure==0 ):
-                    cell.cells[s.cx].poplayer()
+            for sibling in c.siblings:
+                if( sibling.cell.figure==0 ):
+                    sibling.cell.poplayer()
             return c.count
         return None
 
@@ -260,16 +253,15 @@ class cell():
     #######################################################
     def updatesiblings(self):
         for sibling in self.siblings:
-            c=cell.cells[sibling.cx]
-            if( c.figure==0 ):
-                lx=c.pushlayer()
+            if( sibling.cell.figure==0 ):
+                lx=sibling.cell.pushlayer()
                 mask=sibling.mask
                 dir=sibling.direction
                 if( self.figure==1 ):
-                    c.pattern[lx].white[dir]=c.pattern[lx].white[dir]|mask
+                    sibling.cell.pattern[lx].white[dir]=sibling.cell.pattern[lx].white[dir]|mask
                 elif( self.figure==2 ):
-                    c.pattern[lx].black[dir]=c.pattern[lx].black[dir]|mask
-                c.calcval()
+                    sibling.cell.pattern[lx].black[dir]=sibling.cell.pattern[lx].black[dir]|mask
+                sibling.cell.calcval()
 
 
     #######################################################
@@ -349,10 +341,10 @@ def candidates(total,turn):
 
 #-----------------------------------------------------------------------------------------
 def fieldval(cx):
-    layer=cell.cells[cx].layer
-    fvo=cell.cells[cx].fieldval[layer].white
-    fvx=cell.cells[cx].fieldval[layer].black
-    return (fvo,fvx)
+    c=cell.cells[cx]
+    layer=c.layer
+    fldval=c.fieldval[layer]
+    return (fldval.white,fldval.black)
 
 #-----------------------------------------------------------------------------------------
 def figure(x):

@@ -20,7 +20,7 @@ fi
 export AMOEBA_TABLESIZE=16
 # export AMOEBA_CELLSIZE=48
 # export AMOEBA_COLOR=77,66,22
-export AMOEBA_BLINK=1
+export AMOEBA_BLINK=0
 
-amoeba "$@" -p 5  | tee  log-amoeba
+./amoeba "$@" -p 5  | tee  log-amoeba
 
