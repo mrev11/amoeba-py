@@ -1,4 +1,3 @@
 #!/bin/bash
-
-export PYTHONPATH=$(pwd)/amoeba.zip
+export PYTHONPATH=cellp
 python -m amoeba

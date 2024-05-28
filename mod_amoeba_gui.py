@@ -98,6 +98,11 @@ def main_window():
     vboxsep=vbox(hboxwin)
     vboxrig=vbox(hboxwin)
 
+    hbox_foot=hbox(vboxwin)
+    vbox_move=vbox(hbox_foot)
+    vbox_turn=vbox(hbox_foot)
+    vbox_rate=vbox(hbox_foot)
+
 
     #=============================
     # vboxlef
@@ -130,10 +135,6 @@ def main_window():
    #mask|=gdk.EventMask.BUTTON_RELEASE_MASK     # 512   GDK_BUTTON_RELEASE_MASK
     area.set_events(mask)
 
-    hbox_foot=hbox(vboxlef)
-    vbox_move=vbox(hbox_foot)
-    vbox_turn=vbox(hbox_foot)
-    vbox_rate=vbox(hbox_foot)
 
     w=size.CELLSIZE*size.TABLESIZE
 
@@ -157,7 +158,7 @@ def main_window():
     # vboxrig
     #=============================
 
-    hbox_sep1=hbox(vboxrig,False)
+    hbox_sep1=hbox(vboxrig,True)
     hbox_stat=hbox(vboxrig,False)
     hbox_stat.add(thinklabel())
     hbox_move=hbox(vboxrig,False)
@@ -175,7 +176,7 @@ def main_window():
 
 
     butsiz=50
-    hbox_sep1.set_size_request(-1,20)
+    #hbox_sep1.set_size_request(-1,20)
     hbox_stat.set_size_request(-1,-1)
     hbox_move.set_size_request(-1,butsiz)
     hbox_back.set_size_request(-1,butsiz)
@@ -187,7 +188,7 @@ def main_window():
     hbox_new .set_size_request(-1,butsiz)
     hbox_load.set_size_request(-1,butsiz)
     hbox_save.set_size_request(-1,butsiz)
-    hbox_sep3.set_size_request(-1,-1)
+    #hbox_sep3.set_size_request(-1,-1)
 
 
     hbox_move.add(button_with_mnemonic_from_stock("_Move","gtk-execute",cb_move))

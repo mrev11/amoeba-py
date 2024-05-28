@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 
-static int tabsiz=12;
+static int tabsiz=16;
 
 
 int tablesize()

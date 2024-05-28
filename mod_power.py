@@ -1,13 +1,14 @@
 print(__name__)
 
-import os
+import  os
+
+import  mod_options as opt
 
 from    mod_pow     import *
 from    mod_cell    import movegen_white
 from    mod_cell    import movegen_black
-
-import  mod_options as opt
-import  link
+from    mod_cell    import turn_o
+from    mod_cell    import turn_x
 
 
 #-----------------------------------------------------------------------------------------
@@ -100,12 +101,12 @@ def setwidth(movecount,recalc=False):
     else:
         data.width_current=data.width[5]
 
-    if( link.symtab.cell.turn_x() and data.movegen_black==0 ):
+    if( turn_x() and data.movegen_black==0 ):
         data.width_current=data.width_current.copy()
         data.width_current.append(0)
         data.width_current.append(0)
 
-    if( link.symtab.cell.turn_o() and data.movegen_white==0 ):
+    if( turn_o() and data.movegen_white==0 ):
         data.width_current=data.width_current.copy()
         data.width_current.append(0)
         data.width_current.append(0)

@@ -1,8 +1,7 @@
 print(__name__)
 
-from    mod_pvalue      import *
-
-from link import symtab
+from    mod_pvalue  import *
+from    link        import symtab
 
 #-----------------------------------------------------------------------------------------
 def label_rate():

@@ -4,7 +4,7 @@ print(__name__)
 # hanem a mod_options.py
 # ad erteket a valtozoknak
 
-TABLESIZE=14
+TABLESIZE=16
 MAXCELLS=TABLESIZE*TABLESIZE
 CELLSIZE=48
 RADIUS=CELLSIZE*0.3

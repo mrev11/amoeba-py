@@ -19,6 +19,8 @@ from    mod_cell        import restore
 from    mod_cell        import getmovecount
 from    mod_cell        import topcell
 from    mod_cell        import turn
+from    mod_cell        import turn_o
+from    mod_cell        import turn_x
 from    mod_cell        import forw
 from    mod_cell        import back
 
@@ -34,7 +36,7 @@ from    mod_power       import getwidth
 from    mod_game_over   import drawmeter
 from    mod_total_nodes import total_nodes
 
-from link import symtab
+from    link            import symtab
 
 #-----------------------------------------------------------------------------------------
 def go_move():
@@ -178,9 +180,9 @@ def line2str(line,v):
 #-----------------------------------------------------------------------------------------
 def movegenstr():
     mg=""
-    if( turn()=="X" and 0==power.data.movegen_black ):
+    if( turn_x() and 0==power.data.movegen_black ):
         mg="+"
-    if( turn()=="O" and 0==power.data.movegen_white ):
+    if( turn_o() and 0==power.data.movegen_white ):
         mg="+"
     return mg
 

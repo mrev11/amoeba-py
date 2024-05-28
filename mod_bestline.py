@@ -1,12 +1,12 @@
 print(__name__)
 
 import  mod_sizes       as size
-import  mod_cell        as cell
 import  mod_infolevel   as info
 
-from    mod_pos2rc      import *
-from    mod_rating      import *
-
+from    mod_cell        import  turn_x
+from    mod_cell        import  turn_o
+from    mod_pos2rc      import  *
+from    mod_rating      import  *
 
 
 #-----------------------------------------------------------------------------------------
@@ -27,7 +27,7 @@ def label_bestline(line=None, label=None):
             v=0
 
         if( len(line:=bestline_array())>0 ):
-            turn=(0 if(cell.turn_x()) else 1)
+            turn=(0 if(turn_x()) else 1)
             line=bestline_format(line,v,turn)
         else:
             line=""
@@ -76,7 +76,7 @@ def update_bestline(depth,pos,val,bestline):
         labtxt=sp+sp+"<span color='green'>("+str(val)+")</span>"+sp
 
         color=("'black'","'white'")
-        cx=(0 if(cell.turn_x()) else 1)
+        cx=(0 if(turn_x()) else 1)
         for pos in bestline:
             rc=pos2rc(pos)
             labtxt+=sp+"<span color="+color[cx]+">"+rc+"</span> "

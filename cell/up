@@ -1,0 +1,4 @@
+#!/bin/bash
+FILE="$1"
+scp "$FILE" tw://home/vermes
+ssh tw sudo  mv  $FILE /opt/websrv/htdocs/pub

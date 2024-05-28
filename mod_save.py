@@ -3,21 +3,19 @@ print(__name__)
 import sys
 import zlib
 
-from    mod_gtk_proxy   import *
-from    mod_version     import *
-from    mod_memo        import *
+from    mod_gtk_proxy   import  *
+from    mod_version     import  *
+from    mod_memo        import  *
+from    mod_rating      import  *
 
-from    mod_cell        import winner
-from    mod_cell        import spiral
-from    mod_cell        import getmovecount
-from    mod_cell        import movestack
+from    mod_cell        import  winner
+from    mod_cell        import  spiral
+from    mod_cell        import  getmovecount
+from    mod_cell        import  movestack
+from    mod_pos2rc      import  pos2rc
+from    link            import  symtab
 
-from    mod_pos2rc      import pos2rc
-from    mod_rating      import *
-
-import  mod_sizes       as size
-
-from link import symtab
+import  mod_sizes       as      size
 
 #-----------------------------------------------------------------------------------------
 def save():

@@ -26,7 +26,7 @@ def data():
 
 data.amoebafile=None
 
-data.tablesize=12
+data.tablesize=16
 data.cellsize=48
 data.tablecolor=(0.77,0.66,0.22)
 

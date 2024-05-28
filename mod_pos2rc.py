@@ -6,8 +6,8 @@ import mod_sizes as size
 #-----------------------------------------------------------------------------------------
 def pos2rc(pos):
     if( pos==None ):
-        r="-"
-        c="-"
+        r=""
+        c=""
     else:
         r=chr(97+pos//size.TABLESIZE)
         c=str(1+(pos%size.TABLESIZE))
