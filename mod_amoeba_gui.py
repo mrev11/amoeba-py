@@ -89,41 +89,33 @@ def main_window():
     context=gtk.StyleContext()
     context.add_provider_for_screen(screen,css_provider,gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
 
+
+
     vboxwin=gtk.VBox()
     window.add(vboxwin)
-    hbox_bestline=hbox(vboxwin)
-
-    hboxwin=hbox(vboxwin)
-    vboxlef=vbox(hboxwin)
-    vboxsep=vbox(hboxwin)
-    vboxrig=vbox(hboxwin)
-
+    hbox_head=hbox(vboxwin)
+    hbox_body=hbox(vboxwin)
     hbox_foot=hbox(vboxwin)
-    vbox_move=vbox(hbox_foot)
-    vbox_turn=vbox(hbox_foot)
-    vbox_rate=vbox(hbox_foot)
+
+    ##### head
+
+    hbox_head.set_size_request(-1,32) # width,height (-1 unset)
+    hbox_head.pack_start(gtk.Label(" Best line: "),False,False,0)
+    hbox_best=hbox(hbox_head,False)
+    symtab.gui.hbox_best=hbox_best
+
+    ##### body
+
+    vboxlef=vbox(hbox_body)
+    vboxsep=vbox(hbox_body)
+    vboxrig=vbox(hbox_body)
 
 
-    #=============================
-    # vboxlef
-    #=============================
+    ##### body-left
 
-    hbox_bestline.set_size_request(-1,-1) # width,height (-1 unset)
-    hbox_bestline.pack_start(lab:=gtk.Label(),0,0,0)
-    space="<span color='#b8b8b8'>_</span>"
-    lab.set_text(" Best line:")
-    lab.set_xalign(0.1)
-    lab.set_use_markup(True)
-
-    hbox_bestline.pack_start(lab:=gtk.Label(),1,1,0)
-    lab.set_xalign(0.0)
-    lab.set_use_markup(True)
-    label_bestline("",lab)
-
-    hbox_table=hbox(vboxlef)
-    hbox_table.add(area:=gtk.DrawingArea())
-    drawing_area(area)
-    area.set_size_request(size.CELLSIZE*(size.TABLESIZE+1)+20,size.CELLSIZE*(size.TABLESIZE+1)+20)
+    drawing_area(area:=gtk.DrawingArea())
+    vboxlef.pack_start(area,False,False,0)
+    area.set_size_request(size.CELLSIZE*(size.TABLESIZE+1)+10,size.CELLSIZE*(size.TABLESIZE+1)+10)
     area.connect("draw",cb_draw)
     area.connect("button_press_event",cb_button_press)
     area.connect("button_release_event",cb_button_release)
@@ -136,67 +128,32 @@ def main_window():
     area.set_events(mask)
 
 
-    w=size.CELLSIZE*size.TABLESIZE
-
-    box=hbox(vbox_move); box.set_size_request(w*0.3,-1); box.pack_start(lab:=gtk.Label(),0,0,0); symtab.gui.lab_move=lab;
-    box=hbox(vbox_turn); box.set_size_request(w*0.2,-1); box.pack_start(lab:=gtk.Label(),0,0,0); symtab.gui.lab_turn=lab;
-    box=hbox(vbox_rate); box.set_size_request(w*0.5,-1); box.pack_start(lab:=gtk.Label(),0,0,0); symtab.gui.lab_rate=lab;
-
-    label_move()
-    label_turn()
-    label_rate()
-
-
-    #=============================
-    # vboxsep
-    #=============================
-
-    vboxsep.set_size_request(0,-1)
-
-
-    #=============================
-    # vboxrig
-    #=============================
-
-    hbox_sep1=hbox(vboxrig,True)
-    hbox_stat=hbox(vboxrig,False)
-    hbox_stat.add(thinklabel())
-    hbox_move=hbox(vboxrig,False)
-    hbox_back=hbox(vboxrig,False)
-    hbox_forw=hbox(vboxrig,False)
-    hbox_demo=hbox(vboxrig,False)
-    hbox_info=hbox(vboxrig,False)
-    hbox_calc=hbox(vboxrig,False)
-    hbox_powr=hbox(vboxrig,False)
-    hbox_sep2=hbox(vboxrig,False)
-    hbox_new =hbox(vboxrig,False)
-    hbox_load=hbox(vboxrig,False)
-    hbox_save=hbox(vboxrig,False)
-    hbox_sep3=hbox(vboxrig,True)
-
+    ##### body-right
 
     butsiz=50
-    #hbox_sep1.set_size_request(-1,20)
-    hbox_stat.set_size_request(-1,-1)
-    hbox_move.set_size_request(-1,butsiz)
-    hbox_back.set_size_request(-1,butsiz)
-    hbox_forw.set_size_request(-1,butsiz)
-    hbox_info.set_size_request(-1,-1)
-    hbox_calc.set_size_request(-1,butsiz)
-    hbox_powr.set_size_request(-1,-1)
-    hbox_sep2.set_size_request(-1,20)
-    hbox_new .set_size_request(-1,butsiz)
-    hbox_load.set_size_request(-1,butsiz)
-    hbox_save.set_size_request(-1,butsiz)
-    #hbox_sep3.set_size_request(-1,-1)
 
+    sep=hbox(vboxrig,True)              # expand
+    hbox_stat=hbox(vboxrig,False)       #;hbox_stat.set_size_request(-1,-1)
+    hbox_stat.add(thinklabel())
+    hbox_move=hbox(vboxrig,False)       #;hbox_move.set_size_request(-1,butsiz)
+    hbox_back=hbox(vboxrig,False)       #;hbox_back.set_size_request(-1,butsiz)
+    hbox_forw=hbox(vboxrig,False)       #;hbox_forw.set_size_request(-1,butsiz)
+    hbox_demo=hbox(vboxrig,False)       #;hbox_demo.set_size_request(-1,butsiz)
+    hbox_info=hbox(vboxrig,False,0,10)   #;hbox_info.set_size_request(-1,-1)
+    hbox_calc=hbox(vboxrig,False)       #;hbox_calc.set_size_request(-1,butsiz)
+    hbox_powr=hbox(vboxrig,False)       #;hbox_powr.set_size_request(-1,-1)
+    sep=hbox(vboxrig,False)              ;sep.set_size_request(-1,20)
+    hbox_new =hbox(vboxrig,False)       #;hbox_new .set_size_request(-1,butsiz)
+    hbox_load=hbox(vboxrig,False)       #;hbox_load.set_size_request(-1,butsiz)
+    hbox_save=hbox(vboxrig,False)       #;hbox_save.set_size_request(-1,butsiz)
+    sep=hbox(vboxrig,True)              # expand
 
     hbox_move.add(button_with_mnemonic_from_stock("_Move","gtk-execute",cb_move))
     hbox_back.add(button_with_mnemonic_from_stock("_Back","gtk-go-back",cb_back))
     hbox_forw.add(button_with_mnemonic_from_stock("_Forward","gtk-go-forward",cb_forward))
     hbox_demo.add(button_with_mnemonic_from_stock("_Demo","gtk-execute",cb_demo))
     hbox_calc.add(button_with_mnemonic_from_stock("_Recalc","gtk-execute",cb_recalc))
-    hbox_new.add(button_with_mnemonic_from_stock("_New","gtk-new",cb_new))
+    hbox_new.add (button_with_mnemonic_from_stock("_New","gtk-new",cb_new))
     hbox_load.add(button_with_mnemonic_from_stock("_Load","gtk-open",cb_load))
     hbox_save.add(button_with_mnemonic_from_stock("_Save","gtk-save",cb_save))
 
@@ -237,6 +194,35 @@ def main_window():
     combo.set_active(power.getpower())
     combo.connect("changed",cb_power)
 
+
+    ##### foot
+
+    hbox_foot.set_size_request(-1,56)
+
+    vbox_move=vbox(hbox_foot,False)   # do not expand horizontally  
+    vbox_turn=vbox(hbox_foot,False)   # do not expand horizontally  
+    vbox_rate=vbox(hbox_foot)         # expand horizontally         
+
+    hbox_move=hbox(vbox_move)
+    hbox_move.set_size_request(size.CELLSIZE*size.TABLESIZE*0.4,-1)
+    hbox_move.pack_start(gtk.Label(" Last move: "),False,False,0)
+    symtab.gui.hbox_move=hbox_move
+
+    hbox_turn=hbox(vbox_turn)
+    hbox_turn.set_size_request(size.CELLSIZE*size.TABLESIZE*0.3,-1)
+    hbox_turn.pack_start(gtk.Label(" Turn: "),False,False,0)
+    symtab.gui.hbox_turn=hbox_turn
+
+    hbox_rate=hbox(vbox_rate)
+    hbox_rate.set_size_request(-1,-1)
+    hbox_rate.pack_start(gtk.Label(" Rate: "),False,False,0)
+    symtab.gui.hbox_rate=hbox_rate
+
+    label_bestline()
+    label_move()
+    label_turn()
+    label_rate()
+    
     return window
 
 #-----------------------------------------------------------------------------------------

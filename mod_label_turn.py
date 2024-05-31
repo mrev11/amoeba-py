@@ -9,20 +9,21 @@ from    link                import  symtab
 #-----------------------------------------------------------------------------------------
 def label_turn():
 
-    label=symtab.gui.lab_turn
-    parent=label.get_parent()
-    siblings=parent.get_children()
+    hbox_turn=symtab.gui.hbox_turn
 
-    if( len(siblings)>1 ):
-        parent.remove(siblings[1])
+    if( label_turn.image!=None ):
+        hbox_turn.remove(label_turn.image)
 
-    label.set_markup(" Turn:")
-    mov=getmovecount()
-    circl=label_turn.black if(mov%2==0) else label_turn.white
-    parent.pack_start(circl,0,0,0)
-    circl.show()
+    if( getmovecount()%2==0 ):
+        label_turn.image=label_turn.black
+    else:
+        label_turn.image=label_turn.white
+
+    hbox_turn.pack_start(label_turn.image,False,False,0)
+    hbox_turn.show_all()
 
 
+label_turn.image=None
 label_turn.black=circle_image(int(CELLSIZE*0.8),(0,0,0),(0xb8/256,0xb8/256,0xb8/256))
 label_turn.white=circle_image(int(CELLSIZE*0.8),(1,1,1),(0xb8/256,0xb8/256,0xb8/256))
 

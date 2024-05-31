@@ -7,7 +7,7 @@ import mod_sizes    as size
 import mod_power    as power
 import mod_memo     as memo
 
-from   mod_cell     import  tablesize
+from   mod_cell     import      tablesize
 
 
 #--------------------------------------------------------------
@@ -39,7 +39,7 @@ data.powerblack_movegen=None
 data.powerwhite_movegen=None
 
 data.contplay=0
-data.blink=3
+data.blink=1
 
 #--------------------------------------------------------------
 # evironment variables
@@ -50,7 +50,6 @@ if( None!=(v:=os.environ.get("AMOEBA_TABLESIZE")) ):
     v=max(10,v)
     v=min(24,v)
     data.tablesize=v
-    tablesize(v)
 
 if( None!=(v:=os.environ.get("AMOEBA_CELLSIZE")) ):
     v=int(v)
@@ -130,7 +129,6 @@ for x,v in enumerate(sys.argv):
             v=max(v,8)
             v=min(v,24)
             data.tablesize=v
-            tablesize(v)
             continue
 
         if( opt=="-p" ):
@@ -162,7 +160,6 @@ for x,v in enumerate(sys.argv):
             v=max(v,8)
             v=min(v,24)
             data.tablesize=v
-            tablesize(v)
         
         
 
@@ -184,6 +181,10 @@ size.TABLESIZE  = data.tablesize
 size.MAXCELLS   = data.tablesize*data.tablesize
 size.CELLSIZE   = data.cellsize
 size.RADIUS     = data.cellsize*0.3
+size.ORIGO_X    = data.cellsize*5/6
+size.ORIGO_Y    = data.cellsize*5/6
+
+tablesize(data.tablesize)
 
 
 power.setpower(data.power, data.powerblack, data.powerwhite)

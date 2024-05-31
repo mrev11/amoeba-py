@@ -1,5 +1,7 @@
 print(__name__)
 
+from    mod_gtk_proxy   import  *
+
 import  mod_sizes       as size
 import  mod_infolevel   as info
 
@@ -7,20 +9,21 @@ from    mod_cell        import  turn_x
 from    mod_cell        import  turn_o
 from    mod_pos2rc      import  *
 from    mod_rating      import  *
+from    link            import  symtab
 
 
 #-----------------------------------------------------------------------------------------
-def label_bestline(line=None, label=None):
+def label_bestline(line=None):
 
-    if( label!=None ):
-        label_bestline.label=label
-    label=label_bestline.label
+    hbox_best=symtab.gui.hbox_best
 
+    if( label_bestline.label==None ):
+        label_bestline.label=gtk.Label()
+        hbox_best.pack_start(label_bestline.label,False,False,0)
 
     if( line==None ):
         if( len(v:=recalc_string())>0 ):
             v=int(v.split("/")[0])
-
         elif( len(v:=rating_string())>0 ):
             v=int(v.split("/")[0])
         else:
@@ -33,9 +36,13 @@ def label_bestline(line=None, label=None):
             line=""
 
     if( size.CELLSIZE<40 ):
-        label.set_markup("<small>"+line+"</small>")
-    else:
-        label.set_markup(line)
+        line="<small>"+line+"</small>"
+
+    label_bestline.label.set_markup(line)
+
+
+label_bestline.label=None
+
 
 
 #-----------------------------------------------------------------------------------------

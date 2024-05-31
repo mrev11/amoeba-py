@@ -13,11 +13,14 @@ def grid():
     #print(context)
 
     draw_backgr(context)
-    context.rectangle(0,0,100+size.TABLESIZE*size.CELLSIZE,100+size.TABLESIZE*size.CELLSIZE)
+    context.rectangle(0,0, 200+size.TABLESIZE*size.CELLSIZE,
+                           200+size.TABLESIZE*size.CELLSIZE)
     context.fill()
 
     draw_empty(context)
-    context.rectangle(size.ORIGO_X,size.ORIGO_Y,size.TABLESIZE*size.CELLSIZE,size.TABLESIZE*size.CELLSIZE)
+    context.rectangle( size.ORIGO_X,
+                       size.ORIGO_Y, size.TABLESIZE*size.CELLSIZE,
+                                     size.TABLESIZE*size.CELLSIZE)
     context.fill()
 
     draw_black(context)

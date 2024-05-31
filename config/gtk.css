@@ -1,0 +1,23 @@
+
+/*
+Ezt be kell másolni
+
+    ~/.config/gtk-3.0
+
+alá, hogy a Claws mail-ben 
+olvasható legyen a kiemelt szöveg.
+
+*/
+
+
+*:selected {
+    background-color: #206080;
+    color: #ffffff;
+}
+
+
+
+
+button, label{
+    font: 16px  "DejaVu Sans";
+}

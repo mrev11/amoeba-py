@@ -55,7 +55,6 @@ data.nodes=None     # ennyi állást értékelt ki
 data.xbest=None     # minimax futása után a legjobb lépés
 data.width=None     # az elemzofa szelessege
 data.turn=None      # ki gondolkodik
-data.treshold=None
 data.ilevel=None
 data.wtime=0.2
 
@@ -85,7 +84,6 @@ def init_minimax(swflg=None):
     else:
         data.turn=2
 
-    data.treshold=0#len(data.width)//2
     data.ilevel=infolevel.level
 
     return curlev
@@ -154,8 +152,10 @@ def minimax(depth,alfa,beta,bestline):
                 if( vopt>=beta ):
                     break
 
-            if( vopt>PVALUE_INFIN-data.treshold ):
-                break
+            if( vopt>PVALUE_INFIN-5 ):
+                if( vopt>PVALUE_INFIN-3 or enforce(x) ):
+                    print("!!",depth,turn())
+                    break
 
         if( vopt==PVALUE_INFIN ):
             vopt-=(depth-1)
@@ -187,8 +187,10 @@ def minimax(depth,alfa,beta,bestline):
                 if( vopt<=alfa ):
                     break
 
-            if( vopt<-PVALUE_INFIN+data.treshold ):
-                break
+            if( vopt<-PVALUE_INFIN+5 ):
+                if( vopt<-PVALUE_INFIN+3 or enforce(x) ):
+                    print("!!",depth,turn())
+                    break
 
         if( vopt==-PVALUE_INFIN ):
             vopt+=(depth-1)
@@ -215,6 +217,16 @@ def enforced(cx):
     if( turn_x() and fieldval(cx)[0]>=PVALUE_EGY ):
         enf=True
     elif( turn_o() and fieldval(cx)[1]>=PVALUE_EGY ):
+        enf=True
+    return enf
+
+
+#-----------------------------------------------------------------------------------------
+def enforce(cx):
+    enf=False
+    if( turn_o() and fieldval(cx)[0]>=PVALUE_KET1 ):
+        enf=True
+    elif( turn_x() and fieldval(cx)[1]>=PVALUE_KET1 ):
         enf=True
     return enf
 

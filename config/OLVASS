@@ -1,0 +1,6 @@
+
+Az x scriptekkel lehet próbálgatni a méretezést.
+
+A feliratok (GtkLabel-ek) betűméretének beállításához
+az itteni gtk.css fájlt át kell másolni ${HOME}/.config/gtk-3.0 alá,
+és bele kell írni a kívánt font specifikációt.

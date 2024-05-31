@@ -1,0 +1,5 @@
+#!/bin/bash
+cd ..
+export PYTHONPATH=cell
+export AMOEBA_CELLSIZE=48
+./amoeba  -t 12 
