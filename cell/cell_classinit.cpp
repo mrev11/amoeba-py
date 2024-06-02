@@ -75,8 +75,7 @@ int cell::cmp_best(void const *xp, void const *yp) // melyik cellában van ért�
     BEST *x=(BEST*)xp;
     BEST *y=(BEST*)yp;
 
-    //return (y->vs-x->vs);
-    return (y->vs+y->vt) - (x->vs+x->vt);
+    return (y->vs-x->vs);
 }
 
 

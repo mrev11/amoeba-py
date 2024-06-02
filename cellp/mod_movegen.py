@@ -40,7 +40,7 @@ def movegen(total,think=None):
     elif( think==2 ):
         MOVEGEN=cell.movegen_black;
     else:
-        MOVEGEN=1000;
+        MOVEGEN=0;
 
 
     turn=1 if (cell.movecount&1)==0 else 0
@@ -107,12 +107,12 @@ def movegen(total,think=None):
 
 
 
-        if( vs<=minv and vt<PVALUE_KET1+MOVEGEN  ):
+        if( vs<=minv and (vt&MOVEGEN)==0  ):
             # erdektelen
             continue
 
 
-        if( vt>=PVALUE_KET1+MOVEGEN ):
+        if( vt&MOVEGEN ):
 
             # kozbeiktathato lepes
             # eredmeny halmaz bovitve

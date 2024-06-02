@@ -180,9 +180,9 @@ def line2str(line,v):
 #-----------------------------------------------------------------------------------------
 def movegenstr():
     mg=""
-    if( turn_x() and 0==power.data.movegen_black ):
+    if( turn_x() and power.data.movegen_black ):
         mg="+"
-    if( turn_o() and 0==power.data.movegen_white ):
+    if( turn_o() and power.data.movegen_white ):
         mg="+"
     return mg
 

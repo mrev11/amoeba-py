@@ -107,7 +107,7 @@ def minimax(depth,alfa,beta,bestline):
         return vopt
 
     candidate_moves=candidates( data.width[depth-1],data.turn)
-
+    
     if( len(candidate_moves)==0 ):
         # elemzofa levele
 
@@ -152,10 +152,15 @@ def minimax(depth,alfa,beta,bestline):
                 if( vopt>=beta ):
                     break
 
-            if( vopt>PVALUE_INFIN-5 ):
-                if( vopt>PVALUE_INFIN-3 or enforce(x) ):
-                    print("!!",depth,turn())
-                    break
+            if( PVALUE_INFIN-vopt-depth<2 ):
+                # 2 lepes tavolsagra vagyunk a fa leveletol 
+                # 0 lepes tavolsag -> fekete nyerolepes, mar breakelt (alfa==beta)
+                # 1 lepes tavolsag -> feher nyerolepes, masik program ag kezeli
+                # 2 lepes tavolsag -> akkor jon ide
+                # 3 vagy tobb      -> folytatja a ciklust
+                #showpos(x,vopt,depth)
+                break
+                pass
 
         if( vopt==PVALUE_INFIN ):
             vopt-=(depth-1)
@@ -187,10 +192,10 @@ def minimax(depth,alfa,beta,bestline):
                 if( vopt<=alfa ):
                     break
 
-            if( vopt<-PVALUE_INFIN+5 ):
-                if( vopt<-PVALUE_INFIN+3 or enforce(x) ):
-                    print("!!",depth,turn())
-                    break
+            if( PVALUE_INFIN+vopt-depth<2 ): 
+                #showpos(x,vopt,depth)
+                break
+                pass
 
         if( vopt==-PVALUE_INFIN ):
             vopt+=(depth-1)
@@ -224,11 +229,34 @@ def enforced(cx):
 #-----------------------------------------------------------------------------------------
 def enforce(cx):
     enf=False
-    if( turn_o() and fieldval(cx)[0]>=PVALUE_KET1 ):
+    if( turn_o() and (fieldval(cx)[0]&1) ):
         enf=True
-    elif( turn_x() and fieldval(cx)[1]>=PVALUE_KET1 ):
+    elif( turn_x() and (fieldval(cx)[1]&1) ):
         enf=True
     return enf
+
+
+#-----------------------------------------------------------------------------------------
+def showpos(x,vopt,depth):
+
+    # ha mar korabban elertuk az elemzofa levelet, akkor:
+
+    # ilyen melyen vagyunk a faban (depth)  : depth                      
+    # ilyen tavol vagyunk a leveltol (dist) : PVALUE_INFIN-vopt+1-depth  
+    # INVARIANS                             : depth+dist+vopt=PVALUE+1
+
+    dist=PVALUE_INFIN-abs(vopt)+1-depth
+
+    forw(x)
+    drawalt()
+    stabilize()
+
+    print( f'{getmovecount()}:{pos2rc(x)} vopt={vopt} depth={depth} dist={dist}', end='')
+    input(" ...")
+
+    back()
+    drawcell(x)
+    stabilize()
 
 
 #-----------------------------------------------------------------------------------------

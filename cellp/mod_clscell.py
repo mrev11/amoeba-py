@@ -43,8 +43,8 @@ class cell():
     moveforw=None
     winner=None
     best=None
-    movegen_white=1000
-    movegen_black=1000
+    movegen_white=0
+    movegen_black=0
     save_move=None
     save_count=None
     save_forw=None
@@ -62,8 +62,6 @@ class cell():
         cell.moveforw=0
         cell.winner=0  #1=white, 2=black
         cell.best=[]
-        # cell.movegen_white=1000
-        # cell.movegen_black=1000
         cell.save_move=[None]*cell.MAXCELLS
         cell.save_count=0
         cell.save_forw=0
@@ -259,8 +257,12 @@ class cell():
         pw=self.wall;
 
         for dir in range(4):
-            fval.white+=ponttab( po[dir], px[dir]|pw[dir] )
-            fval.black+=ponttab( px[dir], po[dir]|pw[dir] )
+            fval.white+=(v:=ponttab( po[dir], px[dir]|pw[dir]))
+            if( v>=PVALUE_KET1 ):
+                fval.white=fval.white|1
+            fval.black+=(v:=ponttab( px[dir], po[dir]|pw[dir]))
+            if( v>=PVALUE_KET1 ):
+                fval.black=fval.black|1
 
 
     #######################################################

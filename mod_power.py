@@ -34,8 +34,8 @@ data.width_black=None           # e.g. [4,4,3,3,2,2,1,1]
 data.width_white=None           # e.g. [4,4,3,3,2,2,1,1]
 data.width_current=None         # e.g. [4,4,3,3,2,2,1,1]
 
-data.movegen_black=1000
-data.movegen_white=1000
+data.movegen_black=0
+data.movegen_white=0
 
 
 #-----------------------------------------------------------------------------------------
@@ -101,12 +101,12 @@ def setwidth(movecount,recalc=False):
     else:
         data.width_current=data.width[5]
 
-    if( turn_x() and data.movegen_black==0 ):
+    if( turn_x() and data.movegen_black ):
         data.width_current=data.width_current.copy()
         data.width_current.append(0)
         data.width_current.append(0)
 
-    if( turn_o() and data.movegen_white==0 ):
+    if( turn_o() and data.movegen_white ):
         data.width_current=data.width_current.copy()
         data.width_current.append(0)
         data.width_current.append(0)
@@ -146,11 +146,11 @@ def init_width():
     w[8]=powinit(POW8)
 
     if( opt.data.power_movegen=='+' ):
+        data.movegen_white=1
+        data.movegen_black=1
+    if( opt.data.power_movegen=='-' ):
         data.movegen_white=0
         data.movegen_black=0
-    if( opt.data.power_movegen=='-' ):
-        data.movegen_white=1000
-        data.movegen_black=1000
 
     movegen_white(data.movegen_white) # mod_cell
     movegen_black(data.movegen_black) # mod_cell
@@ -172,9 +172,9 @@ def init_width_black():
         p=min(8,p)
 
         if( opt.data.powerblack_movegen=='+' ):
-            data.movegen_black=0
+            data.movegen_black=1
         if( opt.data.powerblack_movegen=='-' ):
-            data.movegen_black=1000
+            data.movegen_black=0
         movegen_black(data.movegen_black) # mod_cell
 
         pw=str(p)
@@ -193,9 +193,9 @@ def init_width_white():
         p=min(8,p)
 
         if( opt.data.powerwhite_movegen=='+' ):
-            data.movegen_white=0
+            data.movegen_white=1
         if( opt.data.powerwhite_movegen=='-' ):
-            data.movegen_white=1000
+            data.movegen_white=0
         movegen_white(data.movegen_white) # mod_cell
 
         pw=str(p)

@@ -231,9 +231,9 @@ def print_pattern(cx):
 
 
     force=" "
-    if( turn_o() and cell.movegen_white==0 and vo>=PVALUE_KET1 ):
+    if( turn_o() and cell.movegen_white&vo ):
         force="+"
-    if( turn_x() and cell.movegen_black==0 and vx>=PVALUE_KET1 ):
+    if( turn_x() and cell.movegen_black&vx ):
         force="+"
     str+=force
 
