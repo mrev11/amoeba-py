@@ -12,12 +12,26 @@ from mod_color      import *
 
 
 #-----------------------------------------------------------------------------------------
+def radius():
+    return radius.current
+
+radius.normal=size.RADIUS
+radius.small=int(size.RADIUS*0.75)
+radius.current=size.RADIUS
+
+def cairo_circle_normal():
+     radius.current=radius.normal
+
+def cairo_circle_small():
+     radius.current=radius.small
+
+#-----------------------------------------------------------------------------------------
 def cairo_drawcell(x,y,fig):
 
     context=cairo_context()
 
     cs=size.CELLSIZE
-    rd=size.RADIUS
+    rd=radius()
 
     # fig==0 empty
     # fig==1 black
@@ -36,14 +50,14 @@ def cairo_drawcell(x,y,fig):
     context.fill()
 
     if( fig>=3 ):
-        rd=size.RADIUS*0.75
+        rd=radius()*0.75
         context.new_sub_path()
         context.arc(size.ORIGO_X+x*cs+cs/2, size.ORIGO_Y+y*cs+cs/2,rd,0,2*math.pi)
         setcolor(context,0)
         context.fill()
 
     if( fig>=5 ):
-        rd=size.RADIUS*0.4
+        rd=radius()*0.4
         context.new_sub_path()
         context.arc(size.ORIGO_X+x*cs+cs/2, size.ORIGO_Y+y*cs+cs/2,rd,0,2*math.pi)
         setcolor(context,fig)

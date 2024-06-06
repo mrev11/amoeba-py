@@ -30,6 +30,22 @@ static PyObject * SAMPLE(PyObject *self, PyObject *args)
 
 
 //----------------------------------------------------------------------------------------
+static PyObject * cellidx(PyObject *self, PyObject *args)
+{
+    int mc;
+    if (!PyArg_ParseTuple(args,"i",&mc) )
+    {
+        return NULL;
+    }
+    int cx=-1;
+    if( 0<=mc && mc <cell::movecount )
+    {
+        cx=cell::movestack[mc];
+    }
+    return PyLong_FromLong(cx);
+}
+
+//----------------------------------------------------------------------------------------
 static PyObject * version(PyObject *self, PyObject *args)
 {
     return Py_BuildValue("s","");
@@ -391,6 +407,7 @@ static PyObject * hopp(PyObject *self, PyObject *args)
 //----------------------------------------------------------------------------------------
 //----------------------------------------------------------------------------------------
 static PyMethodDef AmoebaMethods[]={
+    {"cellidx"          ,cellidx        ,METH_VARARGS, "Cell index from move."         },
     {"version"          ,version        ,METH_VARARGS, "Modue version string."         },
     {"movegen_white"    ,movegen_white  ,METH_VARARGS, "Movegen parameter for white."  },
     {"movegen_black"    ,movegen_black  ,METH_VARARGS, "Movegen parameter for black."  },

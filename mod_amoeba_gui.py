@@ -29,6 +29,7 @@ from    mod_draw        import drawcell
 from    mod_draw        import drawtop
 from    mod_draw        import drawalt
 from    mod_draw        import stabilize
+from    mod_draw        import circle_normal
 
 from    mod_cell        import forw
 from    mod_cell        import back
@@ -39,6 +40,8 @@ from    mod_cell        import topcell
 from    mod_cell        import print_pattern
 from    mod_cell        import winner
 from    mod_cell        import randomize
+from    mod_cell        import save         as cell_save
+from    mod_cell        import restore      as cell_restore
 
 from    mod_box         import *
 from    mod_button      import *
@@ -48,8 +51,9 @@ from    mod_pos2rc      import *
 from    mod_thinklabel  import *
 from    mod_validpos    import *
 from    mod_bestline    import label_bestline
-from    mod_save        import save
-from    mod_load        import load, loadfile
+from    mod_bestline    import bestline_format
+from    mod_save        import save         as game_save
+from    mod_load        import load         as game_load
 
 
 from    link            import symtab
@@ -58,6 +62,17 @@ from    link            import symtab
 def semaphor():
     pass
 semaphor.busy=False
+
+
+#-----------------------------------------------------------------------------------------
+def data():
+    pass
+data.bestnavig=False
+data.beststack=[]
+data.bestline=None
+data.bestvalue=None
+data.bestturn=None
+data.besttop=None
 
 #-----------------------------------------------------------------------------------------
 def main_window():
@@ -69,6 +84,7 @@ def main_window():
     window.set_icon(amoeba_icon())
     window.connect("destroy",cb_destroy)
     window.connect("key-press-event",cb_key_press)
+    window.connect("key-release-event",cb_key_release)
 
     window.set_border_width(16)
     window.set_resizable(False)
@@ -199,9 +215,9 @@ def main_window():
 
     hbox_foot.set_size_request(-1,56)
 
-    vbox_move=vbox(hbox_foot,False)   # do not expand horizontally  
-    vbox_turn=vbox(hbox_foot,False)   # do not expand horizontally  
-    vbox_rate=vbox(hbox_foot)         # expand horizontally         
+    vbox_move=vbox(hbox_foot,False)   # do not expand horizontally
+    vbox_turn=vbox(hbox_foot,False)   # do not expand horizontally
+    vbox_rate=vbox(hbox_foot)         # expand horizontally
 
     hbox_move=hbox(vbox_move)
     hbox_move.set_size_request(size.CELLSIZE*size.TABLESIZE*0.4,-1)
@@ -222,7 +238,7 @@ def main_window():
     label_move()
     label_turn()
     label_rate()
-    
+
     return window
 
 #-----------------------------------------------------------------------------------------
@@ -240,34 +256,119 @@ def cb_draw(area,context):
 
 #-----------------------------------------------------------------------------------------
 def cb_key_press(window,event):
+
     #print("CB_KEY_PRESS",window,event)
     #print("KEYVAL",event.keyval)
+    #sys.stdout.flush()
 
     if(semaphor.busy):
         return None
 
-    if( event.keyval == gdk.KEY_Escape  ):
-        gtk.main_quit()
-        sys.exit()
+    if( data.bestnavig==False ):
+        # navigáció a teljes játszmában
 
-    elif( event.keyval == gdk.KEY_Left  ):
-        cb_back(None)
+        if( event.keyval == gdk.KEY_Escape  ):
+            gtk.main_quit()
+            sys.exit()
 
-    elif( event.keyval == gdk.KEY_Right ):
-        cb_forward(None)
+        elif( event.keyval == gdk.KEY_Left  ):
+            cb_back(None)
 
-    elif( event.keyval == gdk.KEY_Home ):
-        cb_new(None)
+        elif( event.keyval == gdk.KEY_Right ):
+            cb_forward(None)
 
-    elif( event.keyval == gdk.KEY_End ):
-        while( forw() ):
-            pass
-        drawtop()
-        stabilize()
-        label_move()
-        label_turn()
-        label_rate()
-        label_bestline()
+        elif( event.keyval == gdk.KEY_Home ):
+            cb_new(None)
+
+        elif( event.keyval == gdk.KEY_End ):
+            while( forw() ):
+                pass
+            drawtop()
+            stabilize()
+            label_move()
+            label_turn()
+            label_rate()
+            label_bestline()
+
+        elif( event.keyval==gdk.KEY_Shift_L or event.keyval==gdk.KEY_Shift_R ):
+            data.bestnavig=True
+            if( len(bestline_array())>0 ):
+                cell_save()
+                data.bestline=bestline_array()[:]
+                data.bestvalue=recalc_value()
+                if( data.bestvalue==None ):
+                    data.bestvalue=rating_value()
+                data.bestturn=(0 if(turn_x()) else 1)
+                data.besttop=topcell()
+                xb=back()
+                drawcell(xb)
+                circle_normal(getmovecount())
+                forw(data.bestline[0])
+                drawtop()
+                data.beststack.append(data.bestline[0])
+                label_bestline(bestline_format(data.bestline,data.bestvalue,data.bestturn,0))
+                stabilize()
+
+    else:
+        # navigáció data.bestline-ban
+
+        if( event.keyval == gdk.KEY_Right ):
+            if( data.bestline!=None  and  len(data.beststack)<len(data.bestline) ):
+                drawcell(topcell())
+                if( not forw(data.bestline[len(data.beststack)]) ):
+                    raise Exception("bestline push error")
+                drawtop()
+                data.beststack.append(data.bestline[len(data.beststack)])
+                label_bestline(bestline_format(data.bestline,data.bestvalue,data.bestturn,len(data.beststack)-1))
+                stabilize()
+
+        elif( event.keyval == gdk.KEY_Left  ):
+            if( len(data.beststack)>0 ):
+                xb=back()
+                xp=data.beststack.pop()
+                if( xb!=xp ):
+                    raise Exception("bestline pop error")
+                drawcell(xb)
+                drawtop()
+                label_bestline(bestline_format(data.bestline,data.bestvalue,data.bestturn,len(data.beststack)-1))
+                stabilize()
+
+
+#-----------------------------------------------------------------------------------------
+def cb_key_release(window,event):
+
+    #print("CB_KEY_RELEASE",window,event)
+    #print("KEYVAL",event.keyval)
+    #sys.stdout.flush()
+
+    if(semaphor.busy):
+        return None
+
+    if( event.keyval==gdk.KEY_Shift_L or event.keyval==gdk.KEY_Shift_R ):
+        data.bestnavig=False
+        if( data.bestline!=None and len(data.bestline)>0 ):
+            circle_normal(-1)
+
+            while( len(data.beststack)>0 ):
+                xb=back()
+                xp=data.beststack.pop()
+                assert xb==xp, repr([xb,xp]) 
+                drawcell(xb)
+
+                # stabilize nem hivhato a ciklusban
+                # mert a rajzolas kulon szalat indit
+                # es osszekeverednek az adatok
+
+            forw(data.besttop)
+            drawtop()
+            label_bestline(bestline_format(data.bestline,data.bestvalue,data.bestturn,None))
+            data.bestline=None
+            data.bestvalue=None
+            data.bestturn=None
+            data.besttop=None
+            stabilize()
+            cell_restore()
+            
 
 #-----------------------------------------------------------------------------------------
 def cb_button_press(area,event):
@@ -290,15 +391,16 @@ def cb_button_press(area,event):
                 label_move()
                 label_turn()
                 label_rate()
+                bestline_store([])
                 stabilize()
                 if( winner()==0 ):
                     cb_move()
-        
+
         elif( but==3 ): # right
             print_pattern(cx)
             print()
             sys.stdout.flush()
-        
+
 
 #-----------------------------------------------------------------------------------------
 def cb_button_release(drawing_area,event):
@@ -457,7 +559,7 @@ def cb_load(button):
     #print("LOAD",button)
 
     #cb_new() elhalasztva
-    load()
+    game_load()
     drawtop()
     stabilize()
     label_move()
@@ -471,7 +573,7 @@ def cb_save(button):
     if(semaphor.busy):
         return None
     #print("SAVE",button)
-    save()
+    game_save()
 
 
 #-----------------------------------------------------------------------------------------

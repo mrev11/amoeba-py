@@ -1,5 +1,6 @@
 print(__name__)
 
+import  sys
 import  traceback
 
 
@@ -39,6 +40,21 @@ def rating_string(mc=None):
     return rp
 
 
+def rating_value(mc=None):
+    value=None
+    if( mc==None ):
+        mc=getmovecount()
+    if( 1<=mc<=getmovecount() ):
+        v=data.rating[mc-1]
+        if( v!=None ):
+            v=v.split("/")
+            if( len(v)>=1 ):
+                v=int(v[0])
+                value=v
+    #print("RATING_VALUE",mc,value);sys.stdout.flush()
+    return value
+
+
 #-----------------------------------------------------------------------------------------
 def recalc_store(rpm=None):
     assert isinstance(rpm,(type(None),str) )
@@ -58,6 +74,21 @@ def recalc_string(mc=None):
     if( rpm==None ):
         rpm=""
     return rpm
+
+
+def recalc_value(mc=None):
+    value=None
+    if( mc==None ):
+        mc=getmovecount()
+    if( 1<=mc<=getmovecount() ):
+        v=data.recalc[mc-1]
+        if( v!=None ):
+            v=v.split("/")
+            if( len(v)>=1 ):
+                v=int(v[0])
+                value=v
+    #print("RECALC_VALUE",mc,value);sys.stdout.flush()
+    return value
 
 
 #-----------------------------------------------------------------------------------------

@@ -46,28 +46,31 @@ label_bestline.label=None
 
 
 #-----------------------------------------------------------------------------------------
-def bestline_format(bestline,val,turn):
+def bestline_format(bestline,val,turn,big=None):
 
-#local labtxt,sp,rc,n
+    labtxt=None
 
-    sp="<span color='#b8b8b8'>.</span>"
-    labtxt=sp+"<span color='green'>("+str(val)+")</span>"+sp
-
-    for m in bestline:
-        rc=pos2rc(m)
-        turn=turn%2
-        if( turn==0 ):
-            labtxt+=" <span color='white'>"+rc+"</span> "
-        else:
-            labtxt+=" <span color='black'>"+rc+"</span> "
-        turn+=1
-
-    if( abs(val)>9000 ):
-        labtxt.replace("green","red")
-        if( val>0 ):
-            labtxt+="<span color='black'>#</span>"
-        else:
-            labtxt+="<span color='white'>#</span>"
+    if( bestline!=None and len(bestline)>0 and val!=None ):  
+        sp="<span color='#b8b8b8'>.</span>"
+        labtxt=sp+"<span color='green'>("+str(val)+")</span>"+sp
+    
+        for x,m in enumerate(bestline):
+            rc=pos2rc(m)
+            if( x==big ):
+                rc='<big><big><b>'+rc+'</b></big></big>'
+            turn=turn%2
+            if( turn==0 ):
+                labtxt+=" <span color='white'>"+rc+"</span> "
+            else:
+                labtxt+=" <span color='black'>"+rc+"</span> "
+            turn+=1
+    
+        if( abs(val)>9000 ):
+            labtxt=labtxt.replace("green","red")
+            if( val>0 ):
+                labtxt+="<span color='black'>#</span>"
+            else:
+                labtxt+="<span color='white'>#</span>"
 
     return labtxt
 

@@ -101,6 +101,14 @@ def topcell():
         return tc
     return None
 
+
+#-----------------------------------------------------------------------------------------
+def cellidx(mc):
+    if( 0<=mc<cell.movecount ):
+        return cell.movestack[mc]
+    return None
+
+
 #-----------------------------------------------------------------------------------------
 def turn():
     return 'O' if (cell.movecount&1) else 'X'

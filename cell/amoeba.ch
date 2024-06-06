@@ -20,8 +20,8 @@
 
 #include "draw.ch"
 
-#define VERSION         "Amoeba 2.1 for GTK2"
-#define VERSION_WEB     "Amoeba 2.1 for the WEB"
+#define VERSION         "Amoeba 2.2 for GTK2"
+#define VERSION_WEB     "Amoeba 2.2 for the WEB"
 
 
 #define TABLESIZE       tablesize()
@@ -31,6 +31,8 @@
 
 #define CELLSIZE        cellsize()
 
+#define CIRCLE_NORMAL   0
+#define CIRCLE_SMALL    1
 
 
 #define POW0  "auto"

@@ -10,6 +10,8 @@ import mod_sizes        as size
 from mod_gtk_proxy      import *
 from mod_cell           import figure
 from mod_cell           import topcell
+from mod_cell           import getmovecount
+from mod_cell           import cellidx
 from mod_draw_ctx       import *
 from mod_draw_table     import *
 from mod_draw_cell      import *
@@ -32,6 +34,12 @@ draw.FIG_XA    =  3
 draw.FIG_OA    =  4
 draw.FIG_XT    =  5
 draw.FIG_OT    =  6
+
+draw.circle_normal=-1
+
+#-----------------------------------------------------------------------------------------
+def circle_normal(move):
+    draw.circle_normal=move
 
 
 #-----------------------------------------------------------------------------------------
@@ -119,7 +127,11 @@ def drawtop():
 def drawall():
     grid()
 
-    for cx in range(0,size.MAXCELLS):
+    for mc in range(getmovecount()):
+        cx=cellidx(mc)
+
+        if( 0<=draw.circle_normal<=mc ):
+            cairo_circle_small()
 
         fig=figure(cx)
         if( fig==draw.figx ):
@@ -142,8 +154,9 @@ def drawall():
 
         x=cx%size.TABLESIZE
         y=cx//size.TABLESIZE
-
         cairo_drawcell(x,y,fig)
+
+    cairo_circle_normal()
 
 # Tenyleges rajzolas kizarolag akkor van,
 # amikor a gtk meghivja a cb_draw() callback fuggvenyt.
