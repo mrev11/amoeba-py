@@ -1,5 +1,0 @@
-#!/bin/bash
-
-rm amoeba.zip
-zip -r amoeba.zip . -x .git/\*   -x cell/\*
-

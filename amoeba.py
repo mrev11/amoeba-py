@@ -1,7 +1,13 @@
 #!/bin/python
 
 import sys
+import os
 print(sys.version)
+wd=os.getcwd()
+sys.path.insert(0, os.path.join(wd,"cellp")) # ha nincs mod_cell.so, akkor ezt veszi
+sys.path.insert(0, os.path.join(wd,"cell"))  # eloszor itt keresi mod_cell.so-t
+print(sys.path)
+
 
 from  mod_gtk_proxy  import gtk,gdk
 
