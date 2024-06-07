@@ -1,3 +1,4 @@
 #!/bin/bash
 bapp_unix0.b -smod_cell   -bcrypto
 mv  objlin/libmod_cell.so  ./mod_cell.so 
+up  mod_cell.so 

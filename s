@@ -1,14 +1,11 @@
 #!/bin/bash
 
-export PYTHONPATH=cell
-
-# if ! test -f ${PYTHONPATH}/mod_cell.so; then
-#    (cd ${PYTHONPATH} && m)
-# fi
+if ! test -f cell/mod_cell.so; then
+    (cd cell && m)
+fi
 
 
-
-# AMOEBA_CONTINUOUS_PLAY=-1 : magtol nem valaszol
+# AMOEBA_CONTINUOUS_PLAY=-1 : magatol nem valaszol
 # AMOEBA_CONTINUOUS_PLAY=0  : automatikusan valaszol (default)
 # AMOEBA_CONTINUOUS_PLAY=1  : onmaga ellen jatszik (1 partit)
 # AMOEBA_CONTINUOUS_PLAY=n  : onmaga ellen jatszik  n darab partit

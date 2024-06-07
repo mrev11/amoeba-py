@@ -313,26 +313,35 @@ def cb_key_press(window,event):
         # navigáció data.bestline-ban
 
         if( event.keyval == gdk.KEY_Right ):
-            if( data.bestline!=None  and  len(data.beststack)<len(data.bestline) ):
-                drawcell(topcell())
-                if( not forw(data.bestline[len(data.beststack)]) ):
-                    raise Exception("bestline push error")
-                drawtop()
-                data.beststack.append(data.bestline[len(data.beststack)])
-                label_bestline(bestline_format(data.bestline,data.bestvalue,data.bestturn,len(data.beststack)-1))
-                stabilize()
+            cb_bestright()
 
         elif( event.keyval == gdk.KEY_Left  ):
-            if( len(data.beststack)>0 ):
-                xb=back()
-                xp=data.beststack.pop()
-                if( xb!=xp ):
-                    raise Exception("bestline pop error")
-                drawcell(xb)
-                drawtop()
-                label_bestline(bestline_format(data.bestline,data.bestvalue,data.bestturn,len(data.beststack)-1))
-                stabilize()
+            cb_bestleft()
 
+
+#-----------------------------------------------------------------------------------------
+def cb_bestright():
+    if( data.bestline!=None  and  len(data.beststack)<len(data.bestline) ):
+        drawcell(topcell())
+        if( not forw(data.bestline[len(data.beststack)]) ):
+            raise Exception("bestline push error")
+        drawtop()
+        data.beststack.append(data.bestline[len(data.beststack)])
+        label_bestline(bestline_format(data.bestline,data.bestvalue,data.bestturn,len(data.beststack)-1))
+        stabilize()
+
+
+#-----------------------------------------------------------------------------------------
+def cb_bestleft():
+    if( len(data.beststack)>1 ):
+        xb=back()
+        xp=data.beststack.pop()
+        if( xb!=xp ):
+            raise Exception("bestline pop error")
+        drawcell(xb)
+        drawtop()
+        label_bestline(bestline_format(data.bestline,data.bestvalue,data.bestturn,len(data.beststack)-1))
+        stabilize()
 
 #-----------------------------------------------------------------------------------------
 def cb_key_release(window,event):
@@ -372,6 +381,9 @@ def cb_key_release(window,event):
 
 #-----------------------------------------------------------------------------------------
 def cb_button_press(area,event):
+    if( data.bestnavig ):
+        return None
+
     if(semaphor.busy):
         return None
 
@@ -418,6 +430,9 @@ def cb_motion_notify(drawing_area,e):
 
 #-----------------------------------------------------------------------------------------
 def cb_move(button=None):
+    if( data.bestnavig ):
+        return None
+
     if(semaphor.busy):
         return None
 
@@ -449,6 +464,8 @@ def cb_move(button=None):
 
 #-----------------------------------------------------------------------------------------
 def cb_demo(button):
+    if( data.bestnavig ):
+        return None
 
     if( game_over() ):
         return None
@@ -487,7 +504,12 @@ cb_demo.demo=False
 
 #-----------------------------------------------------------------------------------------
 def cb_back(button):
+
     if(semaphor.busy):
+        return None
+
+    if( data.bestnavig ):
+        cb_bestleft()
         return None
 
     #print("BACK",button)
@@ -504,7 +526,12 @@ def cb_back(button):
 
 #-----------------------------------------------------------------------------------------
 def cb_forward(button):
+
     if(semaphor.busy):
+        return None
+
+    if( data.bestnavig ):
+        cb_bestright()
         return None
 
     #print("FORWARD",button)
@@ -518,6 +545,9 @@ def cb_forward(button):
 
 #-----------------------------------------------------------------------------------------
 def cb_recalc(button):
+    if( data.bestnavig ):
+        return None
+
     if(semaphor.busy):
         return None
     semaphor.busy=True
@@ -536,6 +566,10 @@ def cb_recalc(button):
 
 #-----------------------------------------------------------------------------------------
 def cb_new(button=None):
+
+    if( data.bestnavig ):
+        return None
+
     if(semaphor.busy and button!=None ):
         return None
 
@@ -554,6 +588,10 @@ def cb_new(button=None):
 
 #-----------------------------------------------------------------------------------------
 def cb_load(button):
+
+    if( data.bestnavig ):
+        return None
+
     if(semaphor.busy):
         return None
     #print("LOAD",button)
@@ -570,6 +608,10 @@ def cb_load(button):
 
 #-----------------------------------------------------------------------------------------
 def cb_save(button):
+
+    if( data.bestnavig ):
+        return None
+
     if(semaphor.busy):
         return None
     #print("SAVE",button)

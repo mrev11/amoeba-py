@@ -10,9 +10,9 @@ RUN apk add  --no-cache  \
 
 RUN cd /root && \
     (yes | git clone git://comfirm.hu/amoeba-py.git) && \
-    cd  /root/amoeba-py && \ 
+    cd  /root/amoeba-py/cell && \ 
     wget http://comfirm.hu/pub/mod_cell.so
 
-CMD python /root/amoeba-py/amoeba.py -t 15
+CMD cd /root/amoeba-py && python amoeba.py -t 15
 
 
