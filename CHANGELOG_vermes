@@ -1,3 +1,7 @@
+2026-05-31
+  docker helyett podman;
+  python 3.12 -> 3.14;
+
 2024-06-07
   Shift+Forward (button) -> Shift+Right (key)
   Shift+Back    (button) -> Shift+Left  (key)

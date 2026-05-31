@@ -2,7 +2,7 @@
 
 #include <stdint.h>
 #define PY_SSIZE_T_CLEAN
-#include <python3.12/Python.h>
+#include <python3.14/Python.h>
 
 
 //benne van: <stdio.h>

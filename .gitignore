@@ -18,6 +18,7 @@ gccver.opt
 *.exe
 *.zip
 objlin/
+object/
 ppo/
 error
 error--*
